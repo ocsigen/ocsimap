@@ -25,3 +25,8 @@ static/defaultcss/.import-external-css
 
 # Dune
 _build
+
+# NPM, used by the Makefile for the style
+/node_modules/
+/package.json
+/package-lock.json
