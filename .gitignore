@@ -26,6 +26,9 @@ static/defaultcss/.import-external-css
 # Dune
 _build
 
+# The mockups, a project of their own
+/mockups/
+
 # NPM, used by the Makefile for the style
 /node_modules/
 /package.json
