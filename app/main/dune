@@ -1,0 +1,6 @@
+(executable
+ (public_name ocsimap)
+ (name main)
+ (package ocsimap)
+ (modes byte native)
+ (libraries eliom.server ocsigenserver.ext.staticmod ocsimap))

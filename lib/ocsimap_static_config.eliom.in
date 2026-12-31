@@ -1,0 +1,46 @@
+(* Configuration of your own executable (app/main/), which runs without a
+   configuration file. With the ocsigenserver command, this information
+   comes from ocsimap.conf instead.
+*)
+let%server set_static_config () =
+  if not (Ocsigen.Config.has_configuration_file ())
+  then begin
+    Ocsigen.Config.set_ports [`All, 8080];
+    Ocsigen.Config.set_veryverbose ();
+    Ocsigen.Config.set_debugmode true;
+    Ocsigen.Config.set_logdir "local/var/log/ocsimap";
+    Ocsigen.Config.set_uploaddir (Some "/tmp");
+    (* The absolute links take the host name of the request. In production,
+       behind a reverse proxy or when the application sends links by email,
+       as the activation links of Ocsigen Start, call
+       [Ocsigen.Config.set_usedefaulthostname true] here, and give the public
+       host name, port and protocol to [Ocsigen.Server.host] in
+       app/main/main.ml ([~default_hostname], [~default_httpport],
+       [~default_protocol_is_https]): the links then use them, rather than
+       the Host header of the request, which a client can forge. *)
+    Ocsigen.Config.set_command_pipe "local/var/run/ocsimap-cmd";
+    Ocsigen.Config.set_default_charset (Some "utf-8");
+    Ocsipersist_settings.set_host "%%PGHOST%%";
+    Ocsipersist_settings.set_port %%PGPORT%%;
+    Ocsipersist_settings.set_database "ocsipersist_ocsimap";
+    Ocsipersist.init ();
+    Ocsimap_config.os_db_database := Some "%%PGDATABASE%%";
+    Ocsimap_config.os_db_host := Some "%%PGHOST%%";
+    Ocsimap_config.os_db_user :=
+      (let u = "%%PGUSER%%" in if u = "" then None else Some u);
+    Ocsimap_config.os_db_password := Some "%%PGPASSWORD%%";
+    Ocsimap_config.os_db_port := Some %%PGPORT%%;
+    Ocsimap_config.app_name := 
+      Filename.chop_suffix
+        (Unix.readlink "local/var/www/ocsimap/ocsimap.js") ".js" ;
+    Ocsimap_config.css_name :=
+      Unix.readlink "local/var/www/ocsimap/css/ocsimap.css";
+    (* As <wasm> in the configuration file: the page loads the WASM version
+       of the client program in the browsers that support it, and the
+       JavaScript version in the others. There is no link without WASM
+       (USE_WASM in Makefile.options). *)
+    Ocsimap_config.wasm_name :=
+      (try Unix.readlink "local/var/www/ocsimap/ocsimap.wasm.js"
+       with Unix.Unix_error (Unix.ENOENT, _, _) -> "");
+    Eliom.Config.set_enable_wasm (!Ocsimap_config.wasm_name <> "");
+  end

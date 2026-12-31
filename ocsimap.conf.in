@@ -1,0 +1,91 @@
+%%% This is the template for your configuration file. The %%VALUES%% below are
+%%% taken from the Makefile to generate the actual configuration files.
+%%% This comment will disappear.
+<!-- %%WARNING%% -->
+<ocsigen>
+  <server>
+    <port>%%PORT%%</port>
+    %%% Only set for running, not for testing
+    %%USERGROUP%%
+    <logdir>%%LOGDIR%%</logdir>
+    <charset>utf-8</charset>
+    <uploaddir>/tmp</uploaddir> <!-- Customize this -->
+    <!-- The absolute links take the host name of the request. In production,
+         behind a reverse proxy or when the application sends links by
+         email, as the activation links of Ocsigen Start, add
+         <usedefaulthostname/> here, and give the public host name, port and
+         protocol to <host> below (attributes defaulthostname,
+         defaulthttpport and defaultprotocol): the links then use them,
+         rather than the Host header of the request, which a client can
+         forge. -->
+    %%% Only set when debugging
+    %%DEBUGMODE%%
+    <extension findlib-package="ocsigenserver.ext.accesscontrol"/>
+    <extension findlib-package="ocsigenserver.ext.cors"/>
+    <commandpipe>%%CMDPIPE%%</commandpipe>
+    <extension findlib-package="ocsigenserver.ext.staticmod"/>
+    <!-- we use the PostgreSQL backend for ocsipersist,
+         but there is also a DBM and an SQLite backend -->
+    <!--
+    <extension findlib-package="ocsipersist-dbm-config">
+      <delayloading val="false"/>
+      <store dir="%%DATADIR%%"/>
+      <ocsidbm name="ocsidbm"/>
+    </extension>
+    -->
+    <!--
+    <extension findlib-package="ocsipersist-sqlite-config">
+      <database file="%%DATADIR%%/ocsidb"/>
+    </extension>
+    -->
+    <extension findlib-package="ocsipersist-pgsql-config">
+      <database
+        host="%%DB_HOST%%"
+        port="%%DB_PORT%%"
+        user="%%DB_USER%%"
+        password="%%DB_PASSWORD%%"
+        database="ocsipersist_ocsimap"
+      />
+    </extension>
+    <extension findlib-package="eliom.server">
+      <!-- Ask Eliom to ignore UTM parameters and others: -->
+      <ignoredgetparams regexp="utm_[a-z]*|[a-z]*clid|li_fat_id"/>
+      <!-- WebAssembly support with automatic browser detection, enabled
+           when the WASM client is built (USE_WASM in Makefile.options): -->
+      <wasm enabled="%%WASMENABLED%%"/>
+<!-- Uncomment if you are using https only and want secure cookies:
+       <securecookies value="true" />
+  -->
+    </extension>
+    %%% This will include the packages defined as SERVER_PACKAGES in your Makefile:
+    %%PACKAGES%%
+    <host hostfilter="*">
+      <static dir="%%FILESDIR%%" />
+      %%ELIOM_MODULES%%
+      <eliommodule findlib-package="%%PROJECT_NAME%%">
+        <app name="%%APPNAME%%" css="%%CSSNAME%%" %%WASMATTR%% />
+        <avatars dir="%%FILESDIR%%/avatars" />
+        <os-db
+          host="%%DB_HOST%%"
+          port="%%DB_PORT%%"
+          user="%%DB_USER%%"
+          password="%%DB_PASSWORD%%"
+          database="%%DB_NAME%%"
+        />
+      </eliommodule>
+      <eliom/>
+      <if>
+        <!-- Remove the condition (or change it to true) if you're serving an iOS app and having
+             "Origin null is not allowed by Access-Control-Allow-Origin.",
+             since with iOS WkWebView, your origin is a local HTML file on the iOS platform. -->
+        <header name="origin" regexp="http://localhost:8000"/>
+        <then>
+          <cors max_age="86400"
+            credentials="true"
+            methods="POST,GET,HEAD"
+            exposed_headers="x-eliom-application,x-eliom-location,x-eliom-set-process-cookies,x-eliom-set-cookie-substitutes"/>
+        </then>
+      </if>
+    </host>
+  </server>
+</ocsigen>
