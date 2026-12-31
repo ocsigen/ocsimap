@@ -37,9 +37,7 @@ let%shared () =
     ~service:Os.Services.update_language_service
     Ocsimap_handlers.update_language_handler;
   Ocsimap_base.App.register ~service:Os.Services.main_service
-    (Ocsimap_page.Opt.connected_page
-       Ocsimap_handlers.main_service_handler
-    );
+    (Ocsimap_page.Opt.connected_page Ocsimap_handlers.main_service_handler);
   Ocsimap_base.App.register ~service:Ocsimap_services.about_service
     (Ocsimap_page.Opt.connected_page Ocsimap_handlers.about_handler);
   Ocsimap_base.App.register ~service:Ocsimap_services.settings_service

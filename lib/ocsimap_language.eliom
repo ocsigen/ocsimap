@@ -45,8 +45,7 @@ let%server _ =
       (* Set language according to user preferences. *)
       let%lwt language =
         match%lwt Os.User.get_language userid with
-        | Some lang ->
-            Lwt.return (Ocsimap_i18n.guess_language_of_string lang)
+        | Some lang -> Lwt.return (Ocsimap_i18n.guess_language_of_string lang)
         | None ->
             let%lwt best_language = best_matched_language () in
             ignore

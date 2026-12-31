@@ -99,8 +99,7 @@ let%shared action_link_handler myid_o akey () =
                 ]
             ]
           in
-          Ocsimap_base.App.send
-            (Ocsimap_page.make_page (Os.Page.content page))
+          Ocsimap_base.App.send (Ocsimap_page.make_page (Os.Page.content page))
         else
           let page =
             [ div
@@ -113,8 +112,7 @@ let%shared action_link_handler myid_o akey () =
                 ]
             ]
           in
-          Ocsimap_base.App.send
-            (Ocsimap_page.make_page (Os.Page.content page))
+          Ocsimap_base.App.send (Ocsimap_page.make_page (Os.Page.content page))
       else
         (*VVV In that case we must do something more complex. Check
                whether myid = userid and ask the user what he wants to

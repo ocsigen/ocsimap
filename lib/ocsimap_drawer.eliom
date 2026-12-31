@@ -9,9 +9,7 @@ let%shared item text service =
   li [a ~a:[a_class ["os-drawer-item"]] ~service [txt text] ()]
 
 let%shared user_menu () =
-  [ item
-      [%i18n S.settings ~capitalize:true]
-      Ocsimap_services.settings_service
+  [ item [%i18n S.settings ~capitalize:true] Ocsimap_services.settings_service
   ; Eliom.Content.Html.F.li
       [ Os.User_view.disconnect_link
           ~text_logout:[%i18n S.logout ~capitalize:true]

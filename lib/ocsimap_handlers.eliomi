@@ -27,10 +27,7 @@ val%shared forgot_password_handler : unit -> string -> unit Lwt.t
     {!Os.Handlers.forgot_password_handler} with the main service. *)
 
 val%shared action_link_handler :
-     Os.Types.User.id option
-  -> string
-  -> unit
-  -> Ocsimap_base.App.result Lwt.t
+  Os.Types.User.id option -> string -> unit -> Ocsimap_base.App.result Lwt.t
 
 val%shared set_password_handler :
      unit

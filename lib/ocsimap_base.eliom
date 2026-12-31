@@ -8,9 +8,7 @@ let%shared displayed_app_name = "ocsimap"
 
 (* Database initialization *)
 let () =
-  Os.Db.init
-    ?host:!Ocsimap_config.os_db_host
-    ?port:!Ocsimap_config.os_db_port
+  Os.Db.init ?host:!Ocsimap_config.os_db_host ?port:!Ocsimap_config.os_db_port
     ?user:!Ocsimap_config.os_db_user
     ?password:!Ocsimap_config.os_db_password
     ?database:!Ocsimap_config.os_db_database
