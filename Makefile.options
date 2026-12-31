@@ -119,8 +119,7 @@ EXTERNAL_CSS_FILES    := $(SHAREDIR_OT_CSS)/ot_buttons.css \
 CSS_FILES             := $(LOCAL_STATIC_DEFAULTCSS)/fonts.css \
                          $(LOCAL_STATIC_CSS)/font-awesome.min.css \
                          $(EXTERNAL_CSS_FILES) \
-                         $(LOCAL_STATIC_DEFAULTCSS)/os.css \
-                         $(LOCAL_STATIC_DEFAULTCSS)/demo.css
+                         $(LOCAL_STATIC_DEFAULTCSS)/os.css
 # CSS destination
 CSSDIR                := $(TEST_PREFIX)$(ELIOMSTATICDIR)/css
 CSS_PREFIX            := $(CSSDIR)/$(PROJECT_NAME)

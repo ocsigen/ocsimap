@@ -47,23 +47,6 @@
      fr)))))
 
 (rule
- (target ocsimap_Demo_i18n.eliom)
- (action
-  (with-stdout-to
-   %{target}
-   (with-stdin-from
-    %{dep:../assets/ocsimap_Demo_i18n.tsv}
-    (run
-     ocsigen-i18n
-     --eliom
-     --primary
-     ocsimap_i18n.eliom
-     --languages
-     en,fr
-     --default-language
-     fr)))))
-
-(rule
  (target ocsimap_static_config.eliom)
  (action
   (with-stdout-to

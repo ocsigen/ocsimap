@@ -25,7 +25,6 @@ let%shared make ?user () =
   let items =
     item [%i18n S.home ~capitalize:true] Os.Services.main_service
     :: item [%i18n S.about ~capitalize:true] Ocsimap_services.about_service
-    :: Demo_tools.drawer_contents ()
     :: items
   in
   let menu = ul ~a:[a_class ["os-drawer-menu"]] items in
