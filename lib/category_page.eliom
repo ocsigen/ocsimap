@@ -10,14 +10,9 @@ let%rpc find_places (category : Category.t) (bounds : Bounds.t) (offset : int) :
   Place_db.find_in category bounds ~near:(Bounds.centre bounds)
     ~offset:(max 0 offset) ~limit:20
 
-let%shared place_row ~near ({Place.id; name; address; position; _} as place) =
-  Row.link
-    (Marker.drawing (Marker.place place))
-    ~trailing:
-      (F.span [F.txt (Notation.distance (Lonlat.distance near position))])
-    ~title:[F.txt name]
-    ~detail:(List.map F.txt (Option.to_list address))
-    (Link.to_ Place_services.place_service id)
+let%shared place_row ~near place =
+  let distance = Lonlat.distance near place.Place.position in
+  Place_row.make place ~trailing:(F.span [F.txt (Notation.distance distance)])
 
 (* The rows of places, and their markers. *)
 let%shared rows_and_markers ~near places =
