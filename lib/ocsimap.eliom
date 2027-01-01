@@ -44,6 +44,8 @@ let%shared () =
     (Ocsimap_page.Opt.connected_page Ocsimap_handlers.settings_handler);
   Ocsimap_base.App.register ~service:Search_services.search_service
     (Ocsimap_page.Opt.connected_page Search_handlers.search_handler);
+  Ocsimap_base.App.register ~service:Search_services.category_service
+    (Ocsimap_page.Opt.connected_page Search_handlers.category_handler);
   Ocsimap_base.App.register ~service:Place_services.place_service
     (Ocsimap_page.Opt.connected_page Place_handlers.place_handler);
   Ocsimap_base.App.register ~service:Place_services.point_service
