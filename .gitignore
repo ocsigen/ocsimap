@@ -3,6 +3,7 @@ local_db
 
 # Local server configuration
 local
+Makefile.local
 
 # Eliom
 .depend
