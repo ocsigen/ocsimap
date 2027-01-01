@@ -30,6 +30,10 @@ val%client delete : Osm_id.t -> Review.news option Lwt.t
 val%server delete_of_anybody : Review.id -> unit Lwt.t
 (** For the moderators. *)
 
+val%server tell_deletion : Osm_id.t * Review.id -> unit Lwt.t
+(** Takes a review that does not exist any more off the pages that show it. An
+    error is only logged. *)
+
 val%client add_photo :
   Osm_id.t -> Js_of_ocaml.File.file Js_of_ocaml.Js.t -> Review.news option Lwt.t
 (** Joins a picture to the review of the user. [None] if it is not one that the

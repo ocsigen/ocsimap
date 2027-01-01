@@ -207,6 +207,11 @@ let%shared data () =
           [txt [%i18n S.export_data]]
           ()
       )
+    ; Control.button ~icon:Trash [%i18n S.delete_account]
+        ~a:
+          [ Eliom.Content.Html.F.a_onclick
+              [%client fun _ -> Error_report.async Account_deletion.ask]
+          ]
     ]
 
 let%shared moderation = function

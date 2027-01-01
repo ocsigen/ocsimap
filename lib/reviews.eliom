@@ -69,6 +69,10 @@ let%rpc delete myid (place : Osm_id.t) : Review.news option Lwt.t =
   | Some (id, files) -> deleted place id files
   | None -> Lwt.return_none
 
+let%server tell_deletion (place, id) =
+  try%lwt Lwt.map ignore (news place (Review.Deleted id))
+  with e -> Error_report.log e; Lwt.return_unit
+
 let%server delete_of_anybody id =
   match%lwt Review_db.delete_of_anybody id with
   | Some (place, files) -> Lwt.map ignore (deleted place id files)

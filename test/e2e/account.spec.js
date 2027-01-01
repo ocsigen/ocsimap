@@ -1,7 +1,8 @@
 // Accounts: the forms of Ocsigen Start work in the application.
 "use strict";
+const path = require("node:path");
 const { test, expect } = require("@playwright/test");
-const { signIn, follow, open } = require("./helpers");
+const { signIn, follow, open, openPopup } = require("./helpers");
 
 // A radio button is hidden under its drawing.
 const choose = (page, name) =>
@@ -84,4 +85,56 @@ test("download the data of the user", async ({ page }) => {
     emails: ["louise@ocsimap.test"],
     addresses: [{ kind: "home" }, { kind: "work" }],
   });
+});
+
+test("delete an account", async ({ page, browser }, { project }) => {
+  const account = `leaver-${project.name}`;
+  await signIn(page, account);
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  const other = await (await browser.newContext()).newPage();
+  await signIn(other, account);
+  await expect(other.locator(".os-sign-in-btn")).toHaveCount(0);
+  const visitor = await (await browser.newContext()).newPage();
+  const place = "/place/n11259580512";
+  await open(visitor, place);
+  const review = visitor.locator(".ocsimap-reviews li", {
+    hasText: `De la part de ${account}@ocsimap.test`,
+  });
+  await expect(review).toBeAttached();
+
+  const popup = page.locator(".ot-popup");
+  await open(page, place);
+  await openPopup(page, page.getByRole("button", { name: /mon avis/ }));
+  await popup
+    .locator("input[type=file]")
+    .setInputFiles(path.join(__dirname, "turned.jpg"));
+  await popup.getByRole("button", { name: "Publier" }).click();
+  const photo = visitor.getByRole("img", {
+    name: `Photo de Alix ${account}`,
+    exact: true,
+  });
+  await expect(photo).toBeAttached();
+  const url = await photo.evaluate((image) => image.src);
+
+  await open(page, "/settings");
+  const name = "Supprimer mon compte";
+  await openPopup(page, page.getByRole("button", { name }));
+  const password = popup.getByPlaceholder("Votre mot de passe");
+  await password.fill("wrong");
+  await password.press("Enter");
+  await expect(popup.getByRole("alert")).toHaveText("Mauvais mot de passe");
+  await password.fill("ocsimap");
+  await password.press("Enter");
+
+  // Every session is closed, and the account does not exist any more.
+  await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();
+  await expect(other.locator(".os-sign-in-btn")).not.toHaveCount(0);
+  await signIn(page, account);
+  await expect(page.locator("#os-msg")).toContainText("No such user");
+
+  // The review disappears in front of those who are reading it.
+  await expect(review).toHaveCount(0);
+  expect((await visitor.request.get(url)).status()).toBe(404);
+  await other.context().close();
+  await visitor.context().close();
 });

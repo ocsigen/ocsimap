@@ -2,17 +2,25 @@
 -- Louise has addresses and lists, Nadia is a moderator, and the last one has not
 -- given its name yet.
 -- Each project of playwright.config.js has an account that its tests change, and
--- that starts with nothing. The reviews, all invented, are those of a museum.
--- Replayable.
+-- that starts with nothing, and another one that they delete. The reviews, all
+-- invented, are those of two museums. Replayable.
 
 \set ON_ERROR_STOP true
 
 BEGIN;
 
 CREATE TEMPORARY TABLE project ON COMMIT DROP AS
-SELECT browser || size || '@ocsimap.test' AS email
+SELECT browser, size, browser || size || '@ocsimap.test' AS email
 FROM unnest(ARRAY['chromium', 'firefox', 'webkit']) AS browser,
      unnest(ARRAY['', '-phone']) AS size;
+
+CREATE TEMPORARY TABLE leaver ON COMMIT DROP AS
+SELECT 'leaver-' || browser || size AS name,
+       'leaver-' || browser || size || '@ocsimap.test' AS email
+FROM project;
+
+DELETE FROM ocsigen_start.users
+WHERE main_email IN (SELECT email::citext FROM leaver);
 
 INSERT INTO ocsigen_start.users (firstname, lastname, main_email, password)
 SELECT firstname, lastname, email,
@@ -20,7 +28,8 @@ SELECT firstname, lastname, email,
 FROM (VALUES ('Louise', 'Garnier', 'louise@ocsimap.test'),
              ('Nadia', 'Benali', 'nadia@ocsimap.test'),
              ('', '', 'new@ocsimap.test')
-      UNION SELECT 'Sacha', 'Petit', email FROM project)
+      UNION SELECT 'Sacha', 'Petit', email FROM project
+      UNION SELECT 'Alix', name, email FROM leaver)
      AS person (firstname, lastname, email)
 WHERE NOT EXISTS (SELECT FROM ocsigen_start.emails e
                   WHERE e.email = person.email::citext);
@@ -44,6 +53,7 @@ FROM ocsigen_start.users,
              ('work', '10 rue de Rivoli, 75004 Paris', 2.35877, 48.85559))
      AS anchor (kind, address, lon, lat)
 WHERE main_email = 'louise@ocsimap.test'
+   OR main_email IN (SELECT email::citext FROM leaver)
 ON CONFLICT (userid, kind) DO NOTHING;
 
 INSERT INTO ocsimap.list (userid, name, symbol, tint)
@@ -52,6 +62,7 @@ FROM ocsigen_start.users,
      (VALUES ('Favoris', 'heart', 'pink'), ('À visiter', 'flag', 'orange'))
      AS list (name, symbol, tint)
 WHERE main_email = 'louise@ocsimap.test'
+   OR main_email IN (SELECT email::citext FROM leaver)
 ON CONFLICT (userid, name) DO NOTHING;
 
 CREATE TEMPORARY TABLE tester ON COMMIT DROP AS
@@ -95,5 +106,10 @@ DELETE FROM ocsimap.review WHERE osm = 'w56640163';
 INSERT INTO ocsimap.review (userid, osm, rating, text, date)
 SELECT userid, 'w56640163', rating, text, now() - days * interval '1 day'
 FROM review JOIN ocsigen_start.users ON main_email = email;
+
+DELETE FROM ocsimap.review WHERE osm = 'n11259580512';
+INSERT INTO ocsimap.review (userid, osm, rating, text)
+SELECT userid, 'n11259580512', 4, 'De la part de ' || email
+FROM leaver JOIN ocsigen_start.users ON main_email = email::citext;
 
 COMMIT;
