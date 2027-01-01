@@ -65,6 +65,8 @@ page_not_found	Page not found	Page introuvable
 map	Map	Carte
 map_unavailable	The map cannot be displayed. Reload the page, or try another browser.	La carte ne peut pas être affichée. Rechargez la page ou essayez un autre navigateur.
 back	{{{capitalize?B||b}}}ack	{{{capitalize?R||r}}}etour
+explore	Explore	Explorer
+account_of	Account of {{name}}	Compte de {{name}}
 zoom_in	Zoom in	Zoomer
 zoom_out	Zoom out	Dézoomer
 my_position	My position	Ma position
@@ -77,6 +79,7 @@ category_museum	Museum{{{many?s||}}}	Musée{{{many?s||}}}
 category_park	Park{{{many?s||}}}	Parc{{{many?s||}}}
 category_hotel	Hotel{{{many?s||}}}	Hôtel{{{many?s||}}}
 category_station	Station{{{many?s||}}}	Station{{{many?s||}}}
+categories	Categories	Catégories
 kind_street	Street	Rue
 kind_address	Address	Adresse
 kind_town	Town	Commune
@@ -98,6 +101,7 @@ wheelchair_limited	Limited access with a wheelchair	Accès partiel en fauteuil r
 wheelchair_not_accessible	Not accessible with a wheelchair	Non accessible en fauteuil roulant
 reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
 rated	rated {{rating}} out of 5	noté {{rating}} sur 5
+search_placeholder	Where to?	Où allez-vous ?
 marker	Marker	Repère
 request_failed	This could not be loaded. Check your connection, then try again.	Le chargement a échoué. Vérifiez votre connexion, puis réessayez.
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
