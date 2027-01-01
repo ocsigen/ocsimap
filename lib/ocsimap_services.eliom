@@ -29,4 +29,4 @@ let%client openstreetmap_service = ~%openstreetmap_service
 
 (* The OS lib needs access to the settings service to perform
    redirections to it. We need to register it *)
-let%server () = Os.Services.register_settings_service settings_service
+let%shared () = Os.Services.register_settings_service settings_service
