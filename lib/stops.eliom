@@ -21,3 +21,22 @@ let%rpc find (endpoint : Endpoint.t) : Stop.t option Lwt.t =
            (fun address -> Stop.Mine address)
            (User_address.find kind addresses)
         )
+
+let%server address = function
+  | Stop.Place {name; address; position; _} ->
+      Some (String.concat ", " (name :: Option.to_list address), position)
+  | Point {address; position} ->
+      Some (Option.value address ~default:(Lonlat.to_string position), position)
+  | Mine {address; position; _} -> Some (address, position)
+  | Here -> None
+
+let%rpc set_my_address myid (kind : User_address.kind) (endpoint : Endpoint.t) :
+    unit Lwt.t =
+  let%lwt stop = find endpoint in
+  match Option.bind stop address with
+  | None -> Lwt.fail Not_found
+  | Some (address, position) ->
+      User_address_db.set myid {kind; address; position}
+
+let%rpc delete_my_address myid (kind : User_address.kind) : unit Lwt.t =
+  User_address_db.delete myid kind

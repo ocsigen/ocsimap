@@ -66,3 +66,13 @@ let%server route_profile =
         )]
     ~of_string:(decode Route_profile.of_string)
     ~to_string:Route_profile.to_string
+
+let%server address_kind =
+  Eliom.Parameter.user_type
+    ~client_to_and_of:
+      [%client
+        ( codec User_address.kind_of_string User_address.string_of_kind
+          : User_address.kind Eliom.Parameter.to_and_of
+        )]
+    ~of_string:(decode User_address.kind_of_string)
+    ~to_string:User_address.string_of_kind

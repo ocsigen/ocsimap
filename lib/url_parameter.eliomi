@@ -19,3 +19,4 @@ val%server osm_id : Osm_id.t t
 val%server category : Category.t t
 val%server endpoint : Endpoint.t t
 val%server route_profile : Route_profile.t t
+val%server address_kind : User_address.kind t

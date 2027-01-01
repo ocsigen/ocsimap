@@ -16,3 +16,23 @@ let of_user userid =
     {User_address.kind = kind kind_name; address; position = {lon; lat}}
   in
   Lwt.return (List.map address rows)
+
+let set userid {User_address.kind; address; position = {lon; lat}} =
+  let kind = User_address.string_of_kind kind in
+  full_transaction_block (fun dbh ->
+      [%pgsql
+        dbh
+          "INSERT INTO ocsimap.user_address (userid, kind, address, lon, lat) \
+           VALUES ($userid, $kind, $address, $lon, $lat) ON CONFLICT (userid, \
+           kind) DO UPDATE SET address = EXCLUDED.address, lon = EXCLUDED.lon, \
+           lat = EXCLUDED.lat"]
+  )
+
+let delete userid kind =
+  let kind = User_address.string_of_kind kind in
+  full_transaction_block (fun dbh ->
+      [%pgsql
+        dbh
+          "DELETE FROM ocsimap.user_address WHERE userid = $userid AND kind = \
+           $kind"]
+  )

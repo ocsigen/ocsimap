@@ -24,3 +24,11 @@ let%shared list_handler myid id () =
       let markers, panel = Saved_page.list_page list in
       Ocsimap_container.page (Some myid) ~markers ~subject:(positions markers)
         panel
+
+let%shared address_handler myid kind () =
+  let%lwt addresses = Stops.my_addresses () in
+  let address = User_address.find kind addresses in
+  let panel, touch = Address_page.make kind address in
+  let markers = List.map Marker.user_address (Option.to_list address) in
+  Ocsimap_container.page (Some myid) ~privacy:Private ~touch ~markers
+    ~subject:(positions markers) panel

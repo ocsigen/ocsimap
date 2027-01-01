@@ -46,6 +46,13 @@ let%shared saved_place {Saved_list.symbol; tint; _} {Place.id; name; position; _
   milestone ~label:(Spoken name) ~page:id (User tint) (Icon.of_symbol symbol)
     position
 
+let%shared user_address {User_address.kind; position; _} =
+  milestone
+    ~label:(Shown (Notation.address_kind kind))
+    Brand
+    (Icon.of_address_kind kind)
+    position
+
 let%shared selected_place ({Place.name; _} as place) =
   of_place place ~label:(Shown name) ~emphasis:Selected
 

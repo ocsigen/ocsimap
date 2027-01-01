@@ -59,6 +59,10 @@ let%shared () =
   Ocsimap_base.App.register ~service:Saved_services.list_service
     (Ocsimap_page.connected_page ~fallback:Saved_handlers.sign_in
        Saved_handlers.list_handler
+    );
+  Ocsimap_base.App.register ~service:Saved_services.address_service
+    (Ocsimap_page.connected_page ~fallback:Saved_handlers.sign_in
+       Saved_handlers.address_handler
     )
 
 let%server () =
