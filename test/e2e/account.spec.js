@@ -110,6 +110,7 @@ test("change the picture of the user", async ({ page }, { project }) => {
 });
 
 test("delete an account", async ({ page, browser }, { project }) => {
+  test.slow(); // Three windows, each with its map
   const account = `leaver-${project.name}`;
   await signIn(page, account);
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);

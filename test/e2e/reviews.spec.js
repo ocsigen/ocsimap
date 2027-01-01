@@ -165,6 +165,7 @@ test("photos join a review, and the page of the place", async ({
   page,
   browser,
 }, { project }) => {
+  test.slow(); // Two windows, each with its map
   const visitor = await browser.newPage();
   await open(visitor, otherMuseum);
   await signIn(page, project.name);
