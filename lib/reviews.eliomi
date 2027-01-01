@@ -27,6 +27,9 @@ val%client publish :
 val%client delete : Osm_id.t -> Review.news option Lwt.t
 (** Deletes that of the user. [None] if there was none. *)
 
+val%server delete_of_anybody : Review.id -> unit Lwt.t
+(** For the moderators. *)
+
 val%client add_photo :
   Osm_id.t -> Js_of_ocaml.File.file Js_of_ocaml.Js.t -> Review.news option Lwt.t
 (** Joins a picture to the review of the user. [None] if it is not one that the

@@ -69,6 +69,8 @@ module%shared Page_config = struct
     let message =
       match exn with
       | Eliom.Common.Eliom_404 -> [%i18n S.page_not_found]
+      | Os.Session.(Not_connected | Permission_denied) ->
+          [%i18n S.page_not_allowed]
       | exn when debugmode () -> Printexc.to_string exn
       | _ -> [%i18n S.error_occurred]
     in

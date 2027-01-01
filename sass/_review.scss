@@ -25,7 +25,8 @@
   }
 }
 
-.ocsimap-reviews li {
+.ocsimap-reviews li,
+.ocsimap-reports > li {
   display: grid;
   gap: 8px;
   padding: 14px 0;
@@ -51,4 +52,10 @@
   }
 
   > p { white-space: pre-line; }
+}
+
+/* It has the margins of the panel. */
+.ocsimap-reports {
+  .ocsimap-photos { margin: 0; }
+  .ocsimap-actions { padding: 0; }
 }

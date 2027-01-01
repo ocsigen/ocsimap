@@ -69,6 +69,11 @@ let%rpc delete myid (place : Osm_id.t) : Review.news option Lwt.t =
   | Some (id, files) -> deleted place id files
   | None -> Lwt.return_none
 
+let%server delete_of_anybody id =
+  match%lwt Review_db.delete_of_anybody id with
+  | Some (place, files) -> Lwt.map ignore (deleted place id files)
+  | None -> Lwt.return_unit
+
 let%server add_file myid place file =
   let%lwt is_added =
     try%lwt Review_db.add_photo myid place file

@@ -63,7 +63,9 @@ let%shared () =
   Ocsimap_base.App.register ~service:Saved_services.address_service
     (Ocsimap_page.connected_page ~fallback:Saved_handlers.sign_in
        Saved_handlers.address_handler
-    )
+    );
+  Ocsimap_base.App.register ~service:Moderation_services.moderation_service
+    (Ocsimap_page.connected_page Moderation_handlers.moderation_handler)
 
 let%server () =
   Eliom.Registration.Ocaml.register

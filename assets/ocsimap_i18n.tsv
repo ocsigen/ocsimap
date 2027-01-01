@@ -220,3 +220,10 @@ reason_missing	Choose a reason first.	Choisissez d’abord une raison.
 too_many_reports	You have reported many reviews today. Come back tomorrow.	Vous avez signalé beaucoup d’avis aujourd’hui. Revenez demain.
 thanks_for_report	Thank you: a moderator will read this review.	Merci : un modérateur lira cet avis.
 sign_in_to_report	Sign in to report a review.	Connectez-vous pour signaler un avis.
+moderation	Moderation	Modération
+reported_reviews	Reported reviews	Avis signalés
+no_report	No review waits for a decision.	Aucun avis n’attend de décision.
+keep_review	Keep	Garder
+delete_reported_question	Delete this review? This is final.	Supprimer cet avis ? C’est définitif.
+page_not_allowed	You cannot see this page.	Vous n’avez pas accès à cette page.
+reported_for	Reported: {{reasons}}	Signalé : {{reasons}}

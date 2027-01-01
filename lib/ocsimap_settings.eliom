@@ -209,6 +209,15 @@ let%shared data () =
       )
     ]
 
+let%shared moderation = function
+  | false -> []
+  | true ->
+      [ section [%i18n S.moderation]
+          [ Control.link ~icon:Flag [%i18n S.reported_reviews]
+              (Link.to_ Moderation_services.moderation_service ())
+          ]
+      ]
+
 let%shared connection () =
   section [%i18n S.connection]
     [ Os.User_view.disconnect_link
@@ -217,17 +226,20 @@ let%shared connection () =
     ]
 
 let%shared settings_content () =
-  let%lwt preferences, (addresses, email_addresses) =
-    Lwt.both (User_preferences.get ())
+  let%lwt (preferences, is_moderator), (addresses, email_addresses) =
+    Lwt.both
+      (Lwt.both (User_preferences.get ()) (Moderator.am_i ()))
       (Lwt.both (Stops.my_addresses ()) (email_addresses ()))
   in
   Lwt.return
-    [ language ()
-    ; theme preferences
-    ; mode preferences
-    ; section [%i18n S.my_addresses] [Row.list (Address_page.links addresses)]
-    ; profile ()
-    ; email_addresses
-    ; data ()
-    ; connection ()
-    ]
+    ([ language ()
+     ; theme preferences
+     ; mode preferences
+     ; section [%i18n S.my_addresses] [Row.list (Address_page.links addresses)]
+     ; profile ()
+     ; email_addresses
+     ; data ()
+     ]
+    @ moderation is_moderator
+    @ [connection ()]
+    )
