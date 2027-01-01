@@ -2,7 +2,35 @@
 "use strict";
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
-const { signIn, follow, open, openPopup } = require("./helpers");
+const {
+  signIn,
+  signInHere,
+  follow,
+  open,
+  openPopup,
+} = require("./helpers");
+
+// Opens a link that Ocsigen Start sends by email
+const openLink = (page, path, key) =>
+  page.goto(
+    `${path}?${new URLSearchParams({
+      __eliom_na__name: "action_link",
+      __na_eliom_actionkey: key,
+    })}`,
+  );
+
+// Fills the form of the settings, without [current] if it is not asked
+async function changePassword(page, password, current) {
+  const form = page.locator("form", {
+    has: page.getByPlaceholder("Nouveau mot de passe"),
+  });
+  const currentField = form.getByPlaceholder("Mot de passe actuel");
+  if (current === undefined) await expect(currentField).toHaveCount(0);
+  else await currentField.fill(current);
+  await form.getByPlaceholder("Nouveau mot de passe").fill(password);
+  await form.getByPlaceholder("Retapez votre mot de passe").fill(password);
+  await form.getByRole("button", { name: "Changer le mot de passe" }).click();
+}
 
 // A radio button is hidden under its drawing.
 const choose = (page, name) =>
@@ -109,6 +137,75 @@ test("change the picture of the user", async ({ page }, { project }) => {
   await expect(shown).toHaveJSProperty("src", src);
 });
 
+test("the current password protects the account", async ({ page, browser }, {
+  project,
+}) => {
+  test.slow(); // Two windows, each with its map
+  const account = `owner-${project.name}`;
+  const message = page.locator("#os-msg");
+  await signIn(page, account);
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  const other = await (await browser.newContext()).newPage();
+  await signIn(other, account);
+  await expect(other.locator(".os-sign-in-btn")).toHaveCount(0);
+
+  const addEmail = async (email, password) => {
+    const form = page.locator("form", {
+      has: page.getByPlaceholder("Adresse e-mail"),
+    });
+    await form.getByPlaceholder("Adresse e-mail").fill(email);
+    await form.getByPlaceholder("Mot de passe actuel").fill(password);
+    await form.getByRole("button", { name: "Ajouter" }).click();
+  };
+  const email = `second-${account}@ocsimap.test`;
+  await addEmail(email, "wrong");
+  await expect(message).toContainText("Mauvais mot de passe");
+  await expect(page.getByText(email)).toHaveCount(0);
+  await addEmail(email, "ocsimap");
+  await expect(page.getByText(email)).toBeVisible();
+
+  await changePassword(page, "changed", "wrong");
+  await expect(message).toContainText("Mauvais mot de passe");
+  await open(other, "/settings");
+  await expect(other.getByPlaceholder("Nouveau mot de passe")).toBeVisible();
+  await changePassword(page, "changed", "ocsimap");
+  await expect(message).toContainText("Votre mot de passe a été modifié.");
+
+  // The other sessions are closed, and the former password is refused.
+  await expect(other.locator(".os-sign-in-btn")).not.toHaveCount(0);
+  await signInHere(other, account);
+  await expect(other.locator("#os-msg")).toContainText("Wrong password");
+  await page.reload();
+  await expect(page.getByPlaceholder("Nouveau mot de passe")).toBeVisible();
+  await other.context().close();
+});
+
+test("choose a new password after the former one is forgotten", async ({
+  page,
+}, { project }) => {
+  const account = `forgetful-${project.name}`;
+  const message = page.locator("#os-msg");
+  const forgotten = page.getByRole("button", { name: "Mot de passe oublié" });
+  await openLink(page, "/settings", account);
+  await expect(page.getByPlaceholder("Nouveau mot de passe")).toBeVisible();
+  await expect(forgotten).toHaveCount(0);
+  await changePassword(page, "found");
+  await expect(message).toContainText("Votre mot de passe a été modifié.");
+  await expect(forgotten).toBeVisible();
+
+  // The next link goes to the new main address.
+  await page.getByRole("button", { name: "Définir comme e-mail" }).click();
+  const name = `Supprimer l’adresse ${account}@ocsimap.test`;
+  const popup = await openPopup(
+    page,
+    page.getByRole("button", { name, exact: true }),
+  );
+  await popup.locator(".ot-popup-yes").click();
+  await expect(page.getByText(`${account}@ocsimap.test`)).toHaveCount(1);
+  await forgotten.click();
+  await expect(message).toContainText("An email was sent to this address");
+});
+
 test("delete an account", async ({ page, browser }, { project }) => {
   test.slow(); // Three windows, each with its map
   const account = `leaver-${project.name}`;
@@ -166,16 +263,11 @@ test("delete an account that has no password yet", async ({ page }, {
   project,
 }) => {
   const account = `newcomer-${project.name}`;
-  // What the activation link of Ocsigen Start leads to
-  const link = new URLSearchParams({
-    __eliom_na__name: "action_link",
-    __na_eliom_actionkey: account,
-  });
-  await page.goto(`/?${link}`);
+  await openLink(page, "/", account);
   await expect(page).toHaveTitle("Bienvenue ! · Ocsimap");
   const name = "Supprimer mon compte";
   const popup = await openPopup(page, page.getByRole("button", { name }));
-  await expect(popup).toContainText("Supprimer votre compte ?");
+  await expect(popup).toContainText("Supprimer votre compte, vos listes");
   await popup.locator(".ot-popup-yes").click();
 
   await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();

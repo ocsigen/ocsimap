@@ -207,13 +207,16 @@ light	Light	Clair
 dark	Dark	Sombre
 usual_travel_mode	Usual travel mode	Mode de déplacement habituel
 my_profile	My profile	Mon profil
+current_password	Current password	Mot de passe actuel
 new_password	New password	Nouveau mot de passe
 change_password	Change the password	Changer le mot de passe
 my_emails	My email addresses	Mes adresses e-mail
 add	Add	Ajouter
 remove_email	Remove the address {{email}}	Supprimer l’adresse {{email}}
 remove_email_question	Remove the address {{email}} from your account?	Supprimer l’adresse {{email}} de votre compte ?
-password_changed	Your password is changed.	Votre mot de passe est changé.
+password_changed	Your password has been changed.	Votre mot de passe a été modifié.
+empty_password	Choose a password.	Choisissez un mot de passe.
+current_password_needed	Enter your current password.	Indiquez votre mot de passe actuel.
 my_photo	My picture	Ma photo
 crop_area	Part to keep	Partie à garder
 crop_top	Top edge	Bord du haut
@@ -225,7 +228,7 @@ my_data	My data	Mes données
 export_data	Download my data	Télécharger mes données
 delete_account	Delete my account	Supprimer mon compte
 delete_account_warning	Your account, your lists, your addresses and your reviews will be erased. This cannot be undone.	Votre compte, vos listes, vos adresses et vos avis seront effacés. C’est définitif.
-delete_account_question	Delete your account? This is final.	Supprimer votre compte ? C’est définitif.
+delete_account_question	Delete your account, your lists, your addresses and your reviews? This is final.	Supprimer votre compte, vos listes, vos adresses et vos avis ? C’est définitif.
 connection	Connection	Connexion
 photos	Photos	Photos
 photo_by	Photo by {{name}}	Photo de {{name}}

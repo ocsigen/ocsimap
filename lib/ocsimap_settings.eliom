@@ -135,22 +135,55 @@ let%shared language () =
         )]
     )
 
-let%shared profile () =
+let%shared forgotten_password_button email =
+  Control.button ~icon:Replay
+    [%i18n S.forgot_your_password_q ~capitalize:true]
+    ~a:
+      [ Eliom.Content.Html.F.a_onclick
+          [%client
+            fun _ ->
+              Error_report.async (fun () ->
+                  Eliom.Client.change_page
+                    ~service:Os.Services.forgot_password_service () ~%email
+              )]
+      ]
+
+(* The link sent to the main address lets the user choose a new password
+   without the current one. The address must be validated: it may be wrong. *)
+let%shared forgotten_password (main_email, emails) =
+  Eliom.Content.Html.F.div
+    ( match main_email with
+    | Some email when List.mem (email, true) emails ->
+        [forgotten_password_button email]
+    | Some _ | None -> []
+    )
+
+let%shared profile ~needs_current_password emails =
   let%lwt me = Os.User_proxy.get_data (Os.Current_user.get_current_userid ()) in
   Lwt.return
     (section [%i18n S.my_profile]
-       [ Avatar_form.make me
-       ; Os.User_view.password_form ~a_placeholder_pwd:[%i18n S.new_password]
-           ~a_placeholder_confirmation:
-             [%i18n S.retype_password ~capitalize:true]
-           ~text_send_button:[%i18n S.change_password]
-           ~service:Os.Services.set_password_service ()
-       ]
+       ([ Avatar_form.make me
+        ; Os.User_view.password_form
+            ~a_placeholder_current_pwd:[%i18n S.current_password]
+            ~a_placeholder_pwd:[%i18n S.new_password]
+            ~a_placeholder_confirmation:
+              [%i18n S.retype_password ~capitalize:true]
+            ~text_send_button:[%i18n S.change_password] ~needs_current_password
+            ~service:Os.Services.set_password_service ()
+        ]
+       @
+       if needs_current_password
+       then
+         [ Eliom.Content.Html.R.node
+             (Eliom.Shared.React.S.map ~eq:[%shared ( == )]
+                [%shared forgotten_password] emails
+             )
+         ]
+       else []
+       )
     )
 
-let%shared email_addresses () =
-  let%lwt emails = get_emails () in
-  let emails, set_emails = Eliom.Shared.React.S.create emails in
+let%shared email_addresses ~needs_current_password (emails, set_emails) =
   let is_waiting, set_waiting = Eliom.Shared.React.S.create false in
   let change =
     [%client
@@ -164,18 +197,25 @@ let%shared email_addresses () =
       )]
   in
   let view = [%shared fun emails -> ul_of_emails ~%change emails] in
+  section [%i18n S.my_emails]
+    [ Eliom.Content.Html.F.div
+        ~a:[Waiting.attribute is_waiting]
+        [ Eliom.Content.Html.R.node
+            (Eliom.Shared.React.S.map ~eq:[%shared ( == )] view emails)
+        ]
+    ; Os.User_view.add_email_form ~a_placeholder_email:[%i18n S.email_address]
+        ~a_placeholder_current_pwd:[%i18n S.current_password]
+        ~text:[%i18n S.add] ~needs_current_password ()
+    ]
+
+let%shared account () =
+  let%lwt emails, needs_current_password =
+    Lwt.both (get_emails ()) (Os.Current_user.needs_current_password ())
+  in
+  let emails, set_emails = Eliom.Shared.React.S.create emails in
+  let%lwt profile = profile ~needs_current_password emails in
   Lwt.return
-    (section [%i18n S.my_emails]
-       [ Eliom.Content.Html.F.div
-           ~a:[Waiting.attribute is_waiting]
-           [ Eliom.Content.Html.R.node
-               (Eliom.Shared.React.S.map ~eq:[%shared ( == )] view emails)
-           ]
-       ; Os.User_view.generic_email_form
-           ~a_placeholder_email:[%i18n S.email_address] ~text:[%i18n S.add]
-           ~service:Os.Services.add_email_service ()
-       ]
-    )
+    [profile; email_addresses ~needs_current_password (emails, set_emails)]
 
 let%shared data () =
   section [%i18n S.my_data]
@@ -211,22 +251,19 @@ let%shared connection () =
     ]
 
 let%shared settings_content () =
-  let%lwt (preferences, is_moderator), (addresses, (profile, email_addresses)) =
+  let%lwt (preferences, is_moderator), (addresses, account) =
     Lwt.both
       (Lwt.both (User_preferences.get ()) (Moderator.am_i ()))
-      (Lwt.both (Stops.my_addresses ())
-         (Lwt.both (profile ()) (email_addresses ()))
-      )
+      (Lwt.both (Stops.my_addresses ()) (account ()))
   in
   Lwt.return
     ([ language ()
      ; theme preferences
      ; mode preferences
      ; section [%i18n S.my_addresses] [Row.list (Address_page.links addresses)]
-     ; profile
-     ; email_addresses
-     ; data ()
      ]
+    @ account
+    @ [data ()]
     @ moderation is_moderator
     @ [connection ()]
     )

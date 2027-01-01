@@ -96,7 +96,7 @@ for the icons of the mobile app. Install Postgres (the server, not only the clie
 library), NPM, SASS, `md5sum` and ImageMagick with the package manager
 of your system, then pin the engine of the map (see [Map](#map)) and install
 the OPAM packages that the project depends on (from the ocsimap directory).
-Ocsigen Start must be more recent than its version 9.0.0:
+Ocsigen Start 10 is needed. It is not released yet:
 
 ```shell
 opam pin add ocsigen-start git+https://github.com/ocsigen/ocsigen-start
