@@ -198,6 +198,17 @@ let%shared email_addresses () =
        ]
     )
 
+let%shared data () =
+  section [%i18n S.my_data]
+    [ Eliom.Content.Html.F.(
+        a ~xhr:false
+          ~a:[a_download (Some "ocsimap.json")]
+          ~service:Ocsimap_services.export_service
+          [txt [%i18n S.export_data]]
+          ()
+      )
+    ]
+
 let%shared connection () =
   section [%i18n S.connection]
     [ Os.User_view.disconnect_link
@@ -215,5 +226,6 @@ let%shared settings_content () =
     ; mode preferences
     ; profile ()
     ; email_addresses
+    ; data ()
     ; connection ()
     ]

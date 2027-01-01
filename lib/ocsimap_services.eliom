@@ -13,6 +13,10 @@ let%server settings_service =
   Eliom.Service.create ~path:(Eliom.Service.Path ["settings"])
     ~meth:(Eliom.Service.Get Eliom.Parameter.unit) ()
 
+let%server export_service =
+  Eliom.Service.create ~path:(Eliom.Service.Path ["export"])
+    ~meth:(Eliom.Service.Get Eliom.Parameter.unit) ()
+
 let%server openstreetmap_service =
   Eliom.Service.extern ~prefix:"https://www.openstreetmap.org"
     ~path:["copyright"] ~meth:(Eliom.Service.Get Eliom.Parameter.unit) ()
@@ -20,6 +24,7 @@ let%server openstreetmap_service =
 let%client about_service = ~%about_service
 let%client upload_user_avatar_service = ~%upload_user_avatar_service
 let%client settings_service = ~%settings_service
+let%client export_service = ~%export_service
 let%client openstreetmap_service = ~%openstreetmap_service
 
 (* The OS lib needs access to the settings service to perform

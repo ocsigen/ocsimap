@@ -47,3 +47,20 @@ val%shared openstreetmap_service :
   , Eliom.Service.non_ocaml
   )
   Eliom.Service.t
+
+val%shared export_service :
+  ( unit
+  , unit
+  , Eliom.Service.get
+  , Eliom.Service.att
+  , Eliom.Service.non_co
+  , Eliom.Service.non_ext
+  , Eliom.Service.reg
+  , [`WithoutSuffix]
+  , unit
+  , unit
+  , Eliom.Service.non_ocaml
+  )
+  Eliom.Service.t
+(** A file with the data of the user. It is not a page of the application: link
+    to it with [~xhr:false]. *)

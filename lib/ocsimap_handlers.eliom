@@ -163,6 +163,13 @@ let%shared settings_handler myid_o () () =
       ]
     )
 
+let%server export_handler myid_o () () =
+  match myid_o with
+  | None -> Lwt.fail Eliom.Common.Eliom_404
+  | Some myid ->
+      let%lwt data = User_data_db.export myid in
+      Lwt.return (data, "application/json")
+
 let%server update_language_handler () language =
   Os.Session.connected_wrapper Ocsimap_language.update_language
     (Ocsimap_i18n.language_of_string language)

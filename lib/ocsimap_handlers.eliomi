@@ -54,3 +54,7 @@ val%shared settings_handler :
 
 val%shared update_language_handler :
   unit -> string -> Eliom.Registration.Action.page Lwt.t
+
+val%server export_handler :
+  Os.Types.User.id option -> unit -> unit -> (string * string) Lwt.t
+(** The data of the user and their type. A visitor has none: error 404. *)

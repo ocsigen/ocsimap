@@ -203,4 +203,52 @@ CREATE TABLE IF NOT EXISTS ocsimap.list_item (
        PRIMARY KEY (listid, osm)
 );
 
+-- All that the application knows of its users, for those who want their data
+CREATE OR REPLACE VIEW ocsimap.user_data AS
+SELECT userid,
+       jsonb_pretty(jsonb_build_object(
+         'first_name', firstname,
+         'last_name', lastname,
+         'picture', avatar,
+         'language', language,
+         'emails',
+           ARRAY(SELECT email
+                 FROM ocsigen_start.emails
+                 WHERE emails.userid = users.userid
+                 ORDER BY email),
+         'preferences',
+           (SELECT jsonb_build_object('theme', theme, 'travel_mode', mode)
+            FROM ocsimap.preferences
+            WHERE preferences.userid = users.userid),
+         'addresses',
+           ARRAY(SELECT jsonb_build_object(
+                          'kind', kind, 'address', address,
+                          'longitude', lon, 'latitude', lat)
+                 FROM ocsimap.user_address
+                 WHERE user_address.userid = users.userid
+                 ORDER BY kind),
+         'lists',
+           ARRAY(SELECT jsonb_build_object(
+                          'name', list.name, 'symbol', symbol, 'colour', tint,
+                          'places',
+                            ARRAY(SELECT jsonb_build_object(
+                                           'openstreetmap', osm,
+                                           'name', place.name)
+                                  FROM ocsimap.list_item
+                                  JOIN ocsimap.place USING (osm)
+                                  WHERE list_item.listid = list.listid
+                                  ORDER BY list_item.date))
+                 FROM ocsimap.list
+                 WHERE list.userid = users.userid
+                 ORDER BY listid),
+         'reviews',
+           ARRAY(SELECT jsonb_build_object(
+                          'openstreetmap', osm, 'name', place.name,
+                          'rating', rating, 'text', text, 'date', review.date)
+                 FROM ocsimap.review
+                 JOIN ocsimap.place USING (osm)
+                 WHERE review.userid = users.userid
+                 ORDER BY review.date))) AS data
+FROM ocsigen_start.users;
+
 COMMIT;

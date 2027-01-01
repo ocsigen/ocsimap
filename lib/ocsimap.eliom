@@ -68,7 +68,9 @@ let%shared () =
 let%server () =
   Eliom.Registration.Ocaml.register
     ~service:Ocsimap_services.upload_user_avatar_service
-    (Os.Session.connected_fun Ocsimap_handlers.upload_user_avatar_handler)
+    (Os.Session.connected_fun Ocsimap_handlers.upload_user_avatar_handler);
+  Eliom.Registration.String.register ~service:Ocsimap_services.export_service
+    (Os.Session.Opt.connected_fun Ocsimap_handlers.export_handler)
 
 (* Unknown URLs, and those with parameters that mean nothing, get a page of the
    application, with status 404, instead of the default error page of Ocsigen
