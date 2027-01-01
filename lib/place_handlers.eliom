@@ -2,7 +2,7 @@ let%shared place_handler myid_o id () =
   let%lwt (found, save_state), reviews =
     Lwt.both
       (Lwt.both (Place_page.get_place id) (Save_button.get_state id))
-      (Reviews.find id 0)
+      (Reviews.get id)
   in
   match found with
   | Some (place, details, now) ->

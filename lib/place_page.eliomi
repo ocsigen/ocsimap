@@ -14,9 +14,9 @@ val%shared place_page :
   -> Place.details
   -> Opening.moment
   -> Save_button.state
-  -> Review.t list
+  -> Reviews.state
   -> Panel.t
-(** What {!get_place} gives, whether the place is saved, and its last reviews. *)
+(** What {!get_place} gives, whether the place is saved, and its reviews. *)
 
 val%shared point_page : Lonlat.t -> Panel.t Lwt.t
 (** With the nearest address. *)

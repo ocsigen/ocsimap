@@ -18,8 +18,8 @@ let%rpc get myid_o (place : Osm_id.t) : state Lwt.t =
 
 let%server news place change =
   let%lwt found = Place_db.find place in
-  let rating = Option.bind found (fun ({Place.rating; _}, _) -> rating) in
-  Lwt.return_some {Review.change; rating}
+  let summary = Option.bind found (fun ({Place.rating; _}, _) -> rating) in
+  Lwt.return_some {Review.change; summary}
 
 let%rpc publish myid (place : Osm_id.t) (opinion : Review.opinion) :
     Review.news option Lwt.t =

@@ -19,5 +19,6 @@ type change =
   | Deleted of id
 [@@deriving json]
 
-type news = {change : change; rating : Rating.summary option} [@@deriving json]
-(** What happens to the reviews of a place, and the rating that it then has. *)
+type news = {change : change; summary : Rating.summary option} [@@deriving json]
+(** What happens to the reviews of a place, and the summary of those that it then
+    has. *)

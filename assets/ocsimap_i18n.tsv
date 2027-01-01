@@ -89,6 +89,18 @@ reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
 rated	rated {{rating}} out of 5	noté {{rating}} sur 5
 stars	{{n %d}} star{{{many?s||}}} out of 5	{{n %d}} étoile{{{many?s||}}} sur 5
 reviews	Reviews	Avis
+give_opinion	Give my opinion	Donner mon avis
+change_opinion	Change my review	Modifier mon avis
+sign_in_to_review	Sign in to give your opinion.	Connectez-vous pour donner votre avis.
+my_review_of	My review: {{place}}	Mon avis : {{place}}
+your_rating	Your rating	Votre note
+your_opinion	What you liked, a tip for the visit… (optional)	Ce qui vous a plu, un conseil pour la visite… (facultatif)
+review_signature	Your review will be public, signed {{name}}.	Votre avis sera public, signé {{name}}.
+publish	Publish	Publier
+rating_missing	Choose a rating first.	Choisissez d’abord une note.
+too_many_reviews	You have published many reviews today. Come back tomorrow.	Vous avez publié beaucoup d’avis aujourd’hui. Revenez demain.
+delete_review	Delete my review	Supprimer mon avis
+delete_review_question	Delete your review? This is final.	Supprimer votre avis ? C’est définitif.
 no_review	No review yet.	Pas encore d’avis.
 today	today	aujourd’hui
 yesterday	yesterday	hier

@@ -11,7 +11,7 @@ type%shared state =
 
 val%shared get : Osm_id.t -> state Lwt.t
 
-val%shared find : Osm_id.t -> int -> Review.t list Lwt.t
+val%client find : Osm_id.t -> int -> Review.t list Lwt.t
 (** The reviews of a place that follow the first ones, whose number is given: the
     last one first, and not all of them. *)
 

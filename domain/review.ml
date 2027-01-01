@@ -14,4 +14,4 @@ type t = {id : id; author : Person.t; age : Elapsed.t; opinion : opinion}
 [@@deriving json]
 
 type change = Published of t | Deleted of id [@@deriving json]
-type news = {change : change; rating : Rating.summary option} [@@deriving json]
+type news = {change : change; summary : Rating.summary option} [@@deriving json]

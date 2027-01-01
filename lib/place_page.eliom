@@ -39,27 +39,35 @@ let%shared facts
        ]
     )
 
-let%shared summary {Place.category; rating; _} =
-  let category = txt (Notation.category category) in
-  match rating with
-  | None -> [category]
-  | Some rating -> [category; txt " · "; Rating_view.summary rating]
+let%shared rating = function
+  | None -> span []
+  | Some rating -> span [txt " · "; Rating_view.summary rating]
+
+let%shared summary {Place_reviews.place = {category; _}; rating = known; _} =
+  [ txt (Notation.category category)
+  ; Eliom.Content.Html.R.node (Eliom.Shared.React.S.map [%shared rating] known)
+  ]
 
 let%shared directions endpoint =
   Control.link ~emphasis:Primary ~icon:Route [%i18n S.directions]
     (Directions_services.from_here (Some endpoint))
 
 let%shared place_page
-    ({Place.id; name; category; _} as place) details now save_state reviews =
+    ({Place.id; name; category; _} as place)
+    details
+    now
+    save_state
+    ({Reviews.is_wanted; _} as reviews) =
+  let reviews = Place_reviews.make place reviews in
   let cap =
     Cap.titled (Family category)
       ~back:(Link.to_ Search_services.category_service category)
-      [h1 [txt name]; p (summary place)]
+      [h1 [txt name]; p (summary reviews)]
   in
   Panel.make Medium ~title:name ~cap
     [ Control.row [directions (Place id); Save_button.make id save_state]
     ; facts ~now place details
-    ; Review_list.make id reviews
+    ; Review_list.make reviews ~is_wanted
     ]
 
 let%shared address position =

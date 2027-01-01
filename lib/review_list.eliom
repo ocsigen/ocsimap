@@ -15,30 +15,33 @@ let%shared review {Review.author; age; opinion = {rating; text}; _} =
     :: List.map (fun text -> F.p [F.txt text]) (Option.to_list text)
     )
 
-(* Those published in the meantime have shifted the next ones. *)
-let%client add reviews next =
-  let known = ReactiveData.RList.value (fst reviews) in
-  let is_new {Review.id; _} =
-    List.for_all
-      (fun {Review.id = other; _} -> not (Int64.equal id other))
-      known
-  in
-  List.iter
-    (fun review -> ReactiveData.RList.snoc review (snd reviews))
-    (List.filter is_new next)
+let%client write ({Place_reviews.place; _} as reviews) () =
+  match Os.Current_user.Opt.get_current_user () with
+  | Some user -> Review_form.show user reviews
+  | None ->
+      Wanted_action.sign_in (Review place.id) ~title:[%i18n S.give_opinion]
+        ~reason:[%i18n S.sign_in_to_review]
 
-let%shared make place reviews =
-  let list, handle = RList.create reviews in
+let%shared button ({Place_reviews.mine; _} as reviews) ~is_wanted =
+  let write =
+    [%client (fun () -> Error_report.async (write ~%reviews) : unit -> unit)]
+  in
+  if is_wanted then ignore [%client (Eliom.Client.onload ~%write : unit)];
+  let text =
+    Eliom.Shared.React.S.map
+      [%shared
+        function
+        | None -> [%i18n S.give_opinion]
+        | Some _ -> [%i18n S.change_opinion]]
+      mine
+  in
+  Control.button_with ~icon:Pencil (R.txt text)
+    ~a:[F.a_onclick [%client fun _ -> ~%write ()]]
+
+let%shared make ({Place_reviews.reviews = list; _} as reviews) ~is_wanted =
   let contents = D.div [R.ul (RList.map [%shared review] list)] in
   Scrolling.load_more ~container:contents
-    [%client
-      ( fun () ->
-          let known = ReactiveData.RList.value ~%list in
-          let%lwt next = Reviews.find ~%place (List.length known) in
-          add (~%list, ~%handle) next;
-          Lwt.return (not (List.is_empty next))
-        : unit -> bool Lwt.t
-      )];
+    [%client (fun () -> Place_reviews.load_more ~%reviews : unit -> bool Lwt.t)];
   let none =
     Eliom.Shared.React.S.map
       [%shared function [] -> [%i18n S.no_review] | _ :: _ -> ""]
@@ -46,4 +49,7 @@ let%shared make place reviews =
   in
   F.section
     ~a:[F.a_class ["ocsimap-reviews"]]
-    [F.header [F.h2 [F.txt [%i18n S.reviews]]]; contents; F.p [R.txt none]]
+    [ F.header [F.h2 [F.txt [%i18n S.reviews]]; button reviews ~is_wanted]
+    ; contents
+    ; F.p [R.txt none]
+    ]

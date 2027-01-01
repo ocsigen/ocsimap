@@ -1,6 +1,6 @@
 open%shared Eliom.Content.Html
 
-type%shared style = Tabs | Pills | Cards
+type%shared style = Tabs | Pills | Cards | Stars
 
 type%shared t =
   { checked : bool Eliom.Shared.React.S.t
@@ -12,6 +12,7 @@ let%shared css_class = function
   | Tabs -> "ocsimap-choice-tabs"
   | Pills -> "ocsimap-choice-pills"
   | Cards -> "ocsimap-choice-cards"
+  | Stars -> "ocsimap-choice-stars"
 
 let%shared button name {checked; choose; contents} =
   F.label

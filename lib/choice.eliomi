@@ -2,8 +2,9 @@
 
 open%shared Eliom.Content.Html
 
-(** Short choices side by side, or [Cards] with several lines. *)
-type%shared style = Tabs | Pills | Cards
+(** Short choices side by side, or [Cards] with several lines. With [Stars], what
+    comes before the choice shines too. *)
+type%shared style = Tabs | Pills | Cards | Stars
 
 type%shared t =
   { checked : bool Eliom.Shared.React.S.t

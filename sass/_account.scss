@@ -52,7 +52,8 @@ form:not(.ocsimap-search),
 }
 
 form input:not([type="checkbox"], [type="submit"], [type="radio"], [type="search"]),
-select {
+select,
+textarea {
   width: 100%;
   min-height: var(--touch);
   padding: 0 14px;
@@ -61,6 +62,11 @@ select {
   background: var(--surface);
 
   &::placeholder { color: var(--ink-soft); }
+}
+
+textarea {
+  padding: 10px 14px;
+  resize: vertical;
 }
 
 form label:has([type="checkbox"]) {
