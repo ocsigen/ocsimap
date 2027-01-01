@@ -17,3 +17,14 @@ val%shared make :
   style -> legend:string -> name:string -> t list -> [> Html_types.fieldset] elt
 (** The [legend] is for assistive technologies only. The [name] must be
     different for each group of the page. *)
+
+val%client field :
+     style
+  -> legend:string
+  -> name:string
+  -> view:('a -> Html_types.span_content_fun Eliom.Content.Html.elt list)
+  -> ?initial:'a
+  -> 'a list
+  -> [> Html_types.fieldset] Eliom.Content.Html.elt * 'a option React.S.t
+(** For a form, with what the user has chosen. By default, nothing is at the
+    beginning. *)

@@ -2,17 +2,6 @@ open%client Ocsimap_domain
 open%client Eliom.Content.Html
 open%client Js_of_ocaml
 
-(* Radio buttons, and the value that they choose *)
-let%client choice ~legend ~name ~view initial values =
-  let chosen, choose = React.S.create initial in
-  let button value =
-    { Choice.checked = React.S.map (fun chosen -> chosen = value) chosen
-    ; choose = (fun () -> choose value)
-    ; contents = view value
-    }
-  in
-  Choice.make Tabs ~legend ~name (List.map button values), chosen
-
 let%client view_symbol symbol =
   [Icon.view (Icon.of_symbol symbol); Hidden.text (Notation.symbol symbol)]
 
@@ -37,12 +26,12 @@ let%client name_field name =
 
 (* [save] returns what to do next, or nothing if the name is refused. *)
 let%client ask ~title {Saved_list.name; symbol; tint} save =
-  let symbols, symbol =
-    choice symbol Saved_list.symbols ~view:view_symbol ~name:"symbol"
-      ~legend:[%i18n S.list_symbol]
+  let symbols, chosen_symbol =
+    Choice.field Tabs ~initial:symbol Saved_list.symbols ~view:view_symbol
+      ~name:"symbol" ~legend:[%i18n S.list_symbol]
   in
-  let tints, tint =
-    choice tint Tint.all ~view:view_tint ~name:"tint"
+  let tints, chosen_tint =
+    Choice.field Tabs ~initial:tint Tint.all ~view:view_tint ~name:"tint"
       ~legend:[%i18n S.list_colour]
   in
   let name = name_field name in
@@ -53,8 +42,8 @@ let%client ask ~title {Saved_list.name; symbol; tint} save =
         let%lwt saved =
           save
             { Saved_list.name = Js.to_string (To_dom.of_input name)##.value
-            ; symbol = React.S.value symbol
-            ; tint = React.S.value tint
+            ; symbol = Option.value ~default:symbol (React.S.value chosen_symbol)
+            ; tint = Option.value ~default:tint (React.S.value chosen_tint)
             }
         in
         Lwt.return (Option.to_result saved ~none:[%i18n S.list_name_refused])

@@ -31,3 +31,13 @@ let%shared make style ~legend ~name choices =
     ~legend:(F.legend ~a:[F.a_class ["ocsimap-hidden"]] [F.txt legend])
     ~a:[F.a_class ["ocsimap-choice"; css_class style]]
     (List.map (button name) choices)
+
+let%client field style ~legend ~name ~view ?initial values =
+  let chosen, choose = React.S.create initial in
+  let choice value =
+    { checked = React.S.map (( = ) (Some value)) chosen
+    ; choose = (fun () -> choose (Some value))
+    ; contents = view value
+    }
+  in
+  make style ~legend ~name (List.map choice values), chosen
