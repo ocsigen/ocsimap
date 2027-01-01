@@ -1,6 +1,8 @@
 type element = Node | Way | Relation [@@deriving json]
 type t = {element : element; id : int64} [@@deriving json]
 
+let compare : t -> t -> int = Stdlib.compare
+
 let to_string {element; id} =
   let letter =
     match element with Node -> 'n' | Way -> 'w' | Relation -> 'r'
