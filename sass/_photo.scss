@@ -113,8 +113,6 @@
     background: var(--surface) padding-box;
   }
 
-  label { cursor: pointer; }
-
   :focus-visible + .ocsimap-button {
     outline: 3px solid var(--focus);
     outline-offset: 2px;

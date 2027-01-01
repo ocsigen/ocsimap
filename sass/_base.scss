@@ -68,6 +68,12 @@ button {
   cursor: pointer;
 }
 
+label:has([type="checkbox"], [type="radio"], [type="file"]),
+[type="checkbox"],
+[type="radio"] {
+  cursor: pointer;
+}
+
 a {
   color: inherit;
   text-decoration: none;
