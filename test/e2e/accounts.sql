@@ -1,5 +1,5 @@
 -- Accounts of the browser tests. The password of all of them is "ocsimap".
--- Camille has addresses and lists, and the last one has not given its name yet.
+-- Louise has addresses and lists, and the last one has not given its name yet.
 -- Each project of playwright.config.js has an account that its tests change, and
 -- that starts with nothing. Replayable.
 
@@ -15,7 +15,7 @@ FROM unnest(ARRAY['chromium', 'firefox', 'webkit']) AS browser,
 INSERT INTO ocsigen_start.users (firstname, lastname, main_email, password)
 SELECT firstname, lastname, email,
        '$2a$06$M3DqVzCmSILBVVTv/1wnZOUJfZj/ZLksYWQ5RYw7shA7X7UkWHu0G'
-FROM (VALUES ('Camille', 'Moreau', 'camille@ocsimap.test'),
+FROM (VALUES ('Louise', 'Garnier', 'louise@ocsimap.test'),
              ('Nadia', 'Benali', 'nadia@ocsimap.test'),
              ('', '', 'new@ocsimap.test')
       UNION SELECT 'Sacha', 'Petit', email FROM project)
@@ -35,7 +35,7 @@ FROM ocsigen_start.users,
      (VALUES ('home', '24 rue du Sommerard, 75005 Paris', 2.34498, 48.85021),
              ('work', '10 rue de Rivoli, 75004 Paris', 2.35877, 48.85559))
      AS anchor (kind, address, lon, lat)
-WHERE main_email = 'camille@ocsimap.test'
+WHERE main_email = 'louise@ocsimap.test'
 ON CONFLICT (userid, kind) DO NOTHING;
 
 INSERT INTO ocsimap.list (userid, name, symbol, tint)
@@ -43,7 +43,7 @@ SELECT userid, name, symbol, tint
 FROM ocsigen_start.users,
      (VALUES ('Favoris', 'heart', 'pink'), ('À visiter', 'flag', 'orange'))
      AS list (name, symbol, tint)
-WHERE main_email = 'camille@ocsimap.test'
+WHERE main_email = 'louise@ocsimap.test'
 ON CONFLICT (userid, name) DO NOTHING;
 
 CREATE TEMPORARY TABLE tester ON COMMIT DROP AS
@@ -55,6 +55,6 @@ DELETE FROM ocsimap.preferences WHERE userid IN (SELECT userid FROM tester);
 
 -- A test changes the language of Nadia.
 UPDATE ocsigen_start.users SET language = NULL
-WHERE main_email LIKE '%@ocsimap.test';
+WHERE main_email = 'nadia@ocsimap.test';
 
 COMMIT;

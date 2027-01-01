@@ -88,7 +88,7 @@ test("the lists are private", async ({ page, browser }, { project }) => {
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
 
   const other = await (await browser.newContext()).newPage();
-  await signIn(other, "camille");
+  await signIn(other, "louise");
   await expect(other.locator(".os-sign-in-btn")).toHaveCount(0);
   await open(other, "/saved");
   const list = await other
@@ -129,7 +129,7 @@ test("give an address, then delete it", async ({ page }, { project }) => {
 });
 
 test("the first page leads home", async ({ page }) => {
-  await signIn(page, "camille");
+  await signIn(page, "louise");
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
   await open(page, "/");
   await page.getByRole("link", { name: "Domicile" }).click();

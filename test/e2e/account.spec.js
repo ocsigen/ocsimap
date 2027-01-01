@@ -8,10 +8,10 @@ const choose = (page, name) =>
   page.locator("label", { has: page.getByRole("radio", { name }) }).click();
 
 test("sign in", async ({ page }) => {
-  const account = page.getByRole("link", { name: "Camille Moreau" });
+  const account = page.getByRole("link", { name: "Louise Garnier" });
   await page.goto("/");
   await expect(account).toHaveCount(0);
-  await signIn(page, "camille");
+  await signIn(page, "louise");
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
   await follow(page, "/");
   await expect(account).toBeVisible();
@@ -67,13 +67,13 @@ test("change the language", async ({ page }) => {
 
 test("download the data of the user", async ({ page }) => {
   expect((await page.request.get("/export")).status()).toBe(404);
-  await signIn(page, "camille");
+  await signIn(page, "louise");
   const link = page.getByRole("link", { name: "Télécharger mes données" });
   await expect(link).toHaveAttribute("download", "ocsimap.json");
   const answer = await page.request.get(await link.getAttribute("href"));
   expect(await answer.json()).toMatchObject({
-    first_name: "Camille",
-    emails: ["camille@ocsimap.test"],
+    first_name: "Louise",
+    emails: ["louise@ocsimap.test"],
     addresses: [{ kind: "home" }, { kind: "work" }],
   });
 });

@@ -173,7 +173,7 @@ test("without a position, the user can choose another start", async ({
 test("home and work need their user", async ({ page }) => {
   await open(page, "/dir?from=home&to=work");
   await expect(page).toHaveTitle("Où allez-vous ? · Ocsimap");
-  await signIn(page, "camille");
+  await signIn(page, "louise");
   await expect(page.getByText("Se déconnecter").first()).toBeVisible();
   await open(page, "/dir?from=home&to=work");
   await expect(ends(page)).toHaveText(["Domicile", "Travail"]);
@@ -188,7 +188,7 @@ test("a link does not show a home without asking", async ({
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await signIn(page, "camille");
+  await signIn(page, "louise");
   await expect(page.getByText("Se déconnecter").first()).toBeVisible();
   await open(page, "/dir?from=home&to=w56640163&mode=driving");
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
