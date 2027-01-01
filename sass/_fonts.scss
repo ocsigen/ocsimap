@@ -1,0 +1,21 @@
+@mixin face($family, $file, $weight) {
+  @font-face {
+    font-family: $family;
+    src: url("../fonts/#{$file}-#{$weight}-latin.woff2") format("woff2");
+    font-weight: $weight;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: $family;
+    src: url("../fonts/#{$file}-#{$weight}-latin-ext.woff2") format("woff2");
+    font-weight: $weight;
+    font-display: swap;
+    unicode-range: U+0100-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF;
+  }
+}
+
+@include face("Barlow", "barlow", 400);
+@include face("Barlow", "barlow", 600);
+@include face("Barlow", "barlow", 700);
+@include face("Barlow Semi Condensed", "barlow-semi-condensed", 700);

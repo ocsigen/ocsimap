@@ -1,0 +1,131 @@
+/* Colours, text sizes, dimensions and durations of the interface. */
+
+$wide: "(min-width: 720px)";
+$narrow: "(max-width: 719.98px)";
+
+:root {
+  --edge: 12px;
+  --touch: 44px;
+  --panel-width: 400px;
+  --cap-height: 92px;
+
+  --radius: 8px;
+  --radius-small: 5px;
+
+  /* The arch of a panel: as wide as the panel, and not high. */
+  --arch: 50% 50% 0 0 / 36px 36px 0 0;
+
+  --text-tiny: 12px;
+  --text-small: 14px;
+  --text-normal: 16px;
+  --text-title: 20px;
+  --text-large: 26px;
+
+  --signage: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+
+  --move: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media #{$wide} {
+  :root { --edge: 20px; }
+}
+
+/* Milestones look the same by day and by night. */
+:root {
+  --stone: #ffffff;
+  --on-stone: #14213d;
+  --brand: #ff8d52;
+  --on-brand: #14213d;
+  --route: #c9410b;
+  --alternative: #6f6a61;
+
+  --red: #b93427;
+  --orange: #b8500c;
+  --brown: #87492a;
+  --green: #47752a;
+  --emerald: #0f7a5a;
+  --blue: #1f5fa6;
+  --violet: #6246a8;
+  --pink: #a83269;
+  --plum: #8e3b6f;
+  --on-colour: #ffffff;
+}
+
+@mixin light {
+  --ink: #14213d;
+  --ink-soft: #4a5570;
+  --surface: #ffffff;
+  --surface-sunken: #f4f1ea;
+  --line: #e2ddd2;
+  --control: #857f74;
+  --land: #f6f4ef;
+
+  --accent: #14213d;
+  --on-accent: #ffffff;
+  --focus: #c9410b;
+
+  --star: #e07b00;
+  --open: #2f6b1f;
+  --closed: #b3261e;
+
+  --shadow-low: 0 1px 2px rgba(20, 33, 61, 0.16), 0 2px 6px rgba(20, 33, 61, 0.1);
+  --shadow-high: 0 2px 4px rgba(20, 33, 61, 0.12), 0 8px 28px rgba(20, 33, 61, 0.2);
+  --shadow-marker: 0 2px 2px rgba(20, 33, 61, 0.4);
+  --veil: rgba(20, 33, 61, 0.45);
+}
+
+@mixin dark {
+  color-scheme: dark;
+
+  --ink: #f0f2f7;
+  --ink-soft: #b4bdd0;
+  --surface: #1b2540;
+  --surface-sunken: #263252;
+  --line: #35426a;
+  --control: #7f8db0;
+  --land: #121a2b;
+
+  --accent: #ff8d52;
+  --on-accent: #14213d;
+  --focus: #ffb48a;
+
+  --star: #ffb238;
+  --open: #8fce78;
+  --closed: #ff9088;
+
+  --shadow-low: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-high: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-marker: 0 2px 2px rgba(0, 0, 0, 0.6);
+  --veil: rgba(8, 12, 24, 0.65);
+}
+
+:root { @include light; }
+
+@media (prefers-color-scheme: dark) {
+  :root { @include dark; }
+}
+
+/* The colour of a milestone, a cap or an avatar is --tint, written over with
+   --on-tint. */
+@mixin colour($tint, $on-tint: var(--on-colour)) {
+  --tint: #{$tint};
+  --on-tint: #{$on-tint};
+}
+
+.ocsimap-colour-brand { @include colour(var(--brand), var(--on-brand)); }
+.ocsimap-colour-route { @include colour(var(--route)); }
+.ocsimap-colour-alternative { @include colour(var(--alternative)); }
+
+.ocsimap-tint-blue { @include colour(var(--blue)); }
+.ocsimap-tint-orange { @include colour(var(--orange)); }
+.ocsimap-tint-green { @include colour(var(--green)); }
+.ocsimap-tint-violet { @include colour(var(--violet)); }
+.ocsimap-tint-pink { @include colour(var(--pink)); }
+
+/* As on French road signs: culture is brown, and pharmacies are green. */
+.ocsimap-family-food { @include colour(var(--red)); }
+.ocsimap-family-sleep { @include colour(var(--plum)); }
+.ocsimap-family-culture { @include colour(var(--brown)); }
+.ocsimap-family-transport { @include colour(var(--blue)); }
+.ocsimap-family-health { @include colour(var(--emerald)); }
+.ocsimap-family-leisure { @include colour(var(--green)); }
