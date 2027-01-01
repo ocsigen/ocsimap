@@ -1,0 +1,208 @@
+/* On a phone the panel is a sheet that a finger moves over the map, and its
+   contents scroll under the cap. */
+.ocsimap-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 0;
+  border-radius: var(--arch);
+  background: var(--surface);
+  box-shadow: var(--shadow-high);
+  transform: translateY(calc(100dvh - var(--covered)));
+
+  &::after { display: none; }
+}
+
+.ocsimap-page:has(.ocsimap-panel-low) { --covered: 374px; }
+.ocsimap-page:has(.ocsimap-panel-medium) { --covered: 50dvh; }
+.ocsimap-page:has(.ocsimap-panel-high) { --covered: 100dvh; }
+
+.ocsimap-panel-contents {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  scroll-padding: 8px 0;
+}
+
+.ocsimap-cap {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--cap-height);
+  padding: 26px 20px 12px 10px;
+  background: var(--tint);
+  color: var(--on-tint);
+
+  .ocsimap-icon-button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  :focus-visible { outline-color: var(--on-tint); }
+}
+
+.ocsimap-cap-title {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+
+  /* What is not known yet will have a single line. */
+  p,
+  .ot-spinner { min-height: 1lh; }
+
+  .ot-icon-animation-spinning {
+    justify-content: start;
+
+    &::before {
+      margin: 0;
+      padding: 0.5lh;
+    }
+  }
+}
+
+/* The cap of a search has two lines. */
+.ocsimap-cap:has(.ocsimap-search) {
+  display: grid;
+  gap: 10px;
+  padding: 18px 16px 16px;
+}
+
+.ocsimap-cap-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ocsimap-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+
+  > svg {
+    width: 27px;
+    height: 30px;
+  }
+
+  h1 { flex: 1; }
+}
+
+.ocsimap-account {
+  display: grid;
+  place-items: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0;
+}
+
+.ocsimap-search {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding-left: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+
+  &:has(.ocsimap-search-field:focus-visible) { outline: 3px solid var(--on-tint); }
+  .ocsimap-icon-button:focus-visible { outline-color: var(--focus); }
+}
+
+.ocsimap-search-field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  line-height: 50px;
+
+  &:focus-visible { outline: none; }
+  &::-webkit-search-cancel-button { display: none; }
+}
+
+a.ocsimap-search-field { color: var(--ink-soft); }
+
+.ocsimap-suggestions { display: contents; }
+
+/* The suggestions, or their failure, take the place of the contents of the
+   panel. */
+.ocsimap-search {
+  .ot-autocomplete {
+    position: static;
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .ot-autocomplete-list, .ocsimap-search-failure {
+    top: 100%;
+    height: calc(100dvh - var(--edge) - 100%);
+    max-height: none;
+    padding: 8px;
+    border: 0;
+    background: var(--surface);
+    box-shadow: none;
+    color: var(--ink);
+  }
+
+  .ocsimap-search-failure {
+    position: absolute;
+    right: 0;
+    left: 0;
+    padding: 16px;
+  }
+
+  :not(.ot-autocomplete-error) + .ocsimap-search-failure { display: none; }
+}
+
+@media #{$narrow} {
+  .ocsimap-panel-handle {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: calc(50% - 40px);
+    width: 80px;
+    height: 22px;
+    padding: 0;
+
+    &::before {
+      display: block;
+      width: 36px;
+      height: 4px;
+      margin: auto;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.4;
+      content: "";
+    }
+  }
+}
+
+@media #{$narrow} and (pointer: coarse) {
+  .ocsimap-panel-lowered { overflow-y: hidden; }
+}
+
+/* On a large window the panel does not move. */
+@media #{$wide} {
+  .ocsimap-panel-handle { display: none; }
+
+  .ocsimap-panel {
+    top: auto;
+    bottom: 0;
+    left: var(--edge);
+    width: var(--panel-width);
+    height: auto;
+    max-height: calc(100dvh - var(--edge));
+    transform: none !important;
+
+    /* It does not change size while the user is typing. */
+    &:has(.ot-autocomplete) { height: 100%; }
+  }
+
+  .ocsimap-panel-contents {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+}
