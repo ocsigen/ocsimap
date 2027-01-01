@@ -47,7 +47,7 @@ let%shared summary {Place.category; rating; _} =
 
 let%shared directions endpoint =
   Control.link ~emphasis:Primary ~icon:Route [%i18n S.directions]
-    (Directions_services.link_to endpoint)
+    (Directions_services.from_here (Some endpoint))
 
 let%shared place_page
     ({Place.id; name; category; _} as place) details now save_state =

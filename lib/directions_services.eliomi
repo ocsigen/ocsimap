@@ -33,5 +33,5 @@ val%shared parameters :
 
 val%shared link : request -> Link.t
 
-val%shared link_to : Endpoint.t -> Link.t
-(** From where the device is, in the usual way. *)
+val%shared from_here : Endpoint.t option -> Link.t
+(** From where the device is, in the way that the user prefers. *)

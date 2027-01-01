@@ -76,7 +76,9 @@ let%shared page
     ?touch
     myid_o
     panel =
-  let%lwt me = get_user myid_o in
+  let%lwt me, preferences =
+    Lwt.both (get_user myid_o) (User_preferences.get ())
+  in
   let%lwt panel =
     match me with
     | Some me when not (Os.User.is_complete me) -> welcome_panel ()
@@ -99,7 +101,7 @@ let%shared page
   let language = Ocsimap_i18n.(string_of_language (get_language ())) in
   Lwt.return
     (Os.Page.content
-       ~html_a:[a_lang language]
+       ~html_a:[a_lang language; User_preferences.theme_attribute preferences]
        ~a:[a_class ["ocsimap-page"]]
        ~title
        [ Ocsimap_map.view ()

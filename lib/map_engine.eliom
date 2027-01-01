@@ -19,15 +19,13 @@ let%client target = function
 let%client dark =
   Dom_html.window##matchMedia (Js.string "(prefers-color-scheme: dark)")
 
-let%client theme () : Map_view.theme =
-  if Js.to_bool dark##.matches then Dark else Light
+let%client chosen_theme = ref Preferences.System
 
-let%client follow_theme map =
-  dark##.onchange :=
-    Dom.handler (fun _ ->
-        Map_view.set_theme map (theme ());
-        Js._true
-    )
+let%client theme () : Map_view.theme =
+  match !chosen_theme with
+  | Light -> Light
+  | Dark -> Dark
+  | System -> if Js.to_bool dark##.matches then Dark else Light
 
 let%client file path =
   Eliom.Content.Xml.uri_of_string
@@ -65,7 +63,6 @@ let%client create container {Camera.centre; zoom} ~on_view ~on_touch =
   (* The map outlives the page in which it starts. *)
   let call f x = Eliom.Client.outside_page (fun () -> f x) in
   let touch = call on_touch in
-  follow_theme map;
   Map_view.on_view map (call (read_view on_view));
   Map_view.on_tap map (fun place -> touch (Tap (target place)));
   Map_view.on_long_press map (fun position ->
@@ -101,6 +98,16 @@ let%client with_map f =
     map
   in
   queue := Lwt.map call !queue
+
+let%client apply_theme () =
+  with_map (fun map -> Map_view.set_theme map (theme ()))
+
+let%client set_theme theme =
+  chosen_theme := theme;
+  apply_theme ()
+
+let%client () =
+  dark##.onchange := Dom.handler (fun _ -> apply_theme (); Js._true)
 
 let%client with_view f = with_map (fun map -> read_view f (Map_view.view map))
 

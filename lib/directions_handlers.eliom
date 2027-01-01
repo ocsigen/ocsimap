@@ -5,7 +5,8 @@ let%shared find_stop = function
   | Some endpoint -> Stops.find endpoint
 
 let%shared directions_handler myid_o (origin, (destination, profile)) () =
-  let profile = Option.value profile ~default:Route_profile.Walking in
+  let%lwt {Preferences.mode; _} = User_preferences.get () in
+  let profile = Option.value profile ~default:(Route_profile.of_mode mode) in
   let request = {Directions_services.origin; destination; profile} in
   let ask_for side other =
     let%lwt panel, touch = Stop_page.make side request other in

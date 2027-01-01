@@ -25,5 +25,5 @@ let%shared parameters {origin; destination; profile} =
 
 let%shared link request = Link.to_ directions_service (parameters request)
 
-let%shared link_to destination =
-  link {origin = Some Here; destination = Some destination; profile = Walking}
+let%shared from_here destination =
+  Link.to_ directions_service (Some Here, (destination, None))

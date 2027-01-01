@@ -25,6 +25,9 @@ val%client start :
 (** Puts the map in this element, and tells the user if it cannot be shown. Must
     be called once. [on_view] is called when the map stops moving. *)
 
+val%client set_theme : Preferences.theme -> unit
+(** That of the system by default. *)
+
 val%client with_view : (Camera.t -> Bounds.t -> unit) -> unit
 (** Says what the map shows. *)
 

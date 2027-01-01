@@ -64,7 +64,7 @@ form label:has([type="checkbox"]) {
   box-shadow: none;
 }
 
-@media (prefers-color-scheme: dark) {
+@include by-night {
   .ot-password-toggle > span { filter: invert(1); }
 }
 

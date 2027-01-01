@@ -4,7 +4,7 @@ let%shared address_link {User_address.kind; _} =
   Control.link
     ~icon:(Icon.of_address_kind kind)
     (Notation.address_kind kind)
-    (Directions_services.link_to (Mine kind))
+    (Directions_services.from_here (Some (Mine kind)))
 
 let%shared addresses () =
   match%lwt Stops.my_addresses () with
@@ -20,9 +20,6 @@ let%shared addresses_of = function
       in
       Lwt.return [addresses]
 
-let%shared directions =
-  {Directions_services.origin = Some Here; destination = None; profile = Walking}
-
 let%shared page user =
   let%lwt addresses = addresses_of user in
   Lwt.return
@@ -32,7 +29,7 @@ let%shared page user =
        @ [ Categories.make ()
          ; Control.row
              [ Control.link ~icon:Route [%i18n S.itinerary]
-                 (Directions_services.link directions)
+                 (Directions_services.from_here None)
              ; Control.link ~icon:Bookmark [%i18n S.my_places]
                  (Link.to_ Saved_services.saved_service ())
              ]
