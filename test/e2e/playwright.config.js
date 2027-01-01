@@ -13,6 +13,8 @@ const wide = {
   firefox: "Desktop Firefox",
   webkit: "Desktop Safari",
 };
+// Drawing the map without the graphics card takes several seconds.
+const launchOptions = { chromium: { args: ["--enable-gpu"] } };
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true };
 
 module.exports = defineConfig({
@@ -22,13 +24,18 @@ module.exports = defineConfig({
   projects: (process.env.E2E_BROWSERS || "chromium")
     .split(",")
     .flatMap((name) => {
-      const use = { ...devices[wide[name]], locale: "fr-FR" };
+      const use = {
+        ...devices[wide[name]],
+        locale: "fr-FR",
+        launchOptions: launchOptions[name],
+      };
       return [
         { name, use },
         { name: `${name}-phone`, use: { ...use, ...phone } },
       ];
     }),
   use: { baseURL: url },
+  expect: { timeout: 10_000 },
   webServer: {
     command: `make -C ../.. test.byte TEST_PORT=${port}`,
     url,

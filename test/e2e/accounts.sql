@@ -1,5 +1,6 @@
 -- Accounts of the browser tests. The password of all of them is "ocsimap".
--- The first one has a home and a work. Replayable.
+-- The first one has a home and a work, and the last one has not given its name
+-- yet. Replayable.
 
 \set ON_ERROR_STOP true
 
@@ -9,7 +10,8 @@ INSERT INTO ocsigen_start.users (firstname, lastname, main_email, password)
 SELECT firstname, lastname, email,
        '$2a$06$M3DqVzCmSILBVVTv/1wnZOUJfZj/ZLksYWQ5RYw7shA7X7UkWHu0G'
 FROM (VALUES ('Camille', 'Moreau', 'camille@ocsimap.test'),
-             ('Nadia', 'Benali', 'nadia@ocsimap.test'))
+             ('Nadia', 'Benali', 'nadia@ocsimap.test'),
+             ('', '', 'new@ocsimap.test'))
      AS person (firstname, lastname, email)
 WHERE NOT EXISTS (SELECT FROM ocsigen_start.emails e
                   WHERE e.email = person.email::citext);

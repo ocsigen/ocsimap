@@ -91,6 +91,28 @@ make import-addresses import-places
 Both can be run again with newer files: the reviews of the places are kept.
 `Makefile.import` tells how to use other files.
 
+Tests
+-----
+
+Those of the vocabulary of the application and of the import are in OCaml:
+
+```shell
+dune build @test/runtest
+```
+
+Those of the pages use a browser, and need the database, the places and the
+files of the map. They add the accounts of `test/e2e/accounts.sql`:
+
+```shell
+cd test/e2e
+npm install
+npx playwright install chromium
+npx playwright test
+```
+
+They start the server on port 8080, or use the one that is already there.
+`test/e2e/playwright.config.js` tells how to choose another port or browser.
+
 Generated files
 ---------------
 
