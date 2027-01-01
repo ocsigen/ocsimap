@@ -6,7 +6,7 @@ let%shared account user =
     | None -> [%i18n S.sign_in ~capitalize:true], Icon.view User
     | Some user ->
         ( [%i18n S.account_of ~name:(Os.User.fullname_of_user user)]
-        , Avatar.make user )
+        , Avatar.of_user user )
   in
   Link.make
     ~a:[a_class ["ocsimap-account"]; a_aria "label" [name]]

@@ -5,7 +5,7 @@ let test_initials () =
     Alcotest.(check string)
       (first_name ^ " " ^ last_name)
       expected
-      (Person.initials {first_name; last_name; tint = Blue})
+      (Person.initials {first_name; last_name; picture = None; tint = Blue})
   in
   check "AL" "Ada" "Lovelace";
   check "ÉG" "Évariste" "Galois";

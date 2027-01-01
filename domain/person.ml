@@ -1,4 +1,9 @@
-type t = {first_name : string; last_name : string; tint : Tint.t}
+type t =
+  { first_name : string
+  ; last_name : string
+  ; picture : string option
+  ; tint : Tint.t
+  }
 [@@deriving json]
 
 let full_name {first_name; last_name; _} = first_name ^ " " ^ last_name
