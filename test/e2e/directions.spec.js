@@ -62,6 +62,7 @@ test("the mode and its settings are in the address", async ({ page }) => {
 });
 
 test("the list and the map choose the same route", async ({ page }) => {
+  await page.clock.setFixedTime(new Date()); // The summary says the arrival
   await open(page, toCluny);
   await expect(routes(page).first()).toBeChecked();
   const before = await summary(page).textContent();
