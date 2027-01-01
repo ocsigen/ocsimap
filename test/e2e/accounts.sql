@@ -2,9 +2,10 @@
 -- Louise has addresses and lists, Nadia is a moderator, and the last one has not
 -- given its name yet.
 -- Each project of playwright.config.js has an account that its tests change, and
--- that starts with nothing, and two that they delete: the second one only has
--- its activation link, without a name or a password. The reviews, all invented,
--- are those of two museums. Replayable.
+-- that starts with nothing, and three that they delete: one with reviews, one
+-- that reports a review, and one that only has its activation link, without a
+-- name or a password. The reviews, all invented, are those of two museums.
+-- Replayable.
 
 \set ON_ERROR_STOP true
 
@@ -20,6 +21,10 @@ SELECT 'leaver-' || browser || size AS name,
        'leaver-' || browser || size || '@ocsimap.test' AS email
 FROM project;
 
+CREATE TEMPORARY TABLE reporter ON COMMIT DROP AS
+SELECT 'reporter-' || browser || size || '@ocsimap.test' AS email
+FROM project;
+
 CREATE TEMPORARY TABLE newcomer ON COMMIT DROP AS
 SELECT 'newcomer-' || browser || size AS key,
        'newcomer-' || browser || size || '@ocsimap.test' AS email
@@ -27,6 +32,7 @@ FROM project;
 
 DELETE FROM ocsigen_start.users
 WHERE main_email IN (SELECT email::citext FROM leaver
+                     UNION SELECT email::citext FROM reporter
                      UNION SELECT email::citext FROM newcomer);
 
 INSERT INTO ocsigen_start.users (firstname, lastname, main_email, password)
@@ -36,7 +42,8 @@ FROM (VALUES ('Louise', 'Garnier', 'louise@ocsimap.test'),
              ('Nadia', 'Benali', 'nadia@ocsimap.test'),
              ('', '', 'new@ocsimap.test')
       UNION SELECT 'Sacha', 'Petit', email FROM project
-      UNION SELECT 'Alix', name, email FROM leaver)
+      UNION SELECT 'Alix', name, email FROM leaver
+      UNION SELECT 'Camille', 'Morel', email FROM reporter)
      AS person (firstname, lastname, email)
 WHERE NOT EXISTS (SELECT FROM ocsigen_start.emails e
                   WHERE e.email = person.email::citext);

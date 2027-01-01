@@ -30,7 +30,8 @@ let belongings dbh userid =
     ; reviews = List.map (fun (osm, id) -> Place_db.id osm, id) reviews
     }
 
-(* The foreign keys delete the rows of the application: see ocsimap.sql. *)
+(* The foreign keys delete the rows of the application, and the reports lose
+   their author: see ocsimap.sql. *)
 let delete userid =
   let deleted = ref {avatar = None; photos = []; reviews = []} in
   let before dbh =

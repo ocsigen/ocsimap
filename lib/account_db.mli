@@ -9,6 +9,6 @@ type deleted =
   }
 
 val delete : Os.Types.User.id -> deleted Lwt.t
-(** Deletes a user with all that they have written, or nothing if it fails.
-    Returns the files of their pictures, that nothing uses any more, and their
-    reviews, that others may be reading. *)
+(** Deletes a user with all that they have written, or nothing if it fails. Their
+    reports stay, without their author. Returns the files of their pictures,
+    that nothing uses any more, and their reviews, that others may be reading. *)

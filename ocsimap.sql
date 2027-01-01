@@ -325,4 +325,11 @@ SELECT userid,
                  ORDER BY review_report.date))) AS data
 FROM ocsigen_start.users;
 
+-- A report stays when its author leaves: a moderator must still read the review.
+ALTER TABLE ocsimap.review_report
+      ALTER COLUMN userid DROP NOT NULL,
+      DROP CONSTRAINT IF EXISTS review_report_userid_fkey,
+      ADD CONSTRAINT review_report_userid_fkey
+          FOREIGN KEY (userid) REFERENCES ocsigen_start.users ON DELETE SET NULL;
+
 COMMIT;
