@@ -5,6 +5,7 @@ let () =
     ; Test_clock.suite
     ; Test_weekday.suite
     ; Test_opening.suite
+    ; Test_person.suite
     ; Test_suggestion.suite
     ; Test_website.suite
     ; Test_distance.suite
