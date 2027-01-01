@@ -24,18 +24,31 @@ let%client delete reviews close () =
     close ()
   else Lwt.return_unit
 
-let%client publish reviews rating text =
+(* The review is published, even if a photo is refused or cannot be sent. *)
+let%client add_photo reviews file =
+  try%lwt Place_reviews.add_photo reviews file with
+  | Lwt.Canceled as e -> Lwt.reraise e
+  | e -> Error_report.log e; Lwt.return_false
+
+let%client add_photos reviews files =
+  let%lwt added = Lwt_list.map_s (add_photo reviews) files in
+  if not (List.for_all Fun.id added)
+  then Os.Msg.msg ~level:`Err [%i18n S.photos_refused];
+  Lwt.return_unit
+
+let%client publish reviews rating text {Photo_form.kept; chosen; _} =
   match rating with
   | None -> Lwt.return_error [%i18n S.rating_missing]
   | Some rating ->
       let%lwt is_published =
-        Place_reviews.publish reviews {rating; text = Some text} ~kept_photos:[]
+        Place_reviews.publish reviews {rating; text = Some text}
+          ~kept_photos:(kept ())
       in
-      Lwt.return
-        ( if is_published
-          then Ok Lwt.return
-          else Error [%i18n S.too_many_reviews]
-        )
+      if is_published
+      then
+        let%lwt () = add_photos reviews (chosen ()) in
+        Lwt.return_ok Lwt.return
+      else Lwt.return_error [%i18n S.too_many_reviews]
 
 let%client show user ({Place_reviews.place; mine; _} as reviews) =
   let mine = React.S.value mine in
@@ -49,6 +62,11 @@ let%client show user ({Place_reviews.place; mine; _} as reviews) =
     text_field
       (Option.value ~default:""
          (Option.bind opinion (fun {Review.text; _} -> text))
+      )
+  in
+  let photos =
+    Photo_form.make
+      (Option.fold mine ~none:[] ~some:(fun (review : Review.t) -> review.photos)
       )
   in
   let signature =
@@ -71,10 +89,15 @@ let%client show user ({Place_reviews.place; mine; _} as reviews) =
     ~title:[%i18n S.my_review_of ~place:place.name]
     ~button:[%i18n S.publish]
     (fun close ->
-      [stars; (text :> Html_types.form_content elt); signature]
+      [ stars
+      ; (text :> Html_types.form_content elt)
+      ; (photos.contents :> Html_types.form_content elt)
+      ; signature
+      ]
       @ delete_button close
     )
     (fun () ->
       publish reviews (React.S.value rating)
         (Js.to_string (To_dom.of_textarea text)##.value)
+        photos
     )

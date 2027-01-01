@@ -80,3 +80,45 @@
 
 .ot-car-prev { left: 8px; }
 .ot-car-next { right: 8px; }
+
+/* In the form where one writes a review */
+.ocsimap-photo-form {
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+
+    &:not(:has(li)) { display: none; }
+  }
+
+  li {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  /* It is smaller than where one can touch it. */
+  .ocsimap-icon-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: 8px solid transparent;
+    border-radius: 50%;
+    background: var(--surface) padding-box;
+  }
+
+  label { cursor: pointer; }
+
+  :focus-visible + .ocsimap-button {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.ocsimap-absent { display: none; }

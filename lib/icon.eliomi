@@ -10,6 +10,7 @@ type%shared t =
   | Bicycle
   | Bookmark
   | Briefcase
+  | Camera
   | Car
   | Clock
   | Close

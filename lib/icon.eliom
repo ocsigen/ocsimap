@@ -7,6 +7,7 @@ type%shared t =
   | Bicycle
   | Bookmark
   | Briefcase
+  | Camera
   | Car
   | Clock
   | Close
@@ -90,6 +91,13 @@ let%shared shapes = function
       ]
   | Briefcase ->
       [path "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"; rect 2. 6. 20. 14. 2.]
+  | Camera ->
+      [ path
+          "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 \
+           1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 \
+           0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"
+      ; circle 12. 13. 3.
+      ]
   | Car ->
       [ path
           "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 \
