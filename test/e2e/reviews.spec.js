@@ -1,5 +1,6 @@
 // The reviews of a place. Those of this museum are in accounts.sql.
 "use strict";
+const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 const {
   open,
@@ -152,4 +153,63 @@ test("the others see a review at once", async ({ page, browser }, {
   await popup.getByRole("button", { name: "Supprimer mon avis" }).click();
   await page.getByRole("button", { name: "Supprimer", exact: true }).click();
   await expect(seen).toHaveCount(0);
+});
+
+test("photos join a review, and the page of the place", async ({
+  page,
+  browser,
+}, { project }) => {
+  const visitor = await browser.newPage();
+  await open(visitor, otherMuseum);
+  await signIn(page, project.name);
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  await open(page, otherMuseum);
+
+  const write = page.getByRole("button", { name: /mon avis/ });
+  const popup = await openPopup(page, write);
+  await star(popup, "5 étoiles sur 5").click();
+  // The camera was turned, and wrote that in the picture, with a secret.
+  const turned = path.join(__dirname, "turned.jpg");
+  const notPicture = {
+    name: "a.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("text"),
+  };
+  const files = popup.locator("input[type=file]");
+  await files.setInputFiles(turned);
+  await expect(popup.getByRole("img", { name: "turned.jpg" })).toBeVisible();
+  await files.setInputFiles(notPicture);
+  await expect(popup.locator("form li")).toHaveCount(2);
+  await publish(popup).click();
+  await expect(
+    page.getByText("des photos n’ont pas pu être ajoutées"),
+  ).toBeVisible();
+
+  const photo = (page) => page.locator(".ocsimap-photos img").first();
+  for (const seenBy of [page, visitor])
+    await expect(photo(seenBy)).toHaveAttribute("alt", "Photo de Sacha Petit");
+  const url = await photo(page).evaluate((image) => image.src);
+  const size = await photo(page).evaluate(async (image) => {
+    image.loading = "eager";
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  });
+  expect(size).toEqual([200, 400]);
+  const sent = await (await page.request.get(url)).body();
+  expect(sent.includes("SECRET")).toBe(false);
+
+  await openPopup(page, page.locator(".ocsimap-photos button").first());
+  await expect(popup.locator(".ot-active figcaption")).toHaveText(
+    "Sacha Petit",
+  );
+  await popup.locator(".ot-popup-close").click();
+  await expect(popup).toHaveCount(0);
+
+  await openPopup(page, write);
+  await popup.getByRole("button", { name: "Retirer la photo 1" }).click();
+  await publish(popup).click();
+  await expect(popup).toHaveCount(0);
+  await expect
+    .poll(async () => (await page.request.get(url)).status())
+    .toBe(404);
 });
