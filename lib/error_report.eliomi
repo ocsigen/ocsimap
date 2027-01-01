@@ -8,5 +8,7 @@ val%shared view : exn -> [> Html_types.p] Eliom.Content.Html.elt list Lwt.t
     why. *)
 
 val%client catch : (unit -> unit Lwt.t) -> unit Lwt.t
-(** Calls the function. If it fails, a message tells the user that something
-    could not be loaded. *)
+(** Calls the function. If it fails, a message says so to the user. *)
+
+val%client async : (unit -> unit Lwt.t) -> unit
+(** The same, for an event handler. *)

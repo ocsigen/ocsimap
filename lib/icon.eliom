@@ -5,6 +5,7 @@ type%shared t =
   | Back
   | Bed
   | Bicycle
+  | Bookmark
   | Briefcase
   | Car
   | Clock
@@ -13,13 +14,16 @@ type%shared t =
   | Croissant
   | Cross
   | Cutlery
+  | Flag
   | Footprints
   | Globe
+  | Heart
   | House
   | Landmark
   | Locate
   | Map_pin
   | Minus
+  | Pencil
   | Plus
   | Route
   | Search
@@ -79,6 +83,11 @@ let%shared shapes = function
       ; circle 15. 5. 1.
       ; path "M12 17.5V14l-3-3 4-3 2 3h2"
       ]
+  | Bookmark ->
+      [ path
+          "M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 \
+           0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"
+      ]
   | Briefcase ->
       [path "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"; rect 2. 6. 20. 14. 2.]
   | Car ->
@@ -121,6 +130,12 @@ let%shared shapes = function
       ; path "M7 2v20"
       ; path "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"
       ]
+  | Flag ->
+      [ path
+          "M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 \
+           3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 \
+           0-5-2-8-2a6 6 0 0 0-4 1.528"
+      ]
   | Footprints ->
       [ path
           "M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 \
@@ -135,6 +150,12 @@ let%shared shapes = function
       [ circle 12. 12. 10.
       ; path "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
       ; path "M2 12h20"
+      ]
+  | Heart ->
+      [ path
+          "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 \
+           22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 \
+           15c-1.5-1.5-3-3.2-3-5.5"
       ]
   | House ->
       [ path "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"
@@ -167,6 +188,13 @@ let%shared shapes = function
       ; circle 12. 10. 3.
       ]
   | Minus -> [path "M5 12h14"]
+  | Pencil ->
+      [ path
+          "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 \
+           0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 \
+           .83-.497z"
+      ; path "m15 5 4 4"
+      ]
   | Plus -> [path "M5 12h14"; path "M12 5v14"]
   | Route ->
       [ path "M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"
@@ -245,3 +273,11 @@ let%shared of_travel_mode = function
   | Ocsimap_domain.Travel_mode.Walking -> Footprints
   | Cycling -> Bicycle
   | Driving -> Car
+
+let%shared of_symbol = function
+  | Ocsimap_domain.Saved_list.Heart -> Heart
+  | Flag -> Flag
+  | Star -> Star
+  | Coffee -> Coffee
+  | Trees -> Trees
+  | Bicycle -> Bicycle

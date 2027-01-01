@@ -75,3 +75,18 @@ let%shared merit = function
   | Proposal.Recommended -> [%i18n S.route_recommended]
   | Shortest -> [%i18n S.route_shortest]
   | Other -> [%i18n S.route_other]
+
+let%shared symbol = function
+  | Saved_list.Heart -> [%i18n S.symbol_heart]
+  | Flag -> [%i18n S.symbol_flag]
+  | Star -> [%i18n S.symbol_star]
+  | Coffee -> [%i18n S.symbol_coffee]
+  | Trees -> [%i18n S.symbol_trees]
+  | Bicycle -> [%i18n S.symbol_bicycle]
+
+let%shared tint = function
+  | Tint.Blue -> [%i18n S.blue]
+  | Orange -> [%i18n S.orange]
+  | Green -> [%i18n S.green]
+  | Violet -> [%i18n S.violet]
+  | Pink -> [%i18n S.pink]

@@ -18,3 +18,5 @@ let%client catch f =
       log e;
       Os.Msg.msg ~level:`Err [%i18n S.request_failed];
       Lwt.return_unit
+
+let%client async f = Lwt.async (fun () -> catch f)

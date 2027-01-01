@@ -8,6 +8,7 @@ type%shared t =
   | Back
   | Bed
   | Bicycle
+  | Bookmark
   | Briefcase
   | Car
   | Clock
@@ -16,13 +17,16 @@ type%shared t =
   | Croissant
   | Cross
   | Cutlery
+  | Flag
   | Footprints
   | Globe
+  | Heart
   | House
   | Landmark
   | Locate
   | Map_pin
   | Minus
+  | Pencil
   | Plus
   | Route
   | Search
@@ -36,6 +40,7 @@ type%shared t =
 
 val%shared of_category : Ocsimap_domain.Category.t -> t
 val%shared of_travel_mode : Ocsimap_domain.Travel_mode.t -> t
+val%shared of_symbol : Ocsimap_domain.Saved_list.symbol -> t
 val%shared view : t -> [> Html_types.svg] Html.elt
 
 val%shared drawing : t -> [> Svg_types.g] Svg.elt

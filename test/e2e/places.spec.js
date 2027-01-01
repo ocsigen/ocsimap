@@ -81,7 +81,7 @@ test("a page says that its places are missing", async ({ page }) => {
   await openMap(page, "/");
   await follow(page, "/category/museum");
   const panel = page.locator(".ocsimap-panel");
-  await expect(panel.getByText("Le chargement a échoué")).toBeVisible();
+  await expect(panel.getByText("L’opération a échoué")).toBeVisible();
 });
 
 test("the places stay when the next ones are missing", async ({ page }) => {
@@ -98,7 +98,7 @@ test("the places stay when the next ones are missing", async ({ page }) => {
   await page.mouse.down();
   await page.mouse.move(width - 120, 80, { steps: 5 });
   await page.mouse.up();
-  await expect(page.getByText("Le chargement a échoué")).toBeVisible();
+  await expect(page.getByText("L’opération a échoué")).toBeVisible();
   expect(await rows.allTextContents()).toEqual(before);
 });
 
@@ -110,7 +110,7 @@ test("a search says when it fails", async ({ page }) => {
     calls("suggest")(route.request()) ? route.abort() : route.fallback(),
   );
   await searchField(page).fill("cluny");
-  await expect(failure).toHaveText(/Le chargement a échoué/);
+  await expect(failure).toHaveText(/L’opération a échoué/);
   await page.unrouteAll();
   await searchField(page).fill("musée de cluny");
   await expect(page.getByRole("option").first()).toBeVisible();
@@ -212,6 +212,6 @@ test("a touch says when it fails", async ({ page }) => {
     calls("exists")(route.request()) ? route.abort() : route.fallback(),
   );
   await openMap(page, restaurant);
-  const message = page.getByText("Le chargement a échoué");
+  const message = page.getByText("L’opération a échoué");
   await touchUntil(page, () => expect(message).toBeVisible({ timeout: 1000 }));
 });

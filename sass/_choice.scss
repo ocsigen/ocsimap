@@ -96,3 +96,12 @@
     background: var(--surface-sunken);
   }
 }
+
+/* A colour to choose */
+.ocsimap-swatch {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--tint);
+}

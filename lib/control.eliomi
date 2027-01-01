@@ -22,6 +22,15 @@ val%shared button :
   -> [> Html_types.button] elt
 (** [kind] is [`Button] by default. *)
 
+val%shared button_with :
+     ?a:Html_types.button_attrib attrib list
+  -> ?emphasis:emphasis
+  -> ?kind:[`Button | `Submit]
+  -> ?icon:Icon.t
+  -> Html_types.span_content_fun elt
+  -> [> Html_types.button] elt
+(** The same, with a text that can change. *)
+
 val%shared icon_link :
   Icon.t -> string -> Link.t -> [> [> Html_types.svg] Html_types.a] elt
 (** The text is the accessible name, here and in {!icon_button}. *)

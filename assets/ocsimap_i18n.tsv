@@ -96,7 +96,7 @@ clear	Clear	Effacer
 recently	Recently	Récemment
 nothing_found	Nothing found for “{{query}}”.	Aucun résultat pour « {{query}} ».
 marker	Marker	Repère
-request_failed	This could not be loaded. Check your connection, then try again.	Le chargement a échoué. Vérifiez votre connexion, puis réessayez.
+request_failed	This did not work. Check your connection, then try again.	L’opération a échoué. Vérifiez votre connexion, puis réessayez.
 load_failed	The list could not be completed.	La liste n’a pas pu être complétée.
 retry	Try again	Réessayer
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
@@ -130,3 +130,31 @@ link_copied	Link copied	Lien copié
 link_not_copied	The link could not be copied.	Le lien n’a pas pu être copié.
 share_private_question	This link shows an address: {{stops}}. Share it anyway?	Ce lien révèle une adresse : {{stops}}. L’envoyer quand même ?
 cancel	Cancel	Annuler
+my_places	My places	Mes lieux
+my_lists	My lists	Mes listes
+favourites	Favourites	Favoris
+to_visit	To visit	À visiter
+places_count	{{n %d}} place{{{many?s||}}}	{{n %d}} lieu{{{many?x||}}}
+empty_list	This list is empty. To add a place, save it from its page.	Cette liste est vide. Pour y ajouter un lieu, enregistrez-le depuis sa fiche.
+new_list	New list	Nouvelle liste
+change_list	Change the list	Modifier la liste
+list_name	Name of the list	Nom de la liste
+list_name_refused	Choose another name: this one is empty, or already that of a list.	Choisissez un autre nom : celui-ci est vide, ou déjà celui d’une liste.
+list_symbol	Symbol	Symbole
+list_colour	Colour	Couleur
+delete_list_question	Delete the list “{{name}}”? Its places will not be saved there any more.	Supprimer la liste « {{name}} » ? Ses lieux n’y seront plus enregistrés.
+save	Save	Enregistrer
+change	Change	Modifier
+delete	Delete	Supprimer
+close	Close	Fermer
+symbol_heart	Heart	Cœur
+symbol_flag	Flag	Drapeau
+symbol_star	Star	Étoile
+symbol_coffee	Cup	Tasse
+symbol_trees	Trees	Arbres
+symbol_bicycle	Bicycle	Vélo
+blue	Blue	Bleu
+orange	Orange	Orange
+green	Green	Vert
+violet	Violet	Violet
+pink	Pink	Rose

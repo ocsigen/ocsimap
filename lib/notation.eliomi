@@ -25,3 +25,9 @@ val%shared duration : Duration.t -> string
 val%shared travel_mode : Travel_mode.t -> string
 val%shared cycling_style : Route_profile.cycling_style -> string
 val%shared merit : Proposal.merit -> string
+
+val%shared symbol : Saved_list.symbol -> string
+(** Its name, for screen readers. *)
+
+val%shared tint : Tint.t -> string
+(** The same. *)
