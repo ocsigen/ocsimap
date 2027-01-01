@@ -101,6 +101,8 @@ load_failed	The list could not be completed.	La liste n’a pas pu être complé
 retry	Try again	Réessayer
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
 directions	Directions	Y aller
+where_from	Where from?	D’où partez-vous ?
+touch_the_map	You can also touch the map.	Vous pouvez aussi toucher la carte.
 home	Home	Domicile
 work	Work	Travail
 walking	On foot	À pied
