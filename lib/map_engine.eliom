@@ -47,6 +47,7 @@ let%client font =
 
 let%client insets = ref {Map_view.top = 0.; right = 0.; bottom = 0.; left = 0.}
 let%client read_view f view = f (Map_value.camera view) (Map_value.bounds view)
+let%client moves, tell_moves = React.E.create ()
 
 let%client create container {Camera.centre; zoom} ~on_view ~on_touch =
   let%lwt map =
@@ -64,6 +65,7 @@ let%client create container {Camera.centre; zoom} ~on_view ~on_touch =
   let call f x = Eliom.Client.outside_page (fun () -> f x) in
   let touch = call on_touch in
   Map_view.on_view map (call (read_view on_view));
+  Map_view.on_user_move map (call tell_moves);
   Map_view.on_tap map (fun place -> touch (Tap (target place)));
   Map_view.on_long_press map (fun position ->
       touch (Long_press (Map_value.lonlat position))
@@ -110,20 +112,41 @@ let%client () =
   dark##.onchange := Dom.handler (fun _ -> apply_theme (); Js._true)
 
 let%client with_view f = with_map (fun map -> read_view f (Map_view.view map))
+let%client move f = tell_moves (); with_map f
 
 let%client fly_to ?zoom centre =
-  with_map (fun map -> Map_view.fly_to map ?zoom (Map_value.position centre))
+  move (fun map -> Map_view.fly_to map ?zoom (Map_value.position centre))
 
 let%client approach ~zoom centre =
-  with_map (fun map ->
+  move (fun map ->
       let zoom = Float.max zoom (Map_view.view map).zoom in
       Map_view.fly_to map ~zoom (Map_value.position centre)
   )
 
 let%client fit positions =
-  with_map (fun map -> Map_view.fit map (List.map Map_value.position positions))
+  move (fun map -> Map_view.fit map (List.map Map_value.position positions))
 
-let%client zoom_by levels = with_map (fun map -> Map_view.zoom_by map levels)
+let%client zoom_by levels = move (fun map -> Map_view.zoom_by map levels)
+
+let%client ask f =
+  let%lwt map = Lwt.protected map in
+  Lwt.return (Option.bind map f)
+
+let%client viewpoint ~height =
+  ask (fun map -> Some (Map_value.viewpoint (Map_view.viewpoint ~height map)))
+
+let%client overview positions =
+  ask (fun map ->
+      Option.map Map_value.viewpoint
+        (Map_view.overview map (List.map Map_value.position positions))
+  )
+
+let%client prepare_film () = with_map Map_view.prepare_to_tilt
+
+let%client look viewpoint =
+  with_map (fun map -> Map_view.look map (Map_value.map_viewpoint viewpoint))
+
+let%client level () = with_map Map_view.level
 
 type%client covered = {left : int; bottom : int}
 

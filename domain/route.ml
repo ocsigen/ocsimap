@@ -1,10 +1,5 @@
 type t = {duration : Duration.t; length : Distance.t; path : Lonlat.t list}
 
-let between (a : Lonlat.t) (b : Lonlat.t) ratio =
-  { Lonlat.lon = a.lon +. (ratio *. (b.lon -. a.lon))
-  ; lat = a.lat +. (ratio *. (b.lat -. a.lat))
-  }
-
 let metres a b = Distance.to_metres (Lonlat.distance a b)
 
 let length path =
@@ -20,7 +15,7 @@ let rec at distance = function
   | a :: (b :: _ as path) ->
       let step = metres a b in
       if distance <= step && step > 0.
-      then Some (between a b (distance /. step))
+      then Some (Lonlat.between a b (distance /. step))
       else at (distance -. step) path
 
 (* The steps of a path, whatever their direction *)

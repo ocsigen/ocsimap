@@ -34,6 +34,11 @@ let distance a b =
   Distance.of_metres
     (earth_radius *. Float.hypot dlon (radians (b.lat -. a.lat)))
 
+let between a b ratio =
+  { lon = a.lon +. (ratio *. (b.lon -. a.lon))
+  ; lat = a.lat +. (ratio *. (b.lat -. a.lat))
+  }
+
 let move ~east ~north {lon; lat} =
   let angle distance = degrees (Distance.to_metres distance /. earth_radius) in
   {lon = lon +. (angle east /. cos (radians lat)); lat = lat +. angle north}

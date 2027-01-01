@@ -77,7 +77,7 @@ repository, and needs Rust:
 
 ```shell
 rustup target add wasm32-unknown-unknown
-opam pin add cartography git+https://github.com/balat/cartography#map-view
+opam pin add cartography git+https://github.com/balat/cartography#ride
 ```
 
 Its documentation tells how to make the files of a region from an extract of

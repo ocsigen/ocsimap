@@ -27,5 +27,9 @@ val radians : float -> float
 val distance : t -> t -> Distance.t
 (** In a straight line, for places of the same region. *)
 
+val between : t -> t -> float -> t
+(** [between a b ratio] is at this part of the way from [a], for 0, to [b], for
+    1. In the same region too. *)
+
 val move : east:Distance.t -> north:Distance.t -> t -> t
 (** In the same region too. *)

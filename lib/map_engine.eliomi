@@ -43,6 +43,27 @@ val%client fit : Lonlat.t list -> unit
 val%client zoom_by : float -> unit
 (** By this number of levels, negative to see more. *)
 
+val%client viewpoint : height:float -> Viewpoint.t option Lwt.t
+(** That of now, with the position which is seen at this height. [None] if the
+    map cannot be shown. *)
+
+val%client overview : Lonlat.t list -> Viewpoint.t option Lwt.t
+(** That of {!fit}, [None] without positions either. *)
+
+val%client prepare_film : unit -> unit
+(** To call when the user may start one soon: it then starts at once. *)
+
+val%client look : Viewpoint.t -> unit
+(** At once: for a film, which calls it at each frame. *)
+
+val%client level : unit -> unit
+(** Shows the same place from above, the north up. {!fly_to}, {!approach} and
+    {!fit} do so too. *)
+
+val%client moves : unit React.E.t
+(** Something else than {!look} starts to move the map: a gesture or a key of the
+    user, or one of the functions above. *)
+
 type%client covered = {left : int; bottom : int}
 (** What the page covers, in pixels from the sides of the window. *)
 

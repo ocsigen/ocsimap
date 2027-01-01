@@ -10,6 +10,12 @@ let%client camera {Map_view.centre; zoom; _} =
 let%client bounds {Map_view.south_west; north_east; _} =
   {Bounds.south_west = lonlat south_west; north_east = lonlat north_east}
 
+let%client viewpoint {Map_view.at; height; zoom; bearing; pitch} =
+  {Viewpoint.at = lonlat at; height; zoom; bearing; pitch}
+
+let%client map_viewpoint {Viewpoint.at; height; zoom; bearing; pitch} =
+  {Map_view.at = position at; height; zoom; bearing; pitch}
+
 let%client osm_id {Map_view.element; id; _} =
   let element =
     match element with

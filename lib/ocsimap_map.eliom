@@ -78,7 +78,7 @@ let%client display ?(markers = []) ?(subject = []) privacy touch =
       Map_engine.start container ~on_view ~on_touch
         (Option.value camera ~default:(first_camera subject))
   | Some _, Some {centre; zoom} -> Map_engine.fly_to ~zoom centre
-  | Some _, None -> ()
+  | Some _, None -> Map_engine.level ()
   );
   Map_engine.show_routes None;
   Map_engine.set_markers markers;
