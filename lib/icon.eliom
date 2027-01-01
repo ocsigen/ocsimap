@@ -15,6 +15,7 @@ type%shared t =
   | Croissant
   | Cross
   | Cutlery
+  | Download
   | Flag
   | Footprints
   | Globe
@@ -22,6 +23,7 @@ type%shared t =
   | House
   | Landmark
   | Locate
+  | Log_out
   | Map_pin
   | Minus
   | Pencil
@@ -138,6 +140,11 @@ let%shared shapes = function
       ; path "M7 2v20"
       ; path "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"
       ]
+  | Download ->
+      [ path "M12 15V3"
+      ; path "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+      ; path "m7 10 5 5 5-5"
+      ]
   | Flag ->
       [ path
           "M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 \
@@ -188,6 +195,11 @@ let%shared shapes = function
       ; line 12. 19. 12. 22.
       ; circle 12. 12. 7.
       ; circle 12. 12. 3.
+      ]
+  | Log_out ->
+      [ path "m16 17 5-5-5-5"
+      ; path "M21 12H9"
+      ; path "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
       ]
   | Map_pin ->
       [ path

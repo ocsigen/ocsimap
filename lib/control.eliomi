@@ -31,6 +31,27 @@ val%shared button_with :
   -> [> Html_types.button] elt
 (** The same, with a text that can change. *)
 
+val%shared download :
+     ?icon:Icon.t
+  -> file:string
+  -> service:
+       ( unit
+       , unit
+       , Eliom.Service.get
+       , _
+       , _
+       , _
+       , _
+       , [< `WithSuffix | `WithoutSuffix]
+       , _
+       , unit
+       , Eliom.Service.non_ocaml
+       )
+       Eliom.Service.t
+  -> string
+  -> [> [> Html_types.span | Html_types.svg] Html_types.a] elt
+(** Saves what the service sends under this name. *)
+
 val%shared icon_link :
   Icon.t -> string -> Link.t -> [> [> Html_types.svg] Html_types.a] elt
 (** The text is the accessible name, here and in {!icon_button}. *)

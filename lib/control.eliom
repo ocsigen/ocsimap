@@ -24,6 +24,12 @@ let%shared link ?(emphasis = Secondary) ?icon text destination =
     (contents icon (txt text))
     destination
 
+let%shared download ?icon ~file ~service text =
+  a ~xhr:false ~service
+    ~a:[a_class (classes Secondary); a_download (Some file)]
+    (contents icon (txt text))
+    ()
+
 let%shared icon_link icon name destination =
   Link.make ~a:(named name) [Icon.view icon] destination
 

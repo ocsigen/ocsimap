@@ -5,7 +5,7 @@
   gap: 14px;
   padding: 18px 20px;
 
-  a:not(.ocsimap-row) { text-decoration: underline; }
+  a:not(.ocsimap-row, .ocsimap-button) { text-decoration: underline; }
 
   /* Settings */
   section {
@@ -27,14 +27,28 @@
   .ocsimap-choice { margin: 0; }
 }
 
-.os-emails li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
+.os-emails {
+  display: grid;
+  gap: 14px;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 14px;
+  }
+
+  /* On the same line as the address */
+  li:has(.ocsimap-icon-button) .os-settings-email { flex-basis: calc(100% - var(--touch) - 14px); }
+
+  .ocsimap-icon-button:hover { background: var(--surface-sunken); }
 }
 
-.os-settings-email { font-weight: 600; }
+.os-settings-email {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
 
 .os-settings-label {
   color: var(--ink-soft);

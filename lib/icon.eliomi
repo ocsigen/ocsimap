@@ -18,6 +18,7 @@ type%shared t =
   | Croissant
   | Cross
   | Cutlery
+  | Download
   | Flag
   | Footprints
   | Globe
@@ -25,6 +26,7 @@ type%shared t =
   | House
   | Landmark
   | Locate
+  | Log_out
   | Map_pin
   | Minus
   | Pencil

@@ -200,6 +200,8 @@ new_password	New password	Nouveau mot de passe
 change_password	Change the password	Changer le mot de passe
 my_emails	My email addresses	Mes adresses e-mail
 add	Add	Ajouter
+remove_email	Remove the address {{email}}	Supprimer l’adresse {{email}}
+remove_email_question	Remove the address {{email}} from your account?	Supprimer l’adresse {{email}} de votre compte ?
 my_photo	My picture	Ma photo
 crop_area	Part to keep	Partie à garder
 crop_top	Top edge	Bord du haut
