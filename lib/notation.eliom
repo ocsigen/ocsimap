@@ -9,6 +9,8 @@ let%shared decimal x =
 let%shared distance distance =
   match Distance.round distance with
   | Metres metres -> Printf.sprintf "%d\u{a0}m" metres
+  | Kilometres kilometres when Float.is_integer kilometres ->
+      Printf.sprintf "%.0f\u{a0}km" kilometres
   | Kilometres kilometres -> decimal kilometres ^ "\u{a0}km"
 
 let%shared clock {Clock.hour; minute} =
