@@ -179,4 +179,21 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
    ORDER BY ocsimap.distance(a.position, place) LIMIT 1
 $$;
 
+-- The lists of places of the users
+CREATE TABLE IF NOT EXISTS ocsimap.list (
+       listid bigserial PRIMARY KEY,
+       userid bigint NOT NULL REFERENCES ocsigen_start.users ON DELETE CASCADE,
+       name text NOT NULL,
+       symbol text NOT NULL,
+       tint text NOT NULL,
+       UNIQUE (userid, name)
+);
+
+CREATE TABLE IF NOT EXISTS ocsimap.list_item (
+       listid bigint NOT NULL REFERENCES ocsimap.list ON DELETE CASCADE,
+       osm text NOT NULL REFERENCES ocsimap.place,
+       date timestamptz NOT NULL DEFAULT now(),
+       PRIMARY KEY (listid, osm)
+);
+
 COMMIT;

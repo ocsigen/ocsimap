@@ -21,11 +21,11 @@ val find_in :
   -> Place.t list Lwt.t
 (** The nearest first. *)
 
+val saved_by : Os.Types.User.id -> (Saved_list.id * Place.t) list Lwt.t
+(** What the lists of a user contain, the last one saved first. *)
+
 val address_at : Lonlat.t -> string option Lwt.t
 (** The nearest address, less than 200 metres away. *)
 
 val id : string -> Osm_id.t
-(** Reads an identifier written by the import program, here and below.
-    @raise Failure if it is not one. *)
-
 val category : string -> Category.t
