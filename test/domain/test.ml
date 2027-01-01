@@ -10,6 +10,7 @@ let () =
     ; Test_suggestion.suite
     ; Test_website.suite
     ; Test_distance.suite
+    ; Test_location.suite
     ; Test_duration.suite
     ; Test_endpoint.suite
     ; Test_route_profile.suite

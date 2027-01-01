@@ -22,3 +22,6 @@ val radians : float -> float
 
 val distance : t -> t -> Distance.t
 (** In a straight line, for places of the same region. *)
+
+val move : east:Distance.t -> north:Distance.t -> t -> t
+(** In the same region too. *)

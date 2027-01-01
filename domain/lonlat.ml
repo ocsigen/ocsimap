@@ -16,11 +16,16 @@ let of_string string =
   | [Some lat; Some lon] when is_valid {lon; lat} -> Some {lon; lat}
   | _ -> None
 
+let earth_radius = 6_371_000.
 let radians degrees = degrees *. Float.pi /. 180.
+let degrees radians = radians *. 180. /. Float.pi
 
 let distance a b =
-  let earth_radius = 6_371_000. in
   let mean_lat = radians ((a.lat +. b.lat) /. 2.) in
   let dlon = radians (b.lon -. a.lon) *. cos mean_lat in
   Distance.of_metres
     (earth_radius *. Float.hypot dlon (radians (b.lat -. a.lat)))
+
+let move ~east ~north {lon; lat} =
+  let angle distance = degrees (Distance.to_metres distance /. earth_radius) in
+  {lon = lon +. (angle east /. cos (radians lat)); lat = lat +. angle north}

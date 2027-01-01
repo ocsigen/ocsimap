@@ -6,3 +6,6 @@ val equal : t -> t -> bool
 (** Without any tolerance. *)
 
 val centre : t -> Lonlat.t
+
+val around : Lonlat.t -> Distance.t -> t
+(** The square whose sides are at this distance from its centre. *)
