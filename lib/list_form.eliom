@@ -35,8 +35,8 @@ let%client name_field name =
       ]
     ()
 
-let%client form
-    (name : Html_types.input elt) {Saved_list.symbol; tint; _} ~refusal submit =
+(* [save] returns what to do next, or nothing if the name is refused. *)
+let%client ask ~title {Saved_list.name; symbol; tint} save =
   let symbols, symbol =
     choice symbol Saved_list.symbols ~view:view_symbol ~name:"symbol"
       ~legend:[%i18n S.list_symbol]
@@ -45,41 +45,20 @@ let%client form
     choice tint Tint.all ~view:view_tint ~name:"tint"
       ~legend:[%i18n S.list_colour]
   in
-  let look () =
-    { Saved_list.name = Js.to_string (To_dom.of_input name)##.value
-    ; symbol = React.S.value symbol
-    ; tint = React.S.value tint
-    }
-  in
-  F.Raw.form
-    ~a:
-      [ F.a_onsubmit (fun event ->
-            Dom.preventDefault event;
-            Error_report.async (fun () -> submit (look ()))
-        )
-      ]
-    [ (name :> Html_types.form_content elt)
-    ; F.p ~a:[F.a_class ["ocsimap-refusal"]; F.a_role ["alert"]] [R.txt refusal]
-    ; symbols
-    ; tints
-    ; Control.button ~kind:`Submit ~emphasis:Primary [%i18n S.save]
-    ]
-
-(* [save] returns what to do next, or nothing if the name is refused. *)
-let%client ask ~title ({Saved_list.name; _} as look) save =
   let name = name_field name in
-  let refusal, set_refusal = React.S.create "" in
-  let submit close look =
-    match%lwt save look with
-    | Some next ->
-        let%lwt () = close () in
-        next ()
-    | None ->
-        set_refusal [%i18n S.list_name_refused];
-        Lwt.return_unit
-  in
   let%lwt () =
-    Popup.show ~title (fun close -> [form name look ~refusal (submit close)])
+    Popup_form.show ~title ~button:[%i18n S.save]
+      (fun _ -> [(name :> Html_types.form_content elt); symbols; tints])
+      (fun () ->
+        let%lwt saved =
+          save
+            { Saved_list.name = Js.to_string (To_dom.of_input name)##.value
+            ; symbol = React.S.value symbol
+            ; tint = React.S.value tint
+            }
+        in
+        Lwt.return (Option.to_result saved ~none:[%i18n S.list_name_refused])
+      )
   in
   (To_dom.of_input name)##focus;
   Lwt.return_unit
