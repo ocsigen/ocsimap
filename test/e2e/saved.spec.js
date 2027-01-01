@@ -122,6 +122,69 @@ test("save an address", async ({ page }, { project }) => {
   await expect(page).toHaveTitle("Mes lieux · Ocsimap");
 });
 
+test("give a name to an address", async ({ page, browser }, { project }) => {
+  const point = "/point/48.85066,2.34374";
+  const popup = page.locator(".ot-popup");
+  const title = page.getByRole("heading", { level: 1 });
+  const rename = page.getByRole("button", { name: "Nommer" });
+  const setSaved = async (list, isSaved) => {
+    await openPopup(page, page.getByRole("button", { name: /^Enregistr/ }));
+    const saved = page.waitForResponse(
+      (response) => response.request().method() === "POST" && response.ok(),
+    );
+    await popup.getByLabel(list).setChecked(isSaved);
+    await saved;
+    await popup.getByRole("button", { name: "Fermer" }).click();
+  };
+  const giveName = async (name) => {
+    await openPopup(page, rename);
+    await popup.getByPlaceholder("Nom de ce repère").fill(name);
+    await popup.getByRole("button", { name: "Enregistrer" }).click();
+  };
+  await signIn(page, project.name);
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+
+  await open(page, point);
+  await expect(rename).toBeHidden();
+  await setSaved("Favoris", true);
+  await giveName(" Chez Camille ");
+  await expect(title).toHaveText("Chez Camille");
+  await expect(page).toHaveTitle("Chez Camille · Ocsimap");
+  await expect(page.locator(".ocsimap-marker")).toContainText("Chez Camille");
+
+  // Nobody else sees it.
+  const visitor = await (await browser.newContext()).newPage();
+  await open(visitor, point);
+  await expect(visitor.getByRole("heading", { level: 1 })).toHaveText("Repère");
+  await visitor.context().close();
+
+  // It stays when the point moves to another list.
+  await setSaved("Favoris", false);
+  await expect(rename).toBeVisible();
+  await setSaved("À visiter", true);
+  await open(page, "/saved");
+  await raisePanel(page);
+  await expect(page.getByRole("link", { name: /^Favoris/ })).toContainText(
+    "0 lieu",
+  );
+  await page.getByRole("link", { name: /^À visiter/ }).click();
+  const saved = page.locator(".ocsimap-panel").getByRole("link", {
+    name: /Chez Camille.*Sommerard/,
+  });
+  await saved.click();
+  const { lists, named_points } = await (
+    await page.request.get("/export")
+  ).json();
+  const position = { longitude: 2.34374, latitude: 48.85066 };
+  expect(named_points).toEqual([{ name: "Chez Camille", ...position }]);
+  expect(lists.flatMap((list) => list.points)).toEqual([position]);
+
+  // Without a name, it is an address again.
+  await giveName("");
+  await expect(title).toHaveText("Repère");
+  await setSaved("À visiter", false);
+});
+
 test("the lists are private", async ({ page, browser }, { project }) => {
   await open(page, "/saved");
   await expect(page.locator(".os-sign-in-btn")).toBeVisible();

@@ -1,4 +1,4 @@
-(** A place, and a point of the map without a name. *)
+(** A place, and a point of the map. *)
 
 open%shared Ocsimap_domain
 

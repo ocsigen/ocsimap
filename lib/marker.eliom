@@ -62,10 +62,11 @@ let%shared user_address {User_address.kind; position; _} =
 let%shared selected_place ({Place.name; _} as place) =
   of_place place ~label:(Shown name) ~emphasis:Selected
 
-let%shared selected_point {Point.position; _} =
-  milestone
-    ~label:(Spoken [%i18n S.marker])
-    ~emphasis:Selected Brand Map_pin position
+let%shared selected_point {Point.position; name; _} =
+  let label =
+    match name with Some name -> Shown name | None -> Spoken [%i18n S.marker]
+  in
+  milestone ~label ~emphasis:Selected Brand Map_pin position
 
 let%shared origin stop position =
   { position

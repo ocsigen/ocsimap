@@ -241,6 +241,16 @@ CREATE TABLE IF NOT EXISTS ocsimap.list_point (
        PRIMARY KEY (listid, lon, lat)
 );
 
+-- The names that the users give to points of the map, only for themselves. They
+-- stay when the point moves to another list.
+CREATE TABLE IF NOT EXISTS ocsimap.point_name (
+       userid bigint NOT NULL REFERENCES ocsigen_start.users ON DELETE CASCADE,
+       lon double precision NOT NULL,
+       lat double precision NOT NULL,
+       name text NOT NULL,
+       PRIMARY KEY (userid, lon, lat)
+);
+
 -- All that the application knows of its users, for those who want their data
 CREATE OR REPLACE VIEW ocsimap.user_data AS
 SELECT userid,
@@ -285,6 +295,12 @@ SELECT userid,
                  FROM ocsimap.list
                  WHERE list.userid = users.userid
                  ORDER BY listid),
+         'named_points',
+           ARRAY(SELECT jsonb_build_object(
+                          'name', name, 'longitude', lon, 'latitude', lat)
+                 FROM ocsimap.point_name
+                 WHERE point_name.userid = users.userid
+                 ORDER BY name),
          'reviews',
            ARRAY(SELECT jsonb_build_object(
                           'openstreetmap', osm, 'name', place.name,

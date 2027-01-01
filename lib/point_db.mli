@@ -2,7 +2,10 @@
 
 open Ocsimap_domain
 
-val find : Lonlat.t -> Point.t Lwt.t
+val find : Os.Types.User.id option -> Lonlat.t -> Point.t Lwt.t
+(** With the name that this user has given to it, if any. *)
+
+val change_name : Os.Types.User.id -> Point.t -> unit Lwt.t
 
 val saved_by :
      Os.Types.User.id

@@ -8,8 +8,9 @@ let%shared name = function
 
 let%shared detail = function
   | Stop.Place {address; _} -> address
+  | Point point -> Point.detail point
   | Mine {address; _} -> Some address
-  | Point _ | Here -> None
+  | Here -> None
 
 let%shared icon = function
   | Stop.Place {category; _} -> Icon.of_category category

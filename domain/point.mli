@@ -2,9 +2,20 @@
 
 type t =
   { position : Lonlat.t
+  ; name : string option  (** Given by the user who sees it. *)
   ; address : string option  (** The nearest one, if it is near enough. *)
   }
 [@@deriving json]
 
 val title : t -> string
-(** Its address or, without any, its position. *)
+(** Its name, its address or its position: the first one that is known. *)
+
+val detail : t -> string option
+(** Its address, when its title is a name. *)
+
+val longest_name : int
+(** In characters. *)
+
+val check : t -> t option
+(** The same point, without spaces around its name. An empty name is no name.
+    [None] if it is too long. *)

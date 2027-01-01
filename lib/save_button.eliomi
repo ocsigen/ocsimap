@@ -10,6 +10,9 @@ val%shared get_state : Spot.t -> state Lwt.t
     save it. *)
 
 val%shared make :
-  Spot.t -> state -> [> Html_types.button] Eliom.Content.Html.elt
-(** Says whether it is saved. Opens the choice of the lists by itself for
-    a user who has just signed in to save it. *)
+     Spot.t
+  -> state
+  -> [> Html_types.button] Eliom.Content.Html.elt * bool Eliom.Shared.React.S.t
+(** The signal says whether it is saved, and so does the button. It opens the
+    choice of the lists by itself for a user who has just signed in to save it.
+*)

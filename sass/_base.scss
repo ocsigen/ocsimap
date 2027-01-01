@@ -44,6 +44,8 @@ fieldset {
   border: 0;
 }
 
+[hidden] { display: none !important; }
+
 legend { padding: 0; }
 
 small {

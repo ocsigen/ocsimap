@@ -85,10 +85,17 @@ let%shared make spot {containing; is_wanted} =
       )]
   in
   if is_wanted then ignore [%client (Eliom.Client.onload ~%save : unit)];
-  let text =
+  let is_saved =
     Eliom.Shared.React.S.map
-      [%shared function [] -> [%i18n S.save] | _ :: _ -> [%i18n S.saved]]
+      [%shared function [] -> false | _ :: _ -> true]
       containing
   in
-  Control.button_with ~icon:Bookmark (R.txt text)
-    ~a:[F.a_onclick [%client fun _ -> ~%save ()]]
+  let text =
+    Eliom.Shared.React.S.map
+      [%shared
+        fun is_saved -> if is_saved then [%i18n S.saved] else [%i18n S.save]]
+      is_saved
+  in
+  ( Control.button_with ~icon:Bookmark (R.txt text)
+      ~a:[F.a_onclick [%client fun _ -> ~%save ()]]
+  , is_saved )

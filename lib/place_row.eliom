@@ -12,5 +12,5 @@ let%shared point ({Point.position; _} as point) =
   Row.link
     (Marker.drawing (Marker.point point))
     ~title:[txt (Point.title point)]
-    ~detail:[]
+    ~detail:(List.map txt (Option.to_list (Point.detail point)))
     (Link.to_ Place_services.point_service position)

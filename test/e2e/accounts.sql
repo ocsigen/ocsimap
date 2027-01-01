@@ -59,6 +59,7 @@ SELECT userid FROM ocsigen_start.users JOIN project ON main_email = email;
 
 DELETE FROM ocsimap.review WHERE userid IN (SELECT userid FROM tester);
 DELETE FROM ocsimap.list WHERE userid IN (SELECT userid FROM tester);
+DELETE FROM ocsimap.point_name WHERE userid IN (SELECT userid FROM tester);
 DELETE FROM ocsimap.user_address WHERE userid IN (SELECT userid FROM tester);
 DELETE FROM ocsimap.preferences WHERE userid IN (SELECT userid FROM tester);
 

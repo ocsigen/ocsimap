@@ -54,7 +54,7 @@ val%shared selected_place : Place.t -> t
 (** The place shown by the page, with its name. *)
 
 val%shared selected_point : Point.t -> t
-(** The point shown by the page. *)
+(** The point shown by the page, with its name if it has one. *)
 
 val%shared ends :
      origin:Stop.t

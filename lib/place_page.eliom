@@ -11,7 +11,9 @@ let%rpc get_place (id : Osm_id.t) :
     )
 
 let%rpc exists (id : Osm_id.t) : bool Lwt.t = Place_db.exists id
-let%rpc get_point (position : Lonlat.t) : Point.t Lwt.t = Point_db.find position
+
+let%rpc get_point myid_o (position : Lonlat.t) : Point.t Lwt.t =
+  Point_db.find myid_o position
 
 let%shared fact icon contents =
   li [Icon.view icon; div ~a:[a_class ["ocsimap-fact"]] contents]
@@ -57,20 +59,22 @@ let%shared place_page
     save_state
     ({Reviews.is_wanted; _} as reviews) =
   let reviews = Place_reviews.make place reviews in
+  let save_button, _ = Save_button.make (Place id) save_state in
   let cap =
     Cap.titled (Family category)
       ~back:(Link.to_ Search_services.category_service category)
       [h1 [txt name]; p (summary reviews)]
   in
   Panel.make Medium ~title:name ~cap
-    [ Control.row [directions (Place id); Save_button.make (Place id) save_state]
+    [ Control.row [directions (Place id); save_button]
     ; Photo_gallery.make reviews.photos
     ; facts ~now place details
     ; Review_list.make reviews ~is_wanted
     ]
 
-let%shared point_page {Point.position; address} save_state =
-  let title = [%i18n S.marker] in
+let%shared point_page ({Point.position; name; address} as point) save_state =
+  let title = Option.value name ~default:[%i18n S.marker] in
+  let save_button, is_saved = Save_button.make (Point position) save_state in
   let address = Option.map (fun address -> p [txt address]) address in
   let cap =
     Cap.titled Brand
@@ -80,7 +84,8 @@ let%shared point_page {Point.position; address} save_state =
   Panel.make Medium ~title ~cap
     [ Control.row
         [ directions (Point position)
-        ; Save_button.make (Point position) save_state
+        ; save_button
+        ; Point_name.button point ~is_saved
         ]
     ; ul
         ~a:[a_class ["ocsimap-facts"]]

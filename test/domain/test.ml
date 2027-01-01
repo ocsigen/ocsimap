@@ -7,6 +7,7 @@ let () =
     ; Test_opening.suite
     ; Test_person.suite
     ; Test_picture_format.suite
+    ; Test_point.suite
     ; Test_saved_list.suite
     ; Test_suggestion.suite
     ; Test_website.suite

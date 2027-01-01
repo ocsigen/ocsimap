@@ -5,14 +5,14 @@ let%rpc my_addresses myid_o () : User_address.t list Lwt.t =
   | None -> Lwt.return_nil
   | Some myid -> User_address_db.of_user myid
 
-let%rpc find (endpoint : Endpoint.t) : Stop.t option Lwt.t =
+let%rpc find myid_o (endpoint : Endpoint.t) : Stop.t option Lwt.t =
   match endpoint with
   | Here -> Lwt.return_some Stop.Here
   | Place id ->
       let%lwt place = Place_db.find id in
       Lwt.return (Option.map (fun (place, _) -> Stop.Place place) place)
   | Point position ->
-      let%lwt point = Point_db.find position in
+      let%lwt point = Point_db.find myid_o position in
       Lwt.return_some (Stop.Point point)
   | Mine kind ->
       let%lwt addresses = my_addresses () in
@@ -25,7 +25,7 @@ let%rpc find (endpoint : Endpoint.t) : Stop.t option Lwt.t =
 let%server address = function
   | Stop.Place {name; address; position; _} ->
       Some (String.concat ", " (name :: Option.to_list address), position)
-  | Point {address; position} ->
+  | Point {address; position; _} ->
       Some (Option.value address ~default:(Lonlat.to_string position), position)
   | Mine {address; position; _} -> Some (address, position)
   | Here -> None

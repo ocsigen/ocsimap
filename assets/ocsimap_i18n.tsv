@@ -178,6 +178,10 @@ green	Green	Vert
 violet	Violet	Violet
 pink	Pink	Rose
 saved	Saved	Enregistré
+name	Name	Nommer
+name_point	Name this marker	Nommer ce repère
+point_name	Name of this marker	Nom de ce repère
+point_name_refused	Choose a shorter name.	Choisissez un nom plus court.
 save_in	Save in	Enregistrer dans
 sign_in_to_save	Sign in to save places and addresses.	Connectez-vous pour enregistrer des lieux et des adresses.
 my_addresses	My addresses	Mes adresses
