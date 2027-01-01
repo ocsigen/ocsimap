@@ -1,9 +1,11 @@
 let () =
   Alcotest.run "domain"
     [ Test_camera.suite
+    ; Test_osm_id.suite
     ; Test_clock.suite
     ; Test_weekday.suite
     ; Test_opening.suite
+    ; Test_website.suite
     ; Test_distance.suite
     ; Test_duration.suite
     ]
