@@ -87,6 +87,15 @@ wheelchair_limited	Limited access with a wheelchair	Accès partiel en fauteuil r
 wheelchair_not_accessible	Not accessible with a wheelchair	Non accessible en fauteuil roulant
 reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
 rated	rated {{rating}} out of 5	noté {{rating}} sur 5
+stars	{{n %d}} star{{{many?s||}}} out of 5	{{n %d}} étoile{{{many?s||}}} sur 5
+reviews	Reviews	Avis
+no_review	No review yet.	Pas encore d’avis.
+today	today	aujourd’hui
+yesterday	yesterday	hier
+days_ago	{{n %d}} days ago	il y a {{n %d}} jours
+weeks_ago	{{n %d}} week{{{many?s||}}} ago	il y a {{n %d}} semaine{{{many?s||}}}
+months_ago	{{n %d}} month{{{many?s||}}} ago	il y a {{n %d}} mois
+years_ago	{{n %d}} year{{{many?s||}}} ago	il y a {{n %d}} an{{{many?s||}}}
 places_on_map	{{n %d}} place{{{many?s||}}} on the map	{{n %d}} lieu{{{many?x||}}} sur la carte
 search	Search	Rechercher
 search_placeholder	Where to?	Où allez-vous ?

@@ -50,7 +50,7 @@ let%shared directions endpoint =
     (Directions_services.from_here (Some endpoint))
 
 let%shared place_page
-    ({Place.id; name; category; _} as place) details now save_state =
+    ({Place.id; name; category; _} as place) details now save_state reviews =
   let cap =
     Cap.titled (Family category)
       ~back:(Link.to_ Search_services.category_service category)
@@ -59,6 +59,7 @@ let%shared place_page
   Panel.make Medium ~title:name ~cap
     [ Control.row [directions (Place id); Save_button.make id save_state]
     ; facts ~now place details
+    ; Review_list.make id reviews
     ]
 
 let%shared address position =

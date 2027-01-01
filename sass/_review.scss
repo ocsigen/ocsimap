@@ -1,0 +1,47 @@
+.ocsimap-stars {
+  display: inline-flex;
+  gap: 1px;
+
+  .ocsimap-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.ocsimap-star-full { color: var(--star); }
+.ocsimap-star-empty { color: var(--star-empty); }
+
+.ocsimap-reviews {
+  padding: 16px 20px;
+  background: var(--surface-sunken);
+
+  > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  li {
+    display: grid;
+    gap: 8px;
+    padding: 14px 0;
+    overflow-wrap: anywhere;
+  }
+
+  li + li { border-top: 1px solid var(--line); }
+
+  li > header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    > div {
+      display: grid;
+      flex: 1;
+      line-height: 1.25;
+    }
+  }
+}

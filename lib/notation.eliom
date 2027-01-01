@@ -66,6 +66,18 @@ let%shared duration duration =
   | minutes ->
       Printf.sprintf "%d\u{a0}h\u{a0}%02d" (minutes / 60) (minutes mod 60)
 
+let%shared elapsed = function
+  | Elapsed.Today -> [%i18n S.today]
+  | Days 1 -> [%i18n S.yesterday]
+  | Days n -> [%i18n S.days_ago ~n]
+  | Weeks n -> [%i18n S.weeks_ago ~n ~many:(is_many n)]
+  | Months n -> [%i18n S.months_ago ~n ~many:(is_many n)]
+  | Years n -> [%i18n S.years_ago ~n ~many:(is_many n)]
+
+let%shared rating rating =
+  let n = Rating.to_int rating in
+  [%i18n S.stars ~n ~many:(is_many n)]
+
 let%shared travel_mode = function
   | Travel_mode.Walking -> [%i18n S.walking]
   | Cycling -> [%i18n S.cycling]

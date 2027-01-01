@@ -26,6 +26,11 @@ val%shared is_many : int -> bool
 (** Whether a name takes the plural after this number. *)
 
 val%shared duration : Duration.t -> string
+val%shared elapsed : Elapsed.t -> string
+
+val%shared rating : Rating.t -> string
+(** Its number of stars. *)
+
 val%shared travel_mode : Travel_mode.t -> string
 val%shared cycling_style : Route_profile.cycling_style -> string
 val%shared merit : Proposal.merit -> string
