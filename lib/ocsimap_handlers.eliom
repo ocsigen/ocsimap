@@ -5,20 +5,13 @@ open%shared Eliom.Content.Html.F
 
 (* Upload user avatar *)
 let upload_user_avatar_handler myid () ((), (cropping, photo)) =
-  let avatar_dir =
-    List.fold_left Filename.concat
-      (List.hd !Ocsimap_config.avatar_dir)
-      (List.tl !Ocsimap_config.avatar_dir)
-  in
   let%lwt avatar =
-    Os.Uploader.record_image avatar_dir ~ratio:1. ?cropping photo
+    Os.Uploader.record_image !Ocsimap_config.avatar_dir ~ratio:1.
+      ~max_size:(512, 512) ?cropping photo
   in
   let%lwt user = Os.User.user_of_userid myid in
-  let old_avatar = Os.User.avatar_of_user user in
   let%lwt () = Os.User.update_avatar ~userid:myid ~avatar in
-  match old_avatar with
-  | None -> Lwt.return_unit
-  | Some old_avatar -> Lwt_unix.unlink (Filename.concat avatar_dir old_avatar)
+  Avatar.delete_file (Os.User.avatar_of_user user)
 
 (* Set personal data *)
 

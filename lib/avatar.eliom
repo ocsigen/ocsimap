@@ -20,3 +20,8 @@ let%shared of_user user =
     ; picture = Os.User.avatar_of_user user
     ; tint = Tint.of_userid (Os.User.userid_of_user user)
     }
+
+let%server delete_file = function
+  | None -> Lwt.return_unit
+  | Some file ->
+      Uploaded_file.delete (Filename.concat !Ocsimap_config.avatar_dir file)

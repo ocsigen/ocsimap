@@ -58,14 +58,7 @@ let convert format source destination =
       |]
     )
 
-let delete name =
-  try%lwt Lwt_unix.unlink (path name) with
-  | Unix.Unix_error (ENOENT, _, _) -> Lwt.return_unit
-  | Unix.Unix_error (error, _, _) ->
-      Log.err (fun m ->
-          m "%s is still there: %s" name (Unix.error_message error)
-      );
-      Lwt.return_unit
+let delete name = Uploaded_file.delete (path name)
 
 let store source =
   match%lwt format source with

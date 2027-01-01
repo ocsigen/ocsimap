@@ -13,6 +13,7 @@ let%server set_static_config () =
     (* The pictures that telephones take *)
     Ocsigen.Config.set_maxuploadfilesize (Some 20_000_000L);
     Ocsigen.Config.set_maxrequestbodysize (Some 21_000_000L);
+    Ocsimap_config.avatar_dir := "local/var/www/ocsimap/avatars";
     Ocsimap_config.photo_dir := "local/var/www/ocsimap/photos";
     (* The absolute links take the host name of the request. In production,
        behind a reverse proxy or when the application sends links by email,

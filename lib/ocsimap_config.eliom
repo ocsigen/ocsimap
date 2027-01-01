@@ -21,7 +21,7 @@ let css_name = ref ""
 let wasm_name = ref ""
 
 (* The name of the avatar directory. *)
-let avatar_dir = ref []
+let avatar_dir = ref ""
 
 (* The directory of the photos of the reviews. *)
 let photo_dir = ref ""
@@ -52,10 +52,7 @@ let app =
 let avatars =
   let open Ocsigen.Extensions.Configuration in
   let attributes =
-    [ attribute ~name:"dir" ~obligatory:true (fun h ->
-          avatar_dir := Eliom.Lib.String.split '/' h
-      )
-    ]
+    [attribute ~name:"dir" ~obligatory:true (fun h -> avatar_dir := h)]
   in
   element ~name:"avatars" ~obligatory:true ~attributes ()
 
