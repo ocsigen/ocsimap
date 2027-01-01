@@ -194,6 +194,13 @@ test("without a position, the user can choose another start", async ({
   await expect(page).toHaveTitle("D’où partez-vous ? · Ocsimap");
 });
 
+test("the page says that an end is outside the map", async ({ page }) => {
+  await open(page, "/dir?from=48.84%2C2.32&to=45.76%2C4.84");
+  await expect(summary(page)).toHaveText(
+    "L’un des deux points est hors de la carte.",
+  );
+});
+
 test("home and work need their user", async ({ page }) => {
   await open(page, "/dir?from=home&to=work");
   await expect(page).toHaveTitle("Où allez-vous ? · Ocsimap");

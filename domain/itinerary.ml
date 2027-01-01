@@ -1,4 +1,4 @@
-type failure = No_route | No_data | No_position
+type failure = No_route | Outside_map | No_data | No_position
 type answer = Awaited | Failed of failure | Proposed of Proposal.t Selection.t
 type t = {profile : Route_profile.t; answers : (Route_profile.t * answer) list}
 

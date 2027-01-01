@@ -47,6 +47,7 @@ let%shared summary ends itinerary =
   | Awaited when Option.is_none ends -> [%i18n S.position_awaited]
   | Awaited -> [%i18n S.routes_awaited]
   | Failed No_route -> [%i18n S.no_route]
+  | Failed Outside_map -> [%i18n S.outside_map]
   | Failed No_data -> [%i18n S.routes_unavailable]
   | Failed No_position -> [%i18n S.position_unavailable]
   | Proposed {selected = {route = {duration; length; _}; _}; _} ->

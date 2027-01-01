@@ -3,6 +3,7 @@
 
 type failure =
   | No_route
+  | Outside_map  (** One of the ends is not on the map. *)
   | No_data  (** The road network could not be read. *)
   | No_position  (** The device does not say where it is. *)
 

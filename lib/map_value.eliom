@@ -45,6 +45,7 @@ let%client answer = function
            (List.map route alternatives)
         )
   | Error Map_view.No_route -> Failed No_route
-  | Error (Outside_map | Data_unavailable) -> Failed No_data
+  | Error Outside_map -> Failed Outside_map
+  | Error Data_unavailable -> Failed No_data
 
 let%client path {Route.path; _} = Array.of_list (List.map position path)

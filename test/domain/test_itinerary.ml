@@ -14,6 +14,7 @@ let check_answer name expected answer =
     match answer with
     | Itinerary.Awaited -> "awaited"
     | Failed No_route -> "no route"
+    | Failed Outside_map -> "outside the map"
     | Failed No_data -> "no data"
     | Failed No_position -> "no position"
     | Proposed proposals ->
