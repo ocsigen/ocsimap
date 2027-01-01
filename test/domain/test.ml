@@ -23,6 +23,7 @@ let () =
     ; Test_preferences.suite
     ; Test_proposal.suite
     ; Test_viewpoint.suite
+    ; Test_ride.suite
     ; Test_selection.suite
     ; Test_itinerary.suite
     ]
