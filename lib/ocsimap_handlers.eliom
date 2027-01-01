@@ -149,7 +149,7 @@ let%shared settings_handler myid_o () () =
   let%lwt content =
     match myid_o with
     | Some _ -> Ocsimap_settings.settings_content ()
-    | None -> Ocsimap_settings.connection_content ()
+    | None -> Sign_in.contents [%i18n S.log_in_to_see_page ~capitalize:true]
   in
   Ocsimap_container.text_page myid_o
     ~title:[%i18n S.settings ~capitalize:true]
