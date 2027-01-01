@@ -46,19 +46,20 @@ let%shared summary {Place.category; rating; _} =
   | Some rating -> [category; txt " · "; Rating_view.summary rating]
 
 let%shared directions endpoint =
-  Control.row
-    [ Control.link ~emphasis:Primary ~icon:Route [%i18n S.directions]
-        (Directions_services.link_to endpoint)
-    ]
+  Control.link ~emphasis:Primary ~icon:Route [%i18n S.directions]
+    (Directions_services.link_to endpoint)
 
-let%shared place_page ({Place.id; name; category; _} as place) details now =
+let%shared place_page
+    ({Place.id; name; category; _} as place) details now save_state =
   let cap =
     Cap.titled (Family category)
       ~back:(Link.to_ Search_services.category_service category)
       [h1 [txt name]; p (summary place)]
   in
   Panel.make Medium ~title:name ~cap
-    [directions (Place id); facts ~now place details]
+    [ Control.row [directions (Place id); Save_button.make id save_state]
+    ; facts ~now place details
+    ]
 
 let%shared address position =
   let%lwt address = get_address position in
@@ -76,7 +77,7 @@ let%shared point_page position =
   in
   Lwt.return
     (Panel.make Medium ~title ~cap
-       [ directions (Point position)
+       [ Control.row [directions (Point position)]
        ; ul
            ~a:[a_class ["ocsimap-facts"]]
            [fact Map_pin [txt (Lonlat.to_string position)]]

@@ -1,4 +1,7 @@
-.ot-popup-background { background: var(--veil); }
+.ot-popup-background {
+  outline: none;
+  background: var(--veil);
+}
 
 .ot-popup {
   width: calc(100% - 2 * var(--edge));
@@ -8,9 +11,24 @@
   background: var(--surface);
   box-shadow: var(--shadow-high);
 
+  /* It hides what overflows, as the outline of a field. */
+  .ot-popup-content {
+    margin: 0 -6px;
+    padding: 0 6px 6px;
+  }
+
   h2 { padding-right: var(--touch); }
   .ocsimap-choice { margin: 0; }
   .ocsimap-refusal:empty { display: none; }
+  ul { margin: 8px 0; }
+  .ocsimap-row { padding: 7px 8px; }
+
+  .ocsimap-row input {
+    width: 22px;
+    height: 22px;
+    margin: 0 0 0 auto;
+    accent-color: var(--accent);
+  }
 }
 
 .ot-popup-close {

@@ -1,9 +1,12 @@
 let%shared place_handler myid_o id () =
-  match%lwt Place_page.get_place id with
+  let%lwt found, save_state =
+    Lwt.both (Place_page.get_place id) (Save_button.get_state id)
+  in
+  match found with
   | Some (place, details, now) ->
       Ocsimap_container.page myid_o ~subject:[place.position]
         ~markers:[Marker.selected_place place]
-        (Place_page.place_page place details now)
+        (Place_page.place_page place details now save_state)
   | None -> Lwt.fail Eliom.Common.Eliom_404
 
 let%shared point_handler myid_o position () =

@@ -9,8 +9,9 @@ val%shared get_place :
 val%shared exists : Osm_id.t -> bool Lwt.t
 (** Whether the place has a page. *)
 
-val%shared place_page : Place.t -> Place.details -> Opening.moment -> Panel.t
-(** What {!get_place} gives. *)
+val%shared place_page :
+  Place.t -> Place.details -> Opening.moment -> Save_button.state -> Panel.t
+(** What {!get_place} gives, and whether the place is saved. *)
 
 val%shared point_page : Lonlat.t -> Panel.t Lwt.t
 (** With the nearest address. *)
