@@ -170,15 +170,23 @@ test("photos join a review, and the page of the place", async ({
   await star(popup, "5 étoiles sur 5").click();
   // The camera was turned, and wrote that in the picture, with a secret.
   const turned = path.join(__dirname, "turned.jpg");
-  const notPicture = {
+  const png = (contents, encoding) => ({
     name: "a.png",
     mimeType: "image/png",
-    buffer: Buffer.from("text"),
-  };
+    buffer: Buffer.from(contents, encoding),
+  });
+  // The browser shows it, but the server does not accept this format.
+  const gif = png(
+    "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    "base64",
+  );
   const files = popup.locator("input[type=file]");
   await files.setInputFiles(turned);
   await expect(popup.getByRole("img", { name: "turned.jpg" })).toBeVisible();
-  await files.setInputFiles(notPicture);
+  await files.setInputFiles(png("text"));
+  await expect(page.locator("#os-msg")).toContainText("ne peut pas être lue");
+  await expect(popup.locator("form li")).toHaveCount(1);
+  await files.setInputFiles(gif);
   await expect(popup.locator("form li")).toHaveCount(2);
   await publish(popup).click();
   await expect(

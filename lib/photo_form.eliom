@@ -10,24 +10,16 @@ type%client t =
   }
 
 type%client source = Published of string | Chosen of File.file Js.t
-type%client photo = {name : string; source : source}
+
+type%client photo =
+  {name : string; image : Html_types.flow5 elt; source : source}
+
+let%client alt name = [%i18n S.photo_named ~name]
 
 let%client published rank file =
-  {name = string_of_int (rank + 1); source = Published file}
-
-let%client chosen file = {name = Js.to_string file##.name; source = Chosen file}
-
-let%client image {name; source} =
-  let alt = [%i18n S.photo_named ~name] in
-  match source with
-  | Published file -> F.img ~src:(Photo_view.uri file) ~alt ()
-  | Chosen file ->
-      let urls = Dom_html.window##._URL in
-      let url = urls##createObjectURL file in
-      let revoke _ = urls##revokeObjectURL url in
-      F.img ~src:(Js.to_string url) ~alt
-        ~a:[F.a_onload revoke; F.a_onerror revoke]
-        ()
+  let name = string_of_int (rank + 1) in
+  let image = D.img ~src:(Photo_view.uri file) ~alt:(alt name) () in
+  {name; image; source = Published file}
 
 let%client make files =
   let photos, handle = RList.create (List.mapi published files) in
@@ -36,17 +28,30 @@ let%client make files =
       (fun position -> RList.remove position handle)
       (List.find_index (( == ) photo) (RList.value photos))
   in
-  let item ({name; _} as photo) =
+  let item ({name; image; _} as photo) =
     F.li
-      [ image photo
+      [ image
       ; Control.icon_button Close [%i18n S.remove_photo ~name]
           ~a:[F.a_onclick (fun _ -> remove photo)]
       ]
   in
+  let add_one file =
+    let name = Js.to_string file##.name in
+    let image, is_readable = Photo_view.chosen ~alt:(alt name) file in
+    let photo = {name; image; source = Chosen file} in
+    RList.snoc photo handle;
+    let%lwt is_readable = is_readable in
+    if not is_readable
+    then (
+      remove photo;
+      Os.Msg.msg ~level:`Err [%i18n S.photo_unreadable]
+    );
+    Lwt.return_unit
+  in
   let add files =
     let room = Review.most_photos - List.length (RList.value photos) in
     List.iter
-      (fun file -> RList.snoc (chosen file) handle)
+      (fun file -> Error_report.async (fun () -> add_one file))
       (List.take room files)
   in
   let is_full =
