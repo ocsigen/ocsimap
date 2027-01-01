@@ -67,6 +67,8 @@ let%server first_places category bounds =
 
 let%client first_places _ _ = Lwt.return_none
 
+(* The rows and their markers are replaced together: the mouse over one of them
+   points at the other. *)
 let%client show_places category bounds ~count_line ~contents =
   let%lwt count, places = find category bounds in
   let list, markers = place_list category bounds places in
@@ -100,7 +102,8 @@ let%client rec follow category ~count_line ~contents shown =
   in
   follow category ~count_line ~contents (Some bounds)
 
-(* As [Ot.Spinner] draws it; [follow] replaces it. *)
+(* [follow] replaces it. It has the classes of [Ot.Spinner], in a block centred
+   in the panel: [Ot.Icons.F.spinner] has the size of a letter. *)
 let%shared spinner () =
   F.div ~a:[F.a_class ["ot-icon-spinner"; "ot-icon-animation-spinning"]] []
 
