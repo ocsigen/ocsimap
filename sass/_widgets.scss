@@ -39,6 +39,23 @@
   &:hover { border-color: var(--accent); }
 }
 
+/* What the user has asked for is on its way. */
+[aria-busy="true"] {
+  cursor: progress;
+  animation: ocsimap-busy 1s ease-in-out infinite alternate;
+}
+
+@keyframes ocsimap-busy {
+  to { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [aria-busy="true"] {
+    opacity: 0.6;
+    animation: none;
+  }
+}
+
 .ocsimap-icon-button {
   display: grid;
   flex: none;

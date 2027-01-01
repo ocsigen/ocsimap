@@ -8,6 +8,7 @@ let%client show ?onclose ~title ~button contents submit =
   let refusal =
     React.S.map (function Refused why -> why | Ready | Awaited -> "") state
   in
+  let is_awaited = React.S.map (( = ) Awaited) state in
   let submit close () =
     set_state Awaited;
     match%lwt submit () with
@@ -31,8 +32,8 @@ let%client show ?onclose ~title ~button contents submit =
             [R.txt refusal]
         ; Control.button ~kind:`Submit ~emphasis:Primary button
             ~a:
-              [ R.filter_attrib (F.a_disabled ())
-                  (React.S.map (( = ) Awaited) state)
+              [ R.filter_attrib (F.a_disabled ()) is_awaited
+              ; Waiting.attribute is_awaited
               ]
         ]
       )

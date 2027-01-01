@@ -13,4 +13,4 @@ val%client show :
 (** The first function gives the contents of the form, as that of {!Popup.show}.
     The second one is called when the user sends it. It returns what to do once
     the popup is closed, or why the answer is refused. The [button] is disabled
-    until then. *)
+    until then. Closing the popup does not cancel what is sent. *)
