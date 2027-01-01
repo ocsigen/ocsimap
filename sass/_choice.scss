@@ -1,0 +1,98 @@
+.ocsimap-choice {
+  display: grid;
+  margin: 0 20px 12px;
+
+  label {
+    position: relative;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    transition: background var(--move);
+
+    &:has(:focus-visible) { outline: 3px solid var(--focus); }
+  }
+
+  /* As large as its label, to scroll all of it into view with the focus. */
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.ocsimap-choice-tabs {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+
+  label > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--touch);
+  }
+
+  label:has(:checked) {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.ocsimap-choice-pills {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  color: var(--ink-soft);
+  text-align: center;
+
+  label {
+    padding: 11px 0 9px;
+    border-bottom: 3px solid var(--line);
+    border-radius: 0;
+  }
+
+  label:has(:checked) {
+    border-color: var(--route);
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.ocsimap-choice-cards {
+  gap: 2px;
+  margin: 0 8px;
+
+  label {
+    border-left: 4px solid transparent;
+
+    > span {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-height: 48px;
+      padding: 12px 12px 12px 10px;
+
+      span { flex: 1; }
+    }
+  }
+
+  strong {
+    font-family: var(--signage);
+    font-size: var(--text-title);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  label:hover { background: var(--surface-sunken); }
+
+  label:has(:checked) {
+    border-color: var(--route);
+    background: var(--surface-sunken);
+  }
+}

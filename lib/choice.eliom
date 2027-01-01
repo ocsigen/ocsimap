@@ -1,0 +1,33 @@
+open%shared Eliom.Content.Html
+
+type%shared style = Tabs | Pills | Cards
+
+type%shared t =
+  { checked : bool Eliom.Shared.React.S.t
+  ; choose : (unit -> unit) Eliom.Client_value.t
+  ; contents : Html_types.span_content_fun elt list
+  }
+
+let%shared css_class = function
+  | Tabs -> "ocsimap-choice-tabs"
+  | Pills -> "ocsimap-choice-pills"
+  | Cards -> "ocsimap-choice-cards"
+
+let%shared button name {checked; choose; contents} =
+  F.label
+    [ F.Raw.input
+        ~a:
+          [ F.a_input_type `Radio
+          ; F.a_name name
+          ; R.filter_attrib (F.a_checked ()) checked
+          ; F.a_onchange [%client fun _ -> ~%choose ()]
+          ]
+        ()
+    ; F.span contents
+    ]
+
+let%shared make style ~legend ~name choices =
+  F.fieldset
+    ~legend:(F.legend ~a:[F.a_class ["ocsimap-hidden"]] [F.txt legend])
+    ~a:[F.a_class ["ocsimap-choice"; css_class style]]
+    (List.map (button name) choices)
