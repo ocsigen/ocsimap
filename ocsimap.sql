@@ -149,6 +149,8 @@ CREATE TABLE IF NOT EXISTS ocsimap.review (
        UNIQUE (osm, userid)
 );
 
+CREATE INDEX IF NOT EXISTS review_userid ON ocsimap.review (userid, date);
+
 -- These two functions are not STRICT: PostgreSQL can then put their bodies in
 -- the queries, which makes searches several times faster.
 
