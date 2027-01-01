@@ -1,0 +1,102 @@
+/* --covered is the height that the panel takes at the bottom of the map. The
+   client program changes it when the panel moves. */
+.ocsimap-page {
+  --covered: 0px;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The map fills the window, under everything else. */
+.ocsimap-map {
+  position: fixed;
+  inset: 0;
+}
+
+/* The engine places the middle of its bottom edge. */
+.ocsimap-marker {
+  line-height: 0;
+
+  svg {
+    filter: drop-shadow(var(--shadow-marker));
+    transition: transform 0.15s;
+  }
+
+  &.ocsimap-pointed {
+    z-index: 1;
+
+    svg { transform: translateY(-8px); }
+  }
+}
+
+.ocsimap-marker-selected svg {
+  transform: scale(1.4);
+  transform-origin: bottom;
+}
+
+.ocsimap-marker-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding-top: 2px;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font: 700 var(--text-normal) / 1.1 var(--signage);
+  text-shadow: 0 0 2px var(--surface), 0 0 2px var(--surface), 0 0 4px var(--surface);
+  white-space: nowrap;
+}
+
+/* Its centre is on the position. */
+.ocsimap-marker-dot {
+  display: block;
+  width: 21px;
+  height: 21px;
+  border: 5px solid var(--route);
+  border-radius: 50%;
+  background: var(--stone);
+  transform: translateY(50%);
+}
+
+.ocsimap-attribution {
+  position: absolute;
+  bottom: calc(var(--covered) + 4px);
+  left: var(--edge);
+  color: var(--ink-soft);
+  font-size: var(--text-tiny);
+  text-shadow: 0 0 2px var(--land), 0 0 4px var(--land);
+
+  a { text-decoration: underline; }
+}
+
+.ocsimap-controls {
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--covered) + var(--edge));
+  display: grid;
+  gap: 8px;
+  transition: bottom var(--move);
+
+  > div {
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-low);
+  }
+}
+
+.ocsimap-controls-zoom {
+  display: none;
+
+  .ocsimap-icon-button + .ocsimap-icon-button { border-top: 1px solid var(--line); }
+}
+
+@media #{$wide} {
+  .ocsimap-attribution {
+    right: var(--edge);
+    bottom: 6px;
+    left: auto;
+  }
+
+  .ocsimap-controls { bottom: 36px; }
+  .ocsimap-controls > .ocsimap-controls-zoom { display: block; }
+}

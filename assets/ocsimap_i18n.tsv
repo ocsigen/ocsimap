@@ -62,7 +62,12 @@ change_profile_picture	Change profile picture	Changer votre photo de profil.
 change_language	Change language	Changer la langue
 disconnect_all	Logout on all my devices	Me déconnecter sur tous mes appareils
 page_not_found	Page not found	Page introuvable
+map	Map	Carte
 map_unavailable	The map cannot be displayed. Reload the page, or try another browser.	La carte ne peut pas être affichée. Rechargez la page ou essayez un autre navigateur.
+zoom_in	Zoom in	Zoomer
+zoom_out	Zoom out	Dézoomer
+my_position	My position	Ma position
+position_unavailable	Your position is not available.	Votre position n’est pas disponible.
 category_restaurant	Restaurant{{{many?s||}}}	Restaurant{{{many?s||}}}
 category_cafe	Café{{{many?s||}}}	Café{{{many?s||}}}
 category_bakery	Baker{{{many?ies||y}}}	Boulangerie{{{many?s||}}}
