@@ -1,0 +1,80 @@
+.ocsimap-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ocsimap-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--move), color var(--move);
+
+  .ocsimap-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.ocsimap-button-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ocsimap-button-secondary {
+  border-color: var(--line);
+
+  &:hover { border-color: var(--accent); }
+}
+
+.ocsimap-icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border-radius: var(--radius);
+}
+
+.ocsimap-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--on-tint);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.ocsimap-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  .ocsimap-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.ocsimap-open { color: var(--open); }
+.ocsimap-closed { color: var(--closed); }

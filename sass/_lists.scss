@@ -1,0 +1,95 @@
+.ocsimap-categories {
+  padding: 16px 12px 4px;
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 0;
+  }
+
+  a {
+    display: grid;
+    gap: 5px;
+    justify-items: center;
+    border-radius: var(--radius);
+    font-size: var(--text-small);
+
+    &:hover .ocsimap-milestone { opacity: 0.85; }
+  }
+}
+
+.ocsimap-actions {
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px;
+
+  .ocsimap-button { flex: 1 1 auto; }
+}
+
+.ocsimap-list { padding: 8px; }
+
+.ocsimap-list-title {
+  padding: 8px 20px 0;
+  color: var(--ink-soft);
+  font-size: var(--text-normal);
+}
+
+.ocsimap-row,
+.ocsimap-search .ot-autocomplete-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 7px 12px;
+  border-radius: var(--radius);
+
+  &:hover,
+  .ocsimap-pointed > & { background: var(--surface-sunken); }
+
+  > svg { flex: none; }
+
+  > .ocsimap-icon {
+    margin: 0 4px;
+    color: var(--ink-soft);
+  }
+
+  > span:last-child:not(.ocsimap-row-text) {
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+}
+
+.ot-autocomplete-item.ot-autocomplete-highlighted {
+  background: var(--surface-sunken);
+  color: inherit;
+  box-shadow: inset 4px 0 var(--route);
+}
+
+.ocsimap-row-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+
+  mark {
+    background: none;
+    color: inherit;
+    font-weight: 700;
+  }
+
+  &:has(mark) strong { font-weight: 400; }
+
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Milestones only stand out from a surface of their own colour by a line. */
+.ocsimap-row,
+.ocsimap-categories {
+  .ocsimap-milestone-stone {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+}
