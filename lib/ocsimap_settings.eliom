@@ -181,11 +181,7 @@ let%shared data () =
   section [%i18n S.my_data]
     [ Control.download ~icon:Download [%i18n S.export_data] ~file:"ocsimap.json"
         ~service:Ocsimap_services.export_service
-    ; Control.button ~icon:Trash [%i18n S.delete_account]
-        ~a:
-          [ Eliom.Content.Html.F.a_onclick
-              [%client fun _ -> Error_report.async Account_deletion.ask]
-          ]
+    ; Account_deletion.button ()
     ]
 
 let%shared moderation = function

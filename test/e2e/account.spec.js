@@ -160,3 +160,24 @@ test("delete an account", async ({ page, browser }, { project }) => {
   await other.context().close();
   await visitor.context().close();
 });
+
+test("delete an account that has no password yet", async ({ page }, {
+  project,
+}) => {
+  const account = `newcomer-${project.name}`;
+  // What the activation link of Ocsigen Start leads to
+  const link = new URLSearchParams({
+    __eliom_na__name: "action_link",
+    __na_eliom_actionkey: account,
+  });
+  await page.goto(`/?${link}`);
+  await expect(page).toHaveTitle("Bienvenue ! · Ocsimap");
+  const name = "Supprimer mon compte";
+  const popup = await openPopup(page, page.getByRole("button", { name }));
+  await expect(popup).toContainText("Supprimer votre compte ?");
+  await popup.locator(".ot-popup-yes").click();
+
+  await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();
+  await signIn(page, account);
+  await expect(page.locator("#os-msg")).toContainText("No such user");
+});

@@ -214,6 +214,7 @@ my_data	My data	Mes données
 export_data	Download my data	Télécharger mes données
 delete_account	Delete my account	Supprimer mon compte
 delete_account_warning	Your account, your lists, your addresses and your reviews will be erased. This cannot be undone.	Votre compte, vos listes, vos adresses et vos avis seront effacés. C’est définitif.
+delete_account_question	Delete your account? This is final.	Supprimer votre compte ? C’est définitif.
 connection	Connection	Connexion
 photos	Photos	Photos
 photo_by	Photo by {{name}}	Photo de {{name}}

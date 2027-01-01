@@ -30,6 +30,7 @@ let%shared welcome_panel () =
                ~a_placeholder_lastname:[%i18n S.your_last_name]
                ~text_submit:[%i18n S.submit ~capitalize:true] ~firstname
                ~lastname ~password1 ~password2 ()
+           ; p [Account_deletion.button ()]
            ]
        ]
     )
