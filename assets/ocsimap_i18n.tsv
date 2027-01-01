@@ -87,13 +87,21 @@ thursday	Thursday	Jeudi
 friday	Friday	Vendredi
 saturday	Saturday	Samedi
 sunday	Sunday	Dimanche
+open_now	Open	Ouvert
+closed_now	Closed	Fermé
+day_and_night	day and night	jour et nuit
+closes_at	closes at {{time}}	ferme à {{time}}
+opens_at	opens at {{time}}	ouvre à {{time}}
+opens_on	opens on {{day}} at {{time}}	ouvre {{day}} à {{time}}
 wheelchair_accessible	Accessible with a wheelchair	Accessible en fauteuil roulant
 wheelchair_limited	Limited access with a wheelchair	Accès partiel en fauteuil roulant
 wheelchair_not_accessible	Not accessible with a wheelchair	Non accessible en fauteuil roulant
 reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
 rated	rated {{rating}} out of 5	noté {{rating}} sur 5
+marker	Marker	Repère
 request_failed	This could not be loaded. Check your connection, then try again.	Le chargement a échoué. Vérifiez votre connexion, puis réessayez.
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
+directions	Directions	Y aller
 work	Work	Travail
 walking	On foot	À pied
 cycling	By bike	À vélo
