@@ -2,7 +2,7 @@ open%shared Ocsimap_domain
 open%shared Eliom.Content.Html
 module%shared RList = Eliom.Shared.ReactiveData.RList
 
-let%shared review {Review.author; age; rating; text; _} =
+let%shared review {Review.author; age; opinion = {rating; text}; _} =
   F.li
     (F.header
        [ Avatar.make author

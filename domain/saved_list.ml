@@ -20,15 +20,9 @@ let symbol_of_string string =
 
 let longest_name = 40
 
-let characters string =
-  let starts_character byte = Char.code byte land 0xC0 <> 0x80 in
-  String.fold_left
-    (fun count byte -> if starts_character byte then count + 1 else count)
-    0 string
-
 let check look =
   let name = String.trim look.name in
-  if String.equal name "" || characters name > longest_name
+  if String.equal name "" || Characters.count name > longest_name
   then None
   else Some {look with name}
 

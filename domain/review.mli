@@ -1,12 +1,23 @@
-(** What visitors say of a place. *)
+(** What visitors say of a place. A user has at most one review of a place. *)
+
+type opinion = {rating : Rating.t; text : string option} [@@deriving json]
+
+val longest_text : int
+(** In characters. *)
+
+val check : opinion -> opinion option
+(** The same opinion, without spaces around its text, and without a text if it
+    is empty. [None] if it is too long. *)
 
 type id = int64 [@@deriving json]
 
-type t =
-  { id : id
-  ; author : Person.t
-  ; age : Elapsed.t
-  ; rating : Rating.t
-  ; text : string option
-  }
+type t = {id : id; author : Person.t; age : Elapsed.t; opinion : opinion}
 [@@deriving json]
+
+type change =
+  | Published of t  (** It replaces the one that has the same identifier. *)
+  | Deleted of id
+[@@deriving json]
+
+type news = {change : change; rating : Rating.summary option} [@@deriving json]
+(** What happens to the reviews of a place, and the rating that it then has. *)

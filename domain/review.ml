@@ -1,10 +1,17 @@
+type opinion = {rating : Rating.t; text : string option} [@@deriving json]
+
+let longest_text = 2000
+
+let check ({text; _} as opinion) =
+  match String.trim (Option.value text ~default:"") with
+  | "" -> Some {opinion with text = None}
+  | text when Characters.count text > longest_text -> None
+  | text -> Some {opinion with text = Some text}
+
 type id = int64 [@@deriving json]
 
-type t =
-  { id : id
-  ; author : Person.t
-  ; age : Elapsed.t
-  ; rating : Rating.t
-  ; text : string option
-  }
+type t = {id : id; author : Person.t; age : Elapsed.t; opinion : opinion}
 [@@deriving json]
+
+type change = Published of t | Deleted of id [@@deriving json]
+type news = {change : change; rating : Rating.summary option} [@@deriving json]

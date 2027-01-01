@@ -8,8 +8,7 @@ let review (id, rating_, text, days, userid, first_name, last_name, picture) =
   ; author =
       {Person.first_name; last_name; picture; tint = Tint.of_userid userid}
   ; age = Elapsed.of_days (Option.fold days ~none:0 ~some:Int32.to_int)
-  ; rating = rating (Int32.to_int rating_)
-  ; text
+  ; opinion = {rating = rating (Int32.to_int rating_); text}
   }
 
 let find place ~offset ~limit =
