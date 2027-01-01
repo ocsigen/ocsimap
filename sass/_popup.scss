@@ -1,0 +1,44 @@
+.ot-popup-background { background: var(--veil); }
+
+.ot-popup {
+  width: calc(100% - 2 * var(--edge));
+  max-width: 460px;
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-high);
+
+  h2 { padding-right: var(--touch); }
+}
+
+.ot-popup-close {
+  display: grid;
+  place-items: center;
+  top: 14px;
+  right: 8px;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+
+  .ot-icon-close::before,
+  .ot-icon-close::after { background: currentColor; }
+}
+
+// The answers to a question
+.ot-popup-confirmation .ot-hcf-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+}
+
+.ot-popup-yes,
+.ot-popup-no {
+  @extend .ocsimap-button;
+  flex: 1 1 auto;
+}
+
+.ot-popup-yes { @extend .ocsimap-button-primary; }
+.ot-popup-no { @extend .ocsimap-button-secondary; }

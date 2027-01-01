@@ -29,7 +29,7 @@ let%shared delete_email_button email =
   let button =
     D.button
       ~a:[D.a_class ["button"; "os-remove-email-button"]]
-      [Ocsimap_icons.D.trash ()]
+      [Icon.view Trash]
   in
   ignore
     [%client
@@ -134,6 +134,23 @@ let%shared select_language_form select_language_name =
       D.Form.string
   ]
 
+let%shared connection_content () =
+  let%lwt connection_box =
+    Os.User_view.connection_box
+      ~a_placeholder_email:[%i18n S.your_email ~capitalize:true]
+      ~a_placeholder_pwd:[%i18n S.your_password ~capitalize:true]
+      ~text_keep_me_logged_in:[%i18n S.keep_logged_in ~capitalize:true]
+      ~content_popup_forgotpwd:[%i18n S.recover_password ~capitalize:true]
+      ~text_button_forgotpwd:[%i18n S.forgot_your_password_q ~capitalize:true]
+      ~text_sign_in:[%i18n S.sign_in ~capitalize:true]
+      ~text_sign_up:[%i18n S.sign_up ~capitalize:true]
+      ~text_send_button:[%i18n S.send ~capitalize:true] ()
+  in
+  Lwt.return
+    [ Eliom.Content.Html.F.p [%i18n log_in_to_see_page ~capitalize:true]
+    ; connection_box
+    ]
+
 let%shared settings_content () =
   let%lwt emails = get_emails () in
   let%lwt emails = ul_of_emails emails in
@@ -142,9 +159,11 @@ let%shared settings_content () =
        [ div
            ~a:[a_class ["os-settings"]]
            [ p [%i18n change_password ~capitalize:true]
-           ; Os.User_view.password_form ~a_placeholder_pwd:[%i18n S.password]
-               ~a_placeholder_confirmation:[%i18n S.retype_password]
-               ~text_send_button:[%i18n S.send]
+           ; Os.User_view.password_form
+               ~a_placeholder_pwd:[%i18n S.password ~capitalize:true]
+               ~a_placeholder_confirmation:
+                 [%i18n S.retype_password ~capitalize:true]
+               ~text_send_button:[%i18n S.send ~capitalize:true]
                ~service:Os.Services.set_password_service ()
            ; br ()
            ; Os.User_view.upload_pic_link
@@ -158,9 +177,13 @@ let%shared settings_content () =
            ; Os.User_view.disconnect_all_link
                ~text_link:[%i18n S.disconnect_all] ()
            ; br ()
+           ; Os.User_view.disconnect_link
+               ~text_logout:[%i18n S.logout ~capitalize:true] ()
+           ; br ()
            ; p [%i18n link_new_email]
            ; Os.User_view.generic_email_form
-               ~a_placeholder_email:[%i18n S.email_address] ~text:[%i18n S.send]
+               ~a_placeholder_email:[%i18n S.email_address]
+               ~text:[%i18n S.send ~capitalize:true]
                ~service:Os.Services.add_email_service ()
            ; p [%i18n currently_registered_emails]
            ; div ~a:[a_class ["os-emails"]] [emails]

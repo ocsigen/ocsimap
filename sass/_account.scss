@@ -1,0 +1,125 @@
+/* The forms and messages of Ocsigen Start and Ocsigen Toolkit. */
+
+.ocsimap-text {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+
+  a { text-decoration: underline; }
+}
+
+img.ocsimap-avatar { object-fit: cover; }
+
+form:not(.ocsimap-search),
+.ot-popup-content > div {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+
+form input:not([type="checkbox"], [type="submit"], [type="radio"], [type="search"]),
+select {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 1.5px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  &::placeholder { color: var(--ink-soft); }
+}
+
+form label:has([type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+}
+
+/* The button that shows the password is in the field. */
+.ot-password-container {
+  position: relative;
+
+  input { padding-right: calc(var(--touch) + 4px); }
+}
+
+.ot-password-toggle,
+.ot-password-toggle:hover,
+.ot-password-toggle:has(.ot-password-toggle-hide) {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ot-password-toggle > span { filter: invert(1); }
+}
+
+.os-forgot-pwd-link {
+  justify-self: start;
+  padding: 6px 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.button,
+form input[type="submit"] {
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover { border-color: var(--accent); }
+}
+
+form input[type="submit"],
+.os-sign-in-btn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.os-connection-box {
+  display: flex;
+  gap: 8px;
+}
+
+#os-msg {
+  position: fixed;
+  z-index: 3;
+  top: var(--edge);
+  left: 50%;
+  width: calc(100% - 2 * var(--edge));
+  max-width: 460px;
+  transform: translateX(-50%);
+
+  p {
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .os-err {
+    background: var(--closed);
+    color: var(--surface);
+  }
+}
