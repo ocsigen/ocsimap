@@ -9,6 +9,7 @@ let () =
     ; Test_website.suite
     ; Test_distance.suite
     ; Test_duration.suite
+    ; Test_endpoint.suite
     ; Test_route_profile.suite
     ; Test_route.suite
     ; Test_proposal.suite
