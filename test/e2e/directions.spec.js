@@ -1,7 +1,13 @@
 // Itineraries: their ends, the travel modes, the routes and the shared links.
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { open, openMap, cameraInAddress, signIn } = require("./helpers");
+const {
+  open,
+  openMap,
+  cameraInAddress,
+  signIn,
+  raisePanel,
+} = require("./helpers");
 
 const louvre = { latitude: 48.8606, longitude: 2.3376 };
 const toCluny = "/dir?from=here&to=w56640163";
@@ -13,12 +19,6 @@ const routes = (page) =>
   page.getByRole("group", { name: "Trajet", exact: true }).getByRole("radio");
 // The radio buttons are hidden behind their labels
 const choose = (radio) => radio.locator("xpath=ancestor::label").click();
-
-// On a phone, the whole panel
-async function raisePanel(page) {
-  const handle = page.getByRole("button", { name: /panneau/ });
-  if (await handle.isVisible()) await handle.click();
-}
 const parameter = (page, name) => new URL(page.url()).searchParams.get(name);
 
 // There may be one, two or three

@@ -1,7 +1,8 @@
 -- Accounts of the browser tests. The password of all of them is "ocsimap".
 -- Louise has addresses and lists, and the last one has not given its name yet.
 -- Each project of playwright.config.js has an account that its tests change, and
--- that starts with nothing. Replayable.
+-- that starts with nothing. The reviews, all invented, are those of a museum.
+-- Replayable.
 
 \set ON_ERROR_STOP true
 
@@ -56,5 +57,34 @@ DELETE FROM ocsimap.preferences WHERE userid IN (SELECT userid FROM tester);
 -- A test changes the language of Nadia.
 UPDATE ocsigen_start.users SET language = NULL
 WHERE main_email = 'nadia@ocsimap.test';
+
+CREATE TEMPORARY TABLE review ON COMMIT DROP AS
+SELECT 'visitor-' || n || '@ocsimap.test' AS email, *
+FROM (VALUES
+  (1, 'Inès', 'Faure', 1, 5,
+   'La salle de la Dame à la licorne vaut la visite à elle seule. Allez-y à l’ouverture, nous étions presque seuls.'),
+  (2, 'Tom', 'Keller', 15, 4,
+   'Très beau parcours depuis la rénovation, et les thermes romains sont impressionnants. Compter deux heures.'),
+  (3, 'Élodie', 'Marchand', 40, 5, NULL),
+  (4, 'Karim', 'Haddad', 70, 3, 'Beaucoup de monde le dimanche.'),
+  (5, 'Jeanne', 'Roux', 100, 4, 'Le jardin est agréable pour finir la visite.'),
+  (6, 'Paul', 'Nguyen', 130, 5, NULL),
+  (7, 'Maya', 'Lopez', 200, 4, 'Parfait avec des enfants.'),
+  (8, 'Hugo', 'Blanc', 260, 5, NULL),
+  (9, 'Aïcha', 'Diallo', 300, 5, 'Les vitraux !'),
+  (10, 'Léo', 'Martin', 340, 4, NULL),
+  (11, 'Clara', 'Fontaine', 400, 2, 'Une partie des salles était fermée.'),
+  (12, 'Yann', 'Le Goff', 800, 5, 'J’y retournerai.'))
+  AS review (n, firstname, lastname, days, rating, text);
+
+INSERT INTO ocsigen_start.users (firstname, lastname, main_email)
+SELECT firstname, lastname, email FROM review
+WHERE email NOT IN (SELECT main_email FROM ocsigen_start.users
+                    WHERE main_email IS NOT NULL);
+
+DELETE FROM ocsimap.review WHERE osm = 'w56640163';
+INSERT INTO ocsimap.review (userid, osm, rating, text, date)
+SELECT userid, 'w56640163', rating, text, now() - days * interval '1 day'
+FROM review JOIN ocsigen_start.users ON main_email = email;
 
 COMMIT;

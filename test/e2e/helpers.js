@@ -62,6 +62,12 @@ async function touchMap(page, { below = 0 } = {}) {
   else await page.mouse.click(width / 2, panel.y / 2 + below);
 }
 
+// On a phone, the whole panel
+async function raisePanel(page) {
+  const handle = page.getByRole("button", { name: /panneau/ });
+  if (await handle.isVisible()) await handle.click();
+}
+
 // Follows a link of the page, even in a closed menu, and waits for its page
 async function follow(page, path) {
   await page.evaluate((path) => {
@@ -78,5 +84,6 @@ module.exports = {
   open,
   openMap,
   touchMap,
+  raisePanel,
   follow,
 };
