@@ -139,7 +139,8 @@ let%client preregister_handler () = preregister_rpc
 
 let%shared main_service_handler myid_o () () =
   let%lwt me = Ocsimap_container.get_user myid_o in
-  Ocsimap_container.page myid_o (Exploration_page.page me)
+  let%lwt panel = Exploration_page.page me in
+  Ocsimap_container.page myid_o panel
 
 let%shared about_handler myid_o () () =
   Ocsimap_container.text_page myid_o ~title:[%i18n S.about ~capitalize:true]
