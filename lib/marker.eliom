@@ -41,6 +41,11 @@ let%shared place ?row ({Place.id; name; rating; _} as place) =
   let label = Spoken (String.concat ", " (name :: Option.to_list rating)) in
   of_place place ?row ~label ~page:id
 
+let%shared saved_place {Saved_list.symbol; tint; _} {Place.id; name; position; _}
+    =
+  milestone ~label:(Spoken name) ~page:id (User tint) (Icon.of_symbol symbol)
+    position
+
 let%shared selected_place ({Place.name; _} as place) =
   of_place place ~label:(Shown name) ~emphasis:Selected
 

@@ -51,7 +51,15 @@ let%shared () =
   Ocsimap_base.App.register ~service:Place_services.point_service
     (Ocsimap_page.Opt.connected_page Place_handlers.point_handler);
   Ocsimap_base.App.register ~service:Directions_services.directions_service
-    (Ocsimap_page.Opt.connected_page Directions_handlers.directions_handler)
+    (Ocsimap_page.Opt.connected_page Directions_handlers.directions_handler);
+  Ocsimap_base.App.register ~service:Saved_services.saved_service
+    (Ocsimap_page.connected_page ~fallback:Saved_handlers.sign_in
+       Saved_handlers.saved_handler
+    );
+  Ocsimap_base.App.register ~service:Saved_services.list_service
+    (Ocsimap_page.connected_page ~fallback:Saved_handlers.sign_in
+       Saved_handlers.list_handler
+    )
 
 let%server () =
   Eliom.Registration.Ocaml.register

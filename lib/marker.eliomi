@@ -41,6 +41,9 @@ val%shared milestone :
 val%shared place : ?row:Html_types.li Eliom.Content.Html.D.elt -> Place.t -> t
 (** With its rating. It leads to the page of the place. *)
 
+val%shared saved_place : Saved_list.look -> Place.t -> t
+(** With the look of a list where it is. It leads to the page of the place. *)
+
 val%shared selected_place : Place.t -> t
 (** The place shown by the page, with its name. *)
 

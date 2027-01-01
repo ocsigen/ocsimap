@@ -1,7 +1,4 @@
-.ot-popup-background {
-  outline: none;
-  background: var(--veil);
-}
+.ot-popup-background { background: var(--veil); }
 
 .ot-popup {
   width: calc(100% - 2 * var(--edge));
@@ -10,12 +7,6 @@
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-high);
-
-  /* It hides what overflows, as the outline of a field. */
-  .ot-popup-content {
-    margin: 0 -6px;
-    padding: 0 6px 6px;
-  }
 
   h2 { padding-right: var(--touch); }
   .ocsimap-choice { margin: 0; }
