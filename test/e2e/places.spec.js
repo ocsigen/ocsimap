@@ -22,7 +22,9 @@ test("a search leads to a place, then remembers it", async ({ page }) => {
     "Musée de Cluny",
   );
   await page.goto("/search");
-  await expect(page.getByRole("link", { name: "Musée de Cluny" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Musée de Cluny" }),
+  ).toBeVisible();
 });
 
 test("the results of a search have an address", async ({ page }) => {
@@ -55,7 +57,10 @@ test("the places of a category follow the map", async ({ page }) => {
   await rows.first().hover();
   await expect(page.locator(".ocsimap-marker.ocsimap-pointed")).toHaveCount(1);
   // A forest, near Fontainebleau
-  await openMap(page, "/category/museum?__nl_n_ocsimap-at.at=48.38%2C2.62%2C15");
+  await openMap(
+    page,
+    "/category/museum?__nl_n_ocsimap-at.at=48.38%2C2.62%2C15",
+  );
   await expect(rows).toHaveCount(0);
   await expect(markers).toHaveCount(0);
 });
@@ -70,7 +75,9 @@ test("a page does not wait for its places", async ({ page }) => {
   await expect(page).toHaveTitle("Musées · Ocsimap");
   await expect(page.locator(".ot-icon-spinner")).toBeVisible();
   for (const route of late) await route.continue();
-  await expect(page.locator(".ocsimap-list .ocsimap-row").first()).toBeVisible();
+  await expect(
+    page.locator(".ocsimap-list .ocsimap-row").first(),
+  ).toBeVisible();
   await expect(page.locator(".ot-icon-spinner")).toHaveCount(0);
 });
 
@@ -153,7 +160,9 @@ test("the handle raises and lowers the panel", async ({ page }) => {
   await handle.click();
   await expect.poll(top).toBeLessThan(middle / 2);
   // The map still shows something, so the list still has places
-  await expect(page.locator(".ocsimap-list .ocsimap-row").first()).toBeVisible();
+  await expect(
+    page.locator(".ocsimap-list .ocsimap-row").first(),
+  ).toBeVisible();
   await handle.click();
   await expect.poll(top).toBe(middle);
 });
@@ -174,9 +183,7 @@ async function touchUntil(page, done) {
 
 test("the map opens places and points", async ({ page }) => {
   await openMap(page, restaurant);
-  await touchUntil(page, () =>
-    page.waitForURL(/\/place\//, { timeout: 1000 }),
-  );
+  await touchUntil(page, () => page.waitForURL(/\/place\//, { timeout: 1000 }));
   await expect(page.getByRole("link", { name: "Y aller" })).toBeVisible();
   await page.mouse.click(page.viewportSize().width - 60, 200, {
     button: "right",
@@ -186,9 +193,7 @@ test("the map opens places and points", async ({ page }) => {
 
 test("a name of the map without a page is a point", async ({ page }) => {
   await openMap(page, courtyard);
-  await touchUntil(page, () =>
-    page.waitForURL(/\/point\//, { timeout: 1000 }),
-  );
+  await touchUntil(page, () => page.waitForURL(/\/point\//, { timeout: 1000 }));
   await expect(page).toHaveTitle("Repère · Ocsimap");
 });
 

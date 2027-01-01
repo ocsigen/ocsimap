@@ -22,8 +22,7 @@ const choose = (radio) => radio.locator("xpath=ancestor::label").click();
 const parameter = (page, name) => new URL(page.url()).searchParams.get(name);
 
 // There may be one, two or three
-const expectRoutes = (page) =>
-  expect(routes(page).first()).toBeAttached();
+const expectRoutes = (page) => expect(routes(page).first()).toBeAttached();
 
 // The ends and the routes
 async function expectWholeWay(page) {
@@ -84,7 +83,8 @@ test("the missing end comes from a search or from the map", async ({
   await expect(page).toHaveTitle("Où allez-vous ? · Ocsimap");
   await page.getByRole("combobox").fill("musée de cluny");
   // On a phone, the panel leaves room for the keyboard
-  const top = async () => (await page.locator(".ocsimap-panel").boundingBox()).y;
+  const top = async () =>
+    (await page.locator(".ocsimap-panel").boundingBox()).y;
   await expect.poll(top).toBeLessThan(50);
   await page.getByRole("option", { name: "Musée de Cluny" }).first().click();
   await expect(page).toHaveTitle("D’où partez-vous ? · Ocsimap");
@@ -104,7 +104,9 @@ test("the map shows the whole way, then stays as it was left", async ({
     await open(page, path);
     await expectWholeWay(page);
   }
-  const left = page.url().replace(/(ocsimap-at\.at=).*/, "$148.85%2C2.35%2C15.0");
+  const left = page
+    .url()
+    .replace(/(ocsimap-at\.at=).*/, "$148.85%2C2.35%2C15.0");
   await page.goto(left);
   await expectRoutes(page);
   await page.waitForTimeout(500);
