@@ -50,10 +50,7 @@ let%shared saved_page () =
 
 let%client delete {Saved_list.id; look = {name; _}; _} () =
   let%lwt agreed =
-    Ot.Popup.confirm
-      [F.p [F.txt [%i18n S.delete_list_question ~name]]]
-      [F.txt [%i18n S.delete]]
-      [F.txt [%i18n S.cancel]]
+    Popup.confirm_deletion [%i18n S.delete_list_question ~name]
   in
   if agreed
   then

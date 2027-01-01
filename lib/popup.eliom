@@ -15,3 +15,9 @@ let%client show ?onclose ~title contents =
   in
   (To_dom.of_element dialog)##focus;
   Lwt.return_unit
+
+let%client confirm_deletion question =
+  Ot.Popup.confirm
+    [F.p [F.txt question]]
+    [F.txt [%i18n S.delete]]
+    [F.txt [%i18n S.cancel]]
