@@ -94,9 +94,9 @@ let%client change {receive; change_mine; _} ({Review.change; _} as news) =
   receive news
 
 let%client publish ({place; _} as reviews) opinion ~kept_photos =
-  let%lwt news = Reviews.publish place.id opinion kept_photos in
-  Option.iter (change reviews) news;
-  Lwt.return (Option.is_some news)
+  match%lwt Reviews.publish place.id opinion kept_photos with
+  | Accepted news -> change reviews news; Lwt.return_ok ()
+  | Refused refusal -> Lwt.return_error refusal
 
 let%client delete ({place; _} as reviews) =
   let%lwt news = Reviews.delete place.id in

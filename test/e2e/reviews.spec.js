@@ -52,11 +52,17 @@ test("write a review, change it and delete it", async ({ page }, {
 
   const write = page.getByRole("button", { name: "Donner mon avis" });
   const popup = await openPopup(page, write);
-  await popup.getByRole("textbox").fill(`Calme (${project.name})`);
+  const text = popup.getByRole("textbox");
+  // The field limits what one types, and the server what it receives.
+  await text.evaluate((field) => field.removeAttribute("maxlength"));
+  await text.fill("a".repeat(2001));
   await publish(popup).click();
   const refusal = popup.getByRole("alert");
   await expect(refusal).toHaveText("Choisissez d’abord une note.");
   await star(popup, "4 étoiles sur 5").click();
+  await publish(popup).click();
+  await expect(refusal).toContainText("Votre avis est trop long");
+  await text.fill(`Calme (${project.name})`);
   await publish(popup).click();
   await expect(popup).toHaveCount(0);
   await expect(mine("Calme ")).toContainText("Sacha Petit");

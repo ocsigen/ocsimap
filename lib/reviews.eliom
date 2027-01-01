@@ -35,30 +35,33 @@ let%server news place change =
   let summary = Option.bind found (fun ({Place.rating; _}, _) -> rating) in
   let news = {Review.change; summary; photos} in
   Review_news.tell place news;
-  Lwt.return_some news
+  Lwt.return news
 
 let%server news_of_user myid place =
   match%lwt Review_db.written_by myid place with
-  | Some review -> news place (Published review)
+  | Some review -> Lwt.map Option.some (news place (Published review))
   | None -> Lwt.return_none
 
 let%rpc publish
     myid
     (place : Osm_id.t)
     (opinion : Review.opinion)
-    (kept_photos : string list) : Review.news option Lwt.t =
-  let published =
+    (kept_photos : string list) : Review.answer Lwt.t =
+  if not (Os.User.is_complete (Os.Current_user.get_current_user ()))
+  then Lwt.return (Review.Refused Name_missing)
+  else
     match Review.check opinion with
-    | Some opinion when Os.User.is_complete (Os.Current_user.get_current_user ())
-      ->
+    | None -> Lwt.return (Review.Refused Text_too_long)
+    | Some opinion -> (
+      match%lwt
         Review_db.publish myid place opinion ~kept_photos ~daily_limit:20
-    | Some _ | None -> Lwt.return_none
-  in
-  match%lwt published with
-  | Some (review, dropped) ->
-      let%lwt () = Lwt_list.iter_s Photo_file.delete dropped in
-      news place (Published review)
-  | None -> Lwt.return_none
+      with
+      | None -> Lwt.return (Review.Refused Too_many_today)
+      | Some (review, dropped) ->
+          let%lwt () = Lwt_list.iter_s Photo_file.delete dropped in
+          let%lwt news = news place (Published review) in
+          Lwt.return (Review.Accepted news)
+    )
 
 let%server deleted place id files =
   let%lwt () = Lwt_list.iter_s Photo_file.delete files in
@@ -66,7 +69,7 @@ let%server deleted place id files =
 
 let%rpc delete myid (place : Osm_id.t) : Review.news option Lwt.t =
   match%lwt Review_db.delete myid place with
-  | Some (id, files) -> deleted place id files
+  | Some (id, files) -> Lwt.map Option.some (deleted place id files)
   | None -> Lwt.return_none
 
 let%server tell_deletion (place, id) =

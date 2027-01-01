@@ -21,10 +21,12 @@ val%client load_more : t -> bool Lwt.t
 (** Adds the next reviews to the list. Returns whether there were some. *)
 
 val%client publish :
-  t -> Review.opinion -> kept_photos:string list -> bool Lwt.t
+     t
+  -> Review.opinion
+  -> kept_photos:string list
+  -> (unit, Review.refusal) result Lwt.t
 (** Publishes the opinion of the user, and keeps only these photos among those
-    that the review has. Returns [false] if they have published too many of them
-    today. *)
+    that the review has. *)
 
 val%client delete : t -> unit Lwt.t
 (** Deletes the review of the user. *)

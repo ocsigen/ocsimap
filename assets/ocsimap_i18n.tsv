@@ -98,6 +98,8 @@ your_opinion	What you liked, a tip for the visit… (optional)	Ce qui vous a plu
 review_signature	Your review will be public, signed {{name}}.	Votre avis sera public, signé {{name}}.
 publish	Publish	Publier
 rating_missing	Choose a rating first.	Choisissez d’abord une note.
+review_too_long	Your review is too long: {{n %d}} characters at most.	Votre avis est trop long : {{n %d}} caractères au plus.
+name_missing	Enter your name before you publish a review.	Indiquez votre nom avant de publier un avis.
 too_many_reviews	You have published many reviews today. Come back tomorrow.	Vous avez publié beaucoup d’avis aujourd’hui. Revenez demain.
 delete_review	Delete my review	Supprimer mon avis
 delete_review_question	Delete your review? This is final.	Supprimer votre avis ? C’est définitif.

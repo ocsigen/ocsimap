@@ -26,3 +26,6 @@ type change = Published of t | Deleted of id [@@deriving json]
 type news =
   {change : change; summary : Rating.summary option; photos : Photo.t list}
 [@@deriving json]
+
+type refusal = Text_too_long | Name_missing | Too_many_today [@@deriving json]
+type answer = Accepted of news | Refused of refusal [@@deriving json]

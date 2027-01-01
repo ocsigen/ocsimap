@@ -18,11 +18,9 @@ val%client find : Osm_id.t -> int -> Review.t list Lwt.t
     last one first, and not all of them. *)
 
 val%client publish :
-  Osm_id.t -> Review.opinion -> string list -> Review.news option Lwt.t
+  Osm_id.t -> Review.opinion -> string list -> Review.answer Lwt.t
 (** The user has a single review of a place: this one, with those of its photos
-    whose files are given. [None] if it is refused: they have written too many of
-    them today, or {!Review.check} refuses it, or they have not given their
-    name. *)
+    whose files are given. *)
 
 val%client delete : Osm_id.t -> Review.news option Lwt.t
 (** Deletes that of the user. [None] if there was none. *)

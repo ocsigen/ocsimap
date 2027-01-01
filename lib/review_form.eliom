@@ -36,19 +36,24 @@ let%client add_photos reviews files =
   then Os.Msg.msg ~level:`Err [%i18n S.photos_refused];
   Lwt.return_unit
 
+let%client explain = function
+  | Review.Text_too_long -> [%i18n S.review_too_long ~n:Review.longest_text]
+  | Name_missing -> [%i18n S.name_missing]
+  | Too_many_today -> [%i18n S.too_many_reviews]
+
 let%client publish reviews rating text {Photo_form.kept; chosen; _} =
   match rating with
   | None -> Lwt.return_error [%i18n S.rating_missing]
-  | Some rating ->
-      let%lwt is_published =
-        Place_reviews.publish reviews {rating; text = Some text}
-          ~kept_photos:(kept ())
-      in
-      if is_published
-      then
+  | Some rating -> (
+    match%lwt
+      Place_reviews.publish reviews {rating; text = Some text}
+        ~kept_photos:(kept ())
+    with
+    | Ok () ->
         let%lwt () = add_photos reviews (chosen ()) in
         Lwt.return_ok Lwt.return
-      else Lwt.return_error [%i18n S.too_many_reviews]
+    | Error refusal -> Lwt.return_error (explain refusal)
+  )
 
 let%client show user ({Place_reviews.place; mine; _} as reviews) =
   let mine = React.S.value mine in

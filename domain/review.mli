@@ -33,3 +33,12 @@ type news =
 [@@deriving json]
 (** What happens to the reviews of a place, then the summary and the last photos
     of those that it has. *)
+
+type refusal =
+  | Text_too_long  (** See {!check}. *)
+  | Name_missing  (** A review is signed. *)
+  | Too_many_today  (** By the same user. *)
+[@@deriving json]
+
+(** To somebody who publishes a review. *)
+type answer = Accepted of news | Refused of refusal [@@deriving json]
