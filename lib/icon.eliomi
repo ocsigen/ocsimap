@@ -40,6 +40,7 @@ type%shared t =
 
 val%shared of_category : Ocsimap_domain.Category.t -> t
 val%shared of_travel_mode : Ocsimap_domain.Travel_mode.t -> t
+val%shared of_address_kind : Ocsimap_domain.User_address.kind -> t
 val%shared of_symbol : Ocsimap_domain.Saved_list.symbol -> t
 val%shared view : t -> [> Html_types.svg] Html.elt
 

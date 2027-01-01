@@ -90,3 +90,7 @@ let%shared tint = function
   | Green -> [%i18n S.green]
   | Violet -> [%i18n S.violet]
   | Pink -> [%i18n S.pink]
+
+let%shared address_kind = function
+  | User_address.Home -> [%i18n S.home]
+  | Work -> [%i18n S.work]

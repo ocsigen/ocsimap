@@ -2,7 +2,7 @@ open%shared Ocsimap_domain
 
 let%shared find_stop = function
   | None -> Lwt.return_none
-  | Some endpoint -> Stop_page.find_stop endpoint
+  | Some endpoint -> Stops.find endpoint
 
 let%shared directions_handler myid_o (origin, (destination, profile)) () =
   let profile = Option.value profile ~default:Route_profile.Walking in

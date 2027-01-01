@@ -274,6 +274,10 @@ let%shared of_travel_mode = function
   | Cycling -> Bicycle
   | Driving -> Car
 
+let%shared of_address_kind = function
+  | Ocsimap_domain.User_address.Home -> House
+  | Work -> Briefcase
+
 let%shared of_symbol = function
   | Ocsimap_domain.Saved_list.Heart -> Heart
   | Flag -> Flag

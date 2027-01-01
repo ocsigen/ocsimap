@@ -62,7 +62,7 @@ let%shared destination stop position =
   let colour =
     match stop with
     | Stop.Place {category; _} -> Colour.Family category
-    | Point _ | Home _ | Work _ | Here -> Brand
+    | Point _ | Mine _ | Here -> Brand
   in
   milestone
     ~label:(Shown (Stop_view.name stop))

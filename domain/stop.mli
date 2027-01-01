@@ -1,13 +1,9 @@
 (** Ends of an itinerary, with what a page shows of them. *)
 
-type anchor = {position : Lonlat.t; address : string} [@@deriving json]
-(** An address of the user. *)
-
 type t =
   | Place of Place.t
   | Point of {position : Lonlat.t; address : string option}
-  | Home of anchor
-  | Work of anchor
+  | Mine of User_address.t  (** Of the user connected. *)
   | Here  (** Where the device is. *)
 [@@deriving json]
 

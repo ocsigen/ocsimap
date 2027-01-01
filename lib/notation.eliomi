@@ -31,3 +31,6 @@ val%shared symbol : Saved_list.symbol -> string
 
 val%shared tint : Tint.t -> string
 (** The same. *)
+
+val%shared address_kind : User_address.kind -> string
+(** ["Domicile"] or ["Travail"]. *)

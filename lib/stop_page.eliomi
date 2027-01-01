@@ -2,10 +2,6 @@
 
 open%shared Ocsimap_domain
 
-val%shared find_stop : Endpoint.t -> Stop.t option Lwt.t
-(** [None] if it does not exist, or for the home and the work of a user who has
-    not given them or is not connected. *)
-
 (** The end to choose. *)
 type%shared side = Origin | Destination
 

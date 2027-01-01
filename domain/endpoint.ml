@@ -1,20 +1,22 @@
-type t = Place of Osm_id.t | Point of Lonlat.t | Home | Work | Here
+type t =
+  | Place of Osm_id.t
+  | Point of Lonlat.t
+  | Mine of User_address.kind
+  | Here
 [@@deriving json]
 
 let to_string = function
   | Place id -> Osm_id.to_string id
   | Point position -> Lonlat.to_string position
-  | Home -> "home"
-  | Work -> "work"
+  | Mine kind -> User_address.string_of_kind kind
   | Here -> "here"
 
 let of_string = function
-  | "home" -> Some Home
-  | "work" -> Some Work
   | "here" -> Some Here
-  | string -> (
-    match Osm_id.of_string string with
-    | Some id -> Some (Place id)
-    | None ->
-        Option.map (fun position -> Point position) (Lonlat.of_string string)
-  )
+  | string ->
+      let read of_string make = Option.map make (of_string string) in
+      List.find_map Fun.id
+        [ read User_address.kind_of_string (fun kind -> Mine kind)
+        ; read Osm_id.of_string (fun id -> Place id)
+        ; read Lonlat.of_string (fun position -> Point position)
+        ]

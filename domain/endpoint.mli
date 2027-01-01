@@ -3,8 +3,7 @@
 type t =
   | Place of Osm_id.t
   | Point of Lonlat.t
-  | Home  (** Of the user connected. *)
-  | Work
+  | Mine of User_address.kind  (** Of the user connected. *)
   | Here  (** Where the device is. *)
 [@@deriving json]
 

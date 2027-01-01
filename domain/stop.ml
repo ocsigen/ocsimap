@@ -1,28 +1,19 @@
-type anchor = {position : Lonlat.t; address : string} [@@deriving json]
-
 type t =
   | Place of Place.t
   | Point of {position : Lonlat.t; address : string option}
-  | Home of anchor
-  | Work of anchor
+  | Mine of User_address.t
   | Here
 [@@deriving json]
 
 let position = function
-  | Place {position; _}
-  | Point {position; _}
-  | Home {position; _}
-  | Work {position; _} ->
+  | Place {position; _} | Point {position; _} | Mine {position; _} ->
       Some position
   | Here -> None
 
-let is_private = function
-  | Home _ | Work _ | Here -> true
-  | Place _ | Point _ -> false
+let is_private = function Mine _ | Here -> true | Place _ | Point _ -> false
 
 let endpoint = function
   | Place {id; _} -> Endpoint.Place id
   | Point {position; _} -> Point position
-  | Home _ -> Home
-  | Work _ -> Work
+  | Mine {kind; _} -> Mine kind
   | Here -> Here
