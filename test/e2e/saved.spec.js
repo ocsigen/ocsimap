@@ -1,8 +1,7 @@
-// The places that a user saves. The tests run at the same time with the same
-// account: each of them has its own list.
+// The places that a user saves: lists and addresses.
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { open, signInHere, signIn, touchMap } = require("./helpers");
+const { open, signInHere, openPopup, signIn, touchMap } = require("./helpers");
 
 const cluny = "/place/w56640163";
 
@@ -13,16 +12,13 @@ const choose = (page, name) =>
 test("save a place in a new list, then delete the list", async ({ page }, {
   project,
 }) => {
-  const name = `Balade ${project.name} ${Date.now()}`;
+  const name = `Balade ${Date.now()}`;
   const popup = page.locator(".ot-popup");
 
   // A visitor signs in, then finds again what they were doing.
   await open(page, cluny);
-  await expect(async () => {
-    await page.getByRole("button", { name: "Enregistrer" }).click();
-    await expect(popup).toBeVisible({ timeout: 500 });
-  }).toPass();
-  await signInHere(page, "nadia");
+  await openPopup(page, page.getByRole("button", { name: "Enregistrer" }));
+  await signInHere(page, project.name);
   await expect(popup.last()).toContainText("Enregistrer dans");
 
   await popup.getByRole("button", { name: "Nouvelle liste" }).click();
@@ -54,15 +50,12 @@ test("save a place in a new list, then delete the list", async ({ page }, {
 });
 
 test("take a place out of a list", async ({ page }, { project }) => {
-  const name = `Musées ${project.name} ${Date.now()}`;
+  const name = `Musées ${Date.now()}`;
   const popup = page.locator(".ot-popup");
-  await signIn(page, "nadia");
+  await signIn(page, project.name);
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
   await open(page, "/saved");
-  await expect(async () => {
-    await page.getByRole("button", { name: "Nouvelle liste" }).click();
-    await expect(popup).toBeVisible({ timeout: 500 });
-  }).toPass();
+  await openPopup(page, page.getByRole("button", { name: "Nouvelle liste" }));
   await popup.getByPlaceholder("Nom de la liste").fill(name);
   await popup.getByRole("button", { name: "Enregistrer" }).click();
   await expect(page.getByText("Cette liste est vide.")).toBeVisible();
@@ -73,10 +66,7 @@ test("take a place out of a list", async ({ page }, { project }) => {
     [false, 0],
   ]) {
     await open(page, cluny);
-    await expect(async () => {
-      await page.getByRole("button", { name: /^Enregistr/ }).click();
-      await expect(popup).toBeVisible({ timeout: 500 });
-    }).toPass();
+    await openPopup(page, page.getByRole("button", { name: /^Enregistr/ }));
     const saved = page.waitForResponse(
       (response) => response.request().method() === "POST" && response.ok(),
     );
@@ -91,24 +81,30 @@ test("take a place out of a list", async ({ page }, { project }) => {
   await expect(page).toHaveTitle("Mes lieux · Ocsimap");
 });
 
-test("the lists are private", async ({ page }) => {
+test("the lists are private", async ({ page, browser }, { project }) => {
   await open(page, "/saved");
   await expect(page.locator(".os-sign-in-btn")).toBeVisible();
-  await signIn(page, "nadia");
+  await signIn(page, project.name);
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
-  const answer = await page.goto("/list/0");
-  expect(answer.status()).toBe(404);
+
+  const other = await (await browser.newContext()).newPage();
+  await signIn(other, "camille");
+  await expect(other.locator(".os-sign-in-btn")).toHaveCount(0);
+  await open(other, "/saved");
+  const list = await other
+    .getByRole("link", { name: /^Favoris/ })
+    .evaluate((link) => link.pathname);
+  expect((await other.request.get(list)).status()).toBe(200);
+  expect((await page.request.get(list)).status()).toBe(404);
+  await other.context().close();
 });
 
 test("give an address, then delete it", async ({ page }, { project }) => {
-  // Each project has its own address.
-  const [kind, name] =
-    project.name === "chromium" ? ["home", "Domicile"] : ["work", "Travail"];
-  const row = page.getByRole("link", { name: new RegExp(`^${name}`) });
-  await signIn(page, "nadia");
+  const row = page.getByRole("link", { name: /^Domicile/ });
+  await signIn(page, project.name);
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
 
-  await open(page, `/address/${kind}`);
+  await open(page, `/address/home`);
   const field = page.locator(".ocsimap-search input");
   await expect(async () => {
     await field.fill("12 rue de la harpe paris");
@@ -121,10 +117,10 @@ test("give an address, then delete it", async ({ page }, { project }) => {
   await expect(row).toContainText("12 rue de la Harpe, 75005 Paris");
 
   await row.click();
-  await page.waitForURL(`**/address/${kind}`);
-  await touchMap(page);
+  await page.waitForURL(`**/address/home`);
+  await touchMap(page, { below: 90 });
   await page.waitForURL("**/saved");
-  await expect(row).not.toContainText("rue de la Harpe, 75005");
+  await expect(row).not.toContainText("12 rue de la Harpe");
 
   await row.click();
   await page.getByRole("button", { name: "Supprimer" }).click();

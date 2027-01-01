@@ -1,17 +1,24 @@
 -- Accounts of the browser tests. The password of all of them is "ocsimap".
--- The first one has a home and a work, and the last one has not given its name
--- yet. Replayable.
+-- Camille has addresses and lists, and the last one has not given its name yet.
+-- Each project of playwright.config.js has an account that its tests change, and
+-- that starts with nothing. Replayable.
 
 \set ON_ERROR_STOP true
 
 BEGIN;
+
+CREATE TEMPORARY TABLE project ON COMMIT DROP AS
+SELECT browser || size || '@ocsimap.test' AS email
+FROM unnest(ARRAY['chromium', 'firefox', 'webkit']) AS browser,
+     unnest(ARRAY['', '-phone']) AS size;
 
 INSERT INTO ocsigen_start.users (firstname, lastname, main_email, password)
 SELECT firstname, lastname, email,
        '$2a$06$M3DqVzCmSILBVVTv/1wnZOUJfZj/ZLksYWQ5RYw7shA7X7UkWHu0G'
 FROM (VALUES ('Camille', 'Moreau', 'camille@ocsimap.test'),
              ('Nadia', 'Benali', 'nadia@ocsimap.test'),
-             ('', '', 'new@ocsimap.test'))
+             ('', '', 'new@ocsimap.test')
+      UNION SELECT 'Sacha', 'Petit', email FROM project)
      AS person (firstname, lastname, email)
 WHERE NOT EXISTS (SELECT FROM ocsigen_start.emails e
                   WHERE e.email = person.email::citext);
@@ -30,5 +37,24 @@ FROM ocsigen_start.users,
      AS anchor (kind, address, lon, lat)
 WHERE main_email = 'camille@ocsimap.test'
 ON CONFLICT (userid, kind) DO NOTHING;
+
+INSERT INTO ocsimap.list (userid, name, symbol, tint)
+SELECT userid, name, symbol, tint
+FROM ocsigen_start.users,
+     (VALUES ('Favoris', 'heart', 'pink'), ('À visiter', 'flag', 'orange'))
+     AS list (name, symbol, tint)
+WHERE main_email = 'camille@ocsimap.test'
+ON CONFLICT (userid, name) DO NOTHING;
+
+CREATE TEMPORARY TABLE tester ON COMMIT DROP AS
+SELECT userid FROM ocsigen_start.users JOIN project ON main_email = email;
+
+DELETE FROM ocsimap.list WHERE userid IN (SELECT userid FROM tester);
+DELETE FROM ocsimap.user_address WHERE userid IN (SELECT userid FROM tester);
+DELETE FROM ocsimap.preferences WHERE userid IN (SELECT userid FROM tester);
+
+-- A test changes the language of Nadia.
+UPDATE ocsigen_start.users SET language = NULL
+WHERE main_email LIKE '%@ocsimap.test';
 
 COMMIT;
