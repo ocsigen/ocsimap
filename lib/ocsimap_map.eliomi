@@ -24,6 +24,11 @@ val%client display :
 val%client show_subject : Lonlat.t list -> unit
 (** Like the [subject] of {!display}, for a page that only knows it later. *)
 
+val%client during_film :
+  on_touch:(unit -> unit) -> (unit -> unit Lwt.t) -> unit Lwt.t
+(** Until the end of this film, touching the map does not do what the page
+    wants, but only calls this function. *)
+
 val%client show_device : Location.t -> unit
 (** Goes where the device is and marks it, or shows all the places where it may
     be. The page becomes [Private]. *)

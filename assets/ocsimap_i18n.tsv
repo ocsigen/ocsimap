@@ -144,6 +144,14 @@ arrival	{{distance}} · arrival around {{time}}	{{distance}} · arrivée vers {{
 routes_awaited	Looking for routes…	Recherche des trajets…
 no_route	No route goes there this way.	Aucun trajet n’y mène ainsi.
 routes_unavailable	The routes cannot be computed here.	Les trajets ne peuvent pas être calculés ici.
+ride	Follow the route	Parcourir le trajet
+ride_play	Play	Reprendre
+ride_pause	Pause	Mettre en pause
+ride_again	Play again	Recommencer
+ride_progress	Progress along the route	Avancement sur le trajet
+ride_left	{{distance}} left, {{duration}}	Encore {{distance}}, {{duration}}
+ride_arrived	You have arrived	Vous êtes arrivé
+view_from_above	View from above	Vue du haut
 share_link	Share the link	Envoyer le lien
 link_copied	Link copied	Lien copié
 link_not_copied	The link could not be copied.	Le lien n’a pas pu être copié.

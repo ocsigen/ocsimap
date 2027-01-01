@@ -74,14 +74,18 @@ let%client route_markers change profile answer =
       List.filter_map Fun.id
         (List.mapi alternative (Selection.others proposals) @ [selected])
 
-let%client draw ends change (profile, answer) =
+let%client draw ends change (profile, answer) is_film =
   let routes =
     match answer with
-    | Itinerary.Proposed proposals -> Some proposals
+    | Itinerary.Proposed proposals when is_film ->
+        Some {proposals with before = []; after = []}
+    | Proposed proposals -> Some proposals
     | Awaited | Failed _ -> None
   in
   Map_engine.show_routes routes;
-  Map_engine.set_markers (route_markers change profile answer @ ends)
+  (* The film has its own markers. *)
+  if not is_film
+  then Map_engine.set_markers (route_markers change profile answer @ ends)
 
 (* The positions that only the device knows were not in the subject of the
    page. *)
@@ -93,12 +97,15 @@ let%client show_ends ~origin ~destination = function
   )
   | None, _ | _, None -> ()
 
-let%client start ~origin ~destination ends panel itinerary change =
+let%client start ~origin ~destination ends panel player itinerary change =
   (* The page is active just before the map displays it. *)
   let%lwt () = Lwt.pause () in
   let ends = positions ends in
   show_ends ~origin ~destination ends;
-  let markers = List.map Marker.view (Marker.ends ~origin ~destination ends) in
+  let view ends =
+    List.map Marker.view (Marker.ends ~origin ~destination ends)
+  in
+  let markers = view ends and arrival = view (None, snd ends) in
   let answer =
     (* Comparing all the positions of the routes would take time. *)
     React.S.map
@@ -109,8 +116,13 @@ let%client start ~origin ~destination ends panel itinerary change =
       itinerary
   in
   Eliom.Lib.Dom_reference.retain (To_dom.of_div panel)
-    ~keep:(React.S.map (draw markers change) answer);
-  answer_all ends itinerary change
+    ~keep:(React.S.l2 (draw markers change) answer (Ride_view.is_showing player));
+  Lwt.join
+    [ answer_all ends itinerary change
+    ; Ride_view.serve player ~markers:arrival (fun () ->
+          Itinerary.selected_route (React.S.value itinerary)
+      )
+    ]
 
 let%client touch change = function
   | Map_engine.Tap (Alternative rank) ->

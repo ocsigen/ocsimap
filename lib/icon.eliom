@@ -24,10 +24,15 @@ type%shared t =
   | Landmark
   | Locate
   | Log_out
+  | Map
   | Map_pin
   | Minus
+  | Navigation
+  | Pause
   | Pencil
+  | Play
   | Plus
+  | Replay
   | Route
   | Search
   | Share
@@ -201,6 +206,15 @@ let%shared shapes = function
       ; path "M21 12H9"
       ; path "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
       ]
+  | Map ->
+      [ path
+          "M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 \
+           4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 \
+           0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 \
+           19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+      ; path "M15 5.764v15"
+      ; path "M9 3.236v15"
+      ]
   | Map_pin ->
       [ path
           "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 \
@@ -208,6 +222,8 @@ let%shared shapes = function
       ; circle 12. 10. 3.
       ]
   | Minus -> [path "M5 12h14"]
+  | Navigation -> [path "M12 2 19 21 12 17 5 21z"]
+  | Pause -> [rect 14. 3. 5. 18. 1.; rect 5. 3. 5. 18. 1.]
   | Pencil ->
       [ path
           "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 \
@@ -215,7 +231,14 @@ let%shared shapes = function
            .83-.497z"
       ; path "m15 5 4 4"
       ]
+  | Play ->
+      [ path
+          "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 \
+           7A2 2 0 0 1 5 19z"
+      ]
   | Plus -> [path "M5 12h14"; path "M12 5v14"]
+  | Replay ->
+      [path "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"; path "M3 3v5h5"]
   | Route ->
       [ path "M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"
       ; circle 18. 19. 3.

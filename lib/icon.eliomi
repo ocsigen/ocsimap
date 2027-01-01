@@ -27,10 +27,15 @@ type%shared t =
   | Landmark
   | Locate
   | Log_out
+  | Map
   | Map_pin
   | Minus
+  | Navigation
+  | Pause
   | Pencil
+  | Play
   | Plus
+  | Replay
   | Route
   | Search
   | Share

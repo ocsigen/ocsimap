@@ -16,6 +16,11 @@ let is_awaited itinerary profile =
 
 let answer itinerary = find itinerary itinerary.profile
 
+let selected_route itinerary =
+  match answer itinerary with
+  | Proposed {selected = {route; _}; _} -> Some route
+  | Awaited | Failed _ -> None
+
 let compared_profile {profile; _} mode =
   if Route_profile.mode profile = mode
   then profile

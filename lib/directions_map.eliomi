@@ -20,11 +20,13 @@ val%client start :
   -> destination:Stop.t
   -> ends
   -> Html_types.div Eliom.Content.Html.elt
+  -> Ride_view.t
   -> Itinerary.t React.S.t
   -> change
   -> unit Lwt.t
-(** Adds the answers to the itinerary, and draws it as long as the element
-    exists. It does not end: cancel it when the user leaves the page. *)
+(** Adds the answers to the itinerary, draws it as long as the element exists,
+    and plays the film of the selected route. It does not end: cancel it when the
+    user leaves the page. *)
 
 val%client touch : change -> Map_engine.touch -> unit Lwt.t
 (** Selects the alternative that the user touches. *)

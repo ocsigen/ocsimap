@@ -25,8 +25,21 @@ let%client on_view camera bounds =
   | Some {privacy = Public; _} -> Map_address.write camera
   | Some {privacy = Private; _} | None -> ()
 
+(* During a film *)
+let%client film_touch = ref None
+
 let%client on_touch touch =
-  Option.iter (fun page -> Lwt.async (fun () -> page.touch touch)) !page
+  match !film_touch, !page with
+  | Some film_touch, _ -> film_touch ()
+  | None, Some page -> Lwt.async (fun () -> page.touch touch)
+  | None, None -> ()
+
+let%client during_film ~on_touch film =
+  film_touch := Some on_touch;
+  Lwt.finalize film (fun () ->
+      film_touch := None;
+      Lwt.return_unit
+  )
 
 (* The zoom level at which the subject of a page appears. *)
 let%client close_zoom = 16.

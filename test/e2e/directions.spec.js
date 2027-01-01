@@ -239,3 +239,140 @@ test("a link does not show a home without asking", async ({
   await page.goto(link.href);
   await expectRoutes(page);
 });
+
+const film = (page) => page.locator(".ocsimap-ride");
+const filmButton = (page, name) =>
+  film(page).getByRole("button", { name, exact: true });
+const left = (page) => film(page).locator(".ocsimap-cap");
+const traveller = (page) => page.locator(".ocsimap-traveller");
+
+const flyAlong = (page) =>
+  page.getByRole("button", { name: "Parcourir le trajet" }).click();
+
+// The film of a route in the city
+async function startFilm(page) {
+  await open(page, toCluny);
+  await flyAlong(page);
+  await expect(filmButton(page, "Mettre en pause")).toBeVisible();
+}
+
+// The map says it to the markers
+const isTilted = (marker) =>
+  marker.evaluate(
+    (element) =>
+      getComputedStyle(element).getPropertyValue("--map-pitch") !== "0.0deg",
+  );
+
+test("the film of a route follows it to its end", async ({ page }) => {
+  await startFilm(page);
+  await expect(page.locator(".ocsimap-panel")).toBeHidden();
+  await expect(left(page)).toHaveText(/^Encore 1,\d\skm, \d+\smin$/);
+  await expect(traveller(page)).toBeInViewport();
+  await expect.poll(() => isTilted(traveller(page))).toBe(true);
+  // Only the milestones that remain
+  const milestones = page.locator(".ocsimap-marker:has(.ocsimap-colour-route)");
+  const before = await milestones.count();
+  await film(page).getByRole("slider").fill("990");
+  await expect.poll(() => milestones.count()).toBeLessThan(before);
+  await expect(left(page)).toHaveText("Vous êtes arrivé");
+  await filmButton(page, "Recommencer").click();
+  await expect(left(page)).toHaveText(/^Encore 1,\d\skm/);
+});
+
+test("the film stops and goes on", async ({ page }) => {
+  await startFilm(page);
+  const slider = film(page).getByRole("slider");
+  await expect.poll(() => slider.inputValue().then(Number)).toBeGreaterThan(5);
+  const { width, height } = page.viewportSize();
+  // The user looks around
+  await page.mouse.move(width / 2, height / 3);
+  await page.mouse.wheel(0, 100);
+  await expect(filmButton(page, "Reprendre")).toBeVisible();
+  const stopped = Number(await slider.inputValue());
+  await page.waitForTimeout(500);
+  expect(Number(await slider.inputValue())).toBe(stopped);
+  await page.mouse.click(width / 2, height / 3);
+  await expect(filmButton(page, "Mettre en pause")).toBeVisible();
+  await expect
+    .poll(() => slider.inputValue().then(Number))
+    .toBeGreaterThan(stopped);
+  // A click that slips a little is still one
+  await page.mouse.down();
+  await page.mouse.move(width / 2 + 2, height / 3 + 1);
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  await expect(filmButton(page, "Reprendre")).toBeVisible();
+  await traveller(page).click();
+  await expect(filmButton(page, "Mettre en pause")).toBeVisible();
+});
+
+test("the keys move along the film", async ({ page }) => {
+  await startFilm(page);
+  await page.keyboard.press("Space");
+  await expect(filmButton(page, "Reprendre")).toBeVisible();
+  const slider = film(page).getByRole("slider");
+  await expect(slider).toHaveAttribute("aria-valuetext", /^Encore 1,\d\skm/);
+  await slider.fill("300");
+  for (let i = 0; i < 20; i++) await slider.press("ArrowRight");
+  await expect(slider).toHaveValue("320");
+});
+
+test("the view from above comes back", async ({ page }) => {
+  const isAbove = async () => {
+    await expect(film(page)).toHaveCount(0);
+    await expect(traveller(page)).toHaveCount(0);
+    await expectWholeWay(page);
+  };
+  await startFilm(page);
+  await filmButton(page, "Vue du haut").click();
+  await isAbove();
+  const button = page.getByRole("button", { name: "Parcourir le trajet" });
+  await button.press("Enter");
+  await expect(traveller(page)).toBeInViewport();
+  await page.keyboard.press("Escape");
+  await isAbove();
+  await expect(button).toBeFocused();
+});
+
+test("the user may look elsewhere before the end of the flight back", async ({
+  page,
+}) => {
+  await open(page, "/dir?from=48.8606%2C2.3376&to=w56640163");
+  await flyAlong(page);
+  await expect.poll(() => isTilted(traveller(page))).toBe(true);
+  await page.context().setGeolocation({ latitude: 48.8049, longitude: 2.1204 });
+  await filmButton(page, "Vue du haut").click();
+  await page.getByRole("button", { name: "Ma position" }).click();
+  const device = page.locator(".ocsimap-marker-device");
+  await expect(device).toBeInViewport();
+  await page.waitForTimeout(1000); // The flight would go back to the route
+  await expect(device).toBeInViewport();
+});
+
+test("leaving the page ends the film", async ({ page }) => {
+  await openMap(page, "/place/w56640163");
+  await page.getByRole("link", { name: "Y aller" }).click();
+  await flyAlong(page);
+  await expect.poll(() => isTilted(traveller(page))).toBe(true);
+  await page.goBack();
+  const place = page.locator(".ocsimap-marker-selected");
+  await expect(place).toBeInViewport();
+  await expect(film(page)).toHaveCount(0);
+  await expect(traveller(page)).toHaveCount(0);
+  await expect.poll(() => isTilted(place)).toBe(false);
+  // Nor does it start again alone
+  await page.goForward();
+  await expectWholeWay(page);
+  await expect(film(page)).toHaveCount(0);
+});
+
+test("without animations, the film waits for the user", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, toCluny);
+  await flyAlong(page);
+  await expect(filmButton(page, "Reprendre")).toBeVisible();
+  await expect(traveller(page)).toBeInViewport();
+  await expect.poll(() => isTilted(traveller(page))).toBe(true);
+  await film(page).getByRole("slider").fill("500");
+  await expect(left(page)).toHaveText(/^Encore \d+\sm,/);
+});

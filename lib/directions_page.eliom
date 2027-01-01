@@ -209,6 +209,23 @@ let%shared share_button profile ~origin ~destination ends =
   in
   Control.button ~icon:Share [%i18n S.share_link] ~a:[D.a_onclick share]
 
+let%shared ride_button player itinerary =
+  let is_impossible =
+    Eliom.Shared.React.S.map
+      [%shared
+        fun itinerary ->
+          match Itinerary.selected_route itinerary with
+          | Some route -> not (Ride.is_possible route)
+          | None -> true]
+      itinerary
+  in
+  Control.icon_button Play [%i18n S.ride]
+    ~a:
+      [ F.a_title [%i18n S.ride]
+      ; R.filter_attrib (F.a_disabled ()) is_impossible
+      ; F.a_onclick [%client fun _ -> Ride_view.start ~%player]
+      ]
+
 let%shared contents
     request ~origin ~destination ends known_ends itinerary change =
   let prefer =
@@ -256,6 +273,7 @@ let%shared make request ~origin ~destination =
         : (Itinerary.t -> Itinerary.t) -> unit
       )]
   in
+  let player = [%client (Ride_view.make () : Ride_view.t)] in
   let ends =
     [%client
       (Directions_map.locate ~%origin ~%destination : Directions_map.ends Lwt.t)]
@@ -272,13 +290,14 @@ let%shared make request ~origin ~destination =
             let%lwt ends = ~%ends in
             ~%set_known_ends (Some ends);
             Directions_map.start ~origin:~%origin ~destination:~%destination
-              ends ~%contents ~%itinerary ~%change
+              ends ~%contents ~%player ~%itinerary ~%change
         )
         : unit
       )];
   let cap =
     Cap.titled Route
       ~back:(Stop_view.page destination)
+      ~action:(ride_button player itinerary)
       [ F.h1 [F.txt (Stop_view.name destination)]
       ; F.p
           ~a:[F.a_role ["status"]]

@@ -41,6 +41,18 @@
   :focus-visible { outline-color: var(--on-tint); }
 }
 
+/* The main action of the page */
+.ocsimap-cap-title + .ocsimap-icon-button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--on-tint);
+  color: var(--tint);
+
+  &:hover { background: color-mix(in srgb, var(--on-tint) 86%, var(--tint)); }
+  .ocsimap-icon { fill: currentColor; }
+}
+
 .ocsimap-cap-title {
   display: grid;
   flex: 1;

@@ -33,6 +33,11 @@
   color: var(--on-accent);
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .ocsimap-button-secondary {
   border-color: var(--line);
 

@@ -23,6 +23,9 @@ val prefer : Route_profile.t -> t -> t
 val answer : t -> answer
 (** The one for the profile. *)
 
+val selected_route : t -> Route.t option
+(** That of the answer for the profile. *)
+
 val compared : t -> Travel_mode.t -> answer
 (** To compare the modes: the answer for the profile if it is about this mode,
     or else for the usual profile of this mode. *)

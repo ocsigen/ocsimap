@@ -1,0 +1,88 @@
+/* The film of a route: while it plays, a low milestone with its controls
+   replaces the panel. */
+.ocsimap-ride {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  overflow: hidden;
+  width: 100%;
+  max-width: 460px;
+  border-radius: var(--arch);
+  background: var(--surface);
+  box-shadow: var(--shadow-high);
+  transform: translateX(-50%);
+  transition: translate var(--move);
+
+  .ocsimap-cap {
+    justify-content: center;
+    min-height: 0;
+    padding: 18px 20px 8px;
+    font: 700 var(--text-title) / 1.1 var(--signage);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@starting-style {
+  .ocsimap-ride { translate: 0 100%; }
+}
+
+.ocsimap-ride-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: var(--touch);
+    margin: 0;
+    accent-color: var(--route);
+    cursor: pointer;
+  }
+}
+
+.ocsimap-ride-play {
+  border-radius: 50%;
+  background: var(--route);
+  color: var(--on-colour);
+
+  span { display: grid; }
+  .ocsimap-icon { fill: currentColor; }
+}
+
+.ocsimap-page:has(.ocsimap-ride) {
+  .ocsimap-panel,
+  .ocsimap-controls { visibility: hidden; }
+
+  .ocsimap-attribution {
+    right: auto;
+    bottom: 4px;
+    left: var(--edge);
+  }
+}
+
+@media #{$narrow} {
+  .ocsimap-page:has(.ocsimap-ride) .ocsimap-attribution { bottom: 124px; }
+}
+
+/* It lies on the ground: the engine gives the angles of the map, and the client
+   program the direction of the road. Its centre is on the position. */
+.ocsimap-traveller-arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--stone);
+  border-radius: 50%;
+  background: var(--route);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--route) 25%, transparent), var(--shadow-marker);
+  color: var(--on-colour);
+  transform: translateY(50%) rotateX(var(--map-pitch)) rotate(calc(var(--heading) - var(--map-bearing)));
+
+  .ocsimap-icon {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+  }
+}
