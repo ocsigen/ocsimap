@@ -1,5 +1,6 @@
 -- Accounts of the browser tests. The password of all of them is "ocsimap".
--- Louise has addresses and lists, and the last one has not given its name yet.
+-- Louise has addresses and lists, Nadia is a moderator, and the last one has not
+-- given its name yet.
 -- Each project of playwright.config.js has an account that its tests change, and
 -- that starts with nothing. The reviews, all invented, are those of a museum.
 -- Replayable.
@@ -29,6 +30,12 @@ SELECT main_email, userid, true
 FROM ocsigen_start.users
 WHERE main_email LIKE '%@ocsimap.test'
 ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO ocsigen_start.user_groups (userid, groupid)
+SELECT userid, groupid
+FROM ocsigen_start.users, ocsigen_start.groups
+WHERE main_email = 'nadia@ocsimap.test' AND name = 'admin'
+EXCEPT SELECT userid, groupid FROM ocsigen_start.user_groups;
 
 INSERT INTO ocsimap.user_address (userid, kind, address, lon, lat)
 SELECT userid, kind, address, lon, lat
