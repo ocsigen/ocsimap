@@ -43,6 +43,52 @@
 
 img.ocsimap-avatar { object-fit: cover; }
 
+.ocsimap-avatar-form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .ocsimap-avatar {
+    width: 84px;
+    height: 84px;
+    font-size: var(--text-large);
+  }
+
+  > div {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+}
+
+/* The part of a picture to keep: the circle is what the others will see. */
+.ot-pup-container {
+  justify-self: center;
+  width: auto;
+}
+
+.ot-pup-container > img {
+  display: block;
+  max-width: 100%;
+  max-height: 55dvh;
+  border-radius: var(--radius);
+}
+
+.ot-pup-fltr { background: var(--veil); }
+
+.ot-pup-ctrls {
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--veil);
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    content: "";
+  }
+}
+
 form:not(.ocsimap-search),
 .ot-popup-content > div {
   display: grid;

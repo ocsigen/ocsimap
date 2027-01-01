@@ -12,9 +12,9 @@ val%server upload_user_avatar_handler :
   -> unit
   -> unit
      * ((float * float * float * float) option * Ocsigen.Extensions.file_info)
-  -> unit Lwt.t
+  -> string Lwt.t
 (** Update new user avatar with cropping option. The new avatar is saved
-    and the old one is removed. *)
+    and the old one is removed. Returns the name of the new one. *)
 
 val%shared set_personal_data_handler :
   unit -> (string * string) * (string * string) -> unit Lwt.t

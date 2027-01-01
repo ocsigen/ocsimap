@@ -11,7 +11,8 @@ let upload_user_avatar_handler myid () ((), (cropping, photo)) =
   in
   let%lwt user = Os.User.user_of_userid myid in
   let%lwt () = Os.User.update_avatar ~userid:myid ~avatar in
-  Avatar.delete_file (Os.User.avatar_of_user user)
+  let%lwt () = Avatar.delete_file (Os.User.avatar_of_user user) in
+  Lwt.return avatar
 
 (* Set personal data *)
 

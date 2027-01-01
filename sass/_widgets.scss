@@ -39,6 +39,12 @@
   &:hover { border-color: var(--accent); }
 }
 
+/* The field that chooses a file is hidden: its label shows the focus. */
+label > [type="file"]:focus-visible + .ocsimap-button {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 /* What the user has asked for is on its way. */
 [aria-busy="true"] {
   cursor: progress;

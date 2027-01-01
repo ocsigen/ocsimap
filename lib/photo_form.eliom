@@ -61,11 +61,9 @@ let%client make files =
       (fun photos -> List.length photos >= Review.most_photos)
       (RList.signal photos)
   in
-  let media_type format = "image/" ^ Picture_format.name format in
   let chooser =
-    Control.file_chooser ~icon:Camera [%i18n S.add_photos]
+    Control.photos_chooser ~icon:Camera [%i18n S.add_photos]
       ~a:[R.filter_attrib (F.a_class ["ocsimap-absent"]) is_full]
-      ~accept:(List.map media_type Picture_format.all)
       add
   in
   let files select () =

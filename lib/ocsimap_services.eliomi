@@ -16,7 +16,9 @@ val%shared about_service :
   )
   Eliom.Service.t
 
-val%shared upload_user_avatar_service : (unit, unit) Ot.Picture_uploader.service
+val%shared upload_user_avatar_service :
+  (unit, string) Ot.Picture_uploader.service
+(** Returns the name of the file of the new picture. *)
 
 val%shared settings_service :
   ( unit

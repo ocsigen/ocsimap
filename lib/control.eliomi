@@ -41,15 +41,21 @@ val%shared icon_button :
   -> string
   -> [> Html_types.button] elt
 
-val%client file_chooser :
+val%client photo_chooser :
+     ?icon:Icon.t
+  -> string
+  -> (Js_of_ocaml.File.file Js_of_ocaml.Js.t -> unit)
+  -> [> Html_types.label] elt
+(** Looks like a button. The function receives the photo that the user chooses,
+    of one of the formats of {!Ocsimap_domain.Picture_format}. *)
+
+val%client photos_chooser :
      ?a:Html_types.label_attrib attrib list
   -> ?icon:Icon.t
-  -> accept:string list
   -> string
   -> (Js_of_ocaml.File.file Js_of_ocaml.Js.t list -> unit)
   -> [> Html_types.label] elt
-(** Looks like a button. The function receives the files that the user chooses,
-    of the media types [accept]. *)
+(** The same, for several photos at once. *)
 
 val%shared row : Html_types.div_content_fun elt list -> [> Html_types.div] elt
 (** Controls side by side, over the whole width of a panel. *)

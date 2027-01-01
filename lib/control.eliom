@@ -1,3 +1,4 @@
+open%client Ocsimap_domain
 open%shared Eliom.Content.Html.F
 open%client Js_of_ocaml
 open%client Js_of_ocaml_lwt
@@ -46,29 +47,36 @@ let%client chosen_files input =
   in
   Js.Opt.case input##.files (fun () -> []) list
 
-let%client file_chooser ?a ?icon ~accept text choose =
-  let input =
-    Eliom.Content.Html.D.Raw.input
-      ~a:
-        [ a_class ["ocsimap-hidden"]
-        ; a_input_type `File
-        ; a_accept accept
-        ; a_multiple ()
-        ]
-      ()
-  in
-  let node = Eliom.Content.Html.To_dom.of_input input in
+let%client follow_choices field choose =
   Lwt_js_events.(
     async (fun () ->
-        changes node (fun _ _ ->
-            choose (chosen_files node);
+        changes field (fun _ _ ->
+            choose (chosen_files field);
             (* So that the same file can be chosen again *)
-            node##.value := Js.string "";
+            field##.value := Js.string "";
             Lwt.return_unit
         )
     )
-  );
+  )
+
+let%client file_chooser ?a ?icon ~a_input text choose =
+  let input =
+    Eliom.Content.Html.D.Raw.input
+      ~a:
+        (a_class ["ocsimap-hidden"] :: a_input_type `File
+        :: a_accept (List.map Picture_format.media_type Picture_format.all)
+        :: a_input
+        )
+      ()
+  in
+  follow_choices (Eliom.Content.Html.To_dom.of_input input) choose;
   label ?a
     [input; span ~a:[a_class (classes Secondary)] (contents icon (txt text))]
+
+let%client photos_chooser ?a ?icon text choose =
+  file_chooser ?a ?icon ~a_input:[a_multiple ()] text choose
+
+let%client photo_chooser ?icon text choose =
+  file_chooser ?icon ~a_input:[] text (List.iter choose)
 
 let%shared row controls = div ~a:[a_class ["ocsimap-actions"]] controls

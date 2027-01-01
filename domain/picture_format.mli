@@ -5,7 +5,10 @@ type t = Jpeg | Png | Webp
 val all : t list
 
 val name : t -> string
-(** As in the media type [image/name]. *)
+(** As in {!media_type}. *)
+
+val media_type : t -> string
+(** [image/name] *)
 
 val of_header : string -> t option
 (** Reads the first {!header_length} bytes of a file, whatever its name says. *)

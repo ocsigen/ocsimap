@@ -2,6 +2,7 @@ type t = Jpeg | Png | Webp
 
 let all = [Jpeg; Png; Webp]
 let name = function Jpeg -> "jpeg" | Png -> "png" | Webp -> "webp"
+let media_type format = "image/" ^ name format
 let header_length = 12
 
 let of_header header =

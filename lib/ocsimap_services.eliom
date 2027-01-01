@@ -5,8 +5,8 @@ let%server about_service =
   Eliom.Service.create ~path:(Eliom.Service.Path ["about"])
     ~meth:(Eliom.Service.Get Eliom.Parameter.unit) ()
 
-let%server upload_user_avatar_service : (unit, unit) Ot.Picture_uploader.service
-    =
+let%server upload_user_avatar_service :
+    (unit, string) Ot.Picture_uploader.service =
   Ot.Picture_uploader.mk_service "upload_user_avatar_service" [%json: unit]
 
 let%server settings_service =

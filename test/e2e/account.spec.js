@@ -87,6 +87,28 @@ test("download the data of the user", async ({ page }) => {
   });
 });
 
+test("change the picture of the user", async ({ page }, { project }) => {
+  await signIn(page, project.name);
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  const form = page.locator(".ocsimap-avatar-form");
+  const former = await form.locator(".ocsimap-avatar").getAttribute("src");
+  const choose = (file) => form.locator("input[type=file]").setInputFiles(file);
+  await choose(__filename);
+  await expect(page.locator("#os-msg")).toContainText("ne peut pas être lue");
+  await choose(path.join(__dirname, "turned.jpg"));
+  const popup = page.locator(".ot-popup");
+  const frame = await popup.locator(".ot-pup-crop-container").boundingBox();
+  expect(frame).toEqual(await popup.locator("img").boundingBox());
+  await popup.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(popup).toHaveCount(0);
+  const picture = form.locator("img.ocsimap-avatar");
+  await expect(picture).not.toHaveAttribute("src", former ?? "");
+  const src = await picture.evaluate((image) => image.src);
+  await follow(page, "/");
+  const shown = page.locator(".ocsimap-account img");
+  await expect(shown).toHaveJSProperty("src", src);
+});
+
 test("delete an account", async ({ page, browser }, { project }) => {
   const account = `leaver-${project.name}`;
   await signIn(page, account);

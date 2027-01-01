@@ -175,16 +175,17 @@ let%shared language () =
     )
 
 let%shared profile () =
-  section [%i18n S.my_profile]
-    [ Os.User_view.upload_pic_link
-        ~submit:([], [Eliom.Content.Html.F.txt [%i18n S.send ~capitalize:true]])
-        ~content:[%i18n change_profile_picture]
-        Ocsimap_services.upload_user_avatar_service
-    ; Os.User_view.password_form ~a_placeholder_pwd:[%i18n S.new_password]
-        ~a_placeholder_confirmation:[%i18n S.retype_password ~capitalize:true]
-        ~text_send_button:[%i18n S.change_password]
-        ~service:Os.Services.set_password_service ()
-    ]
+  let%lwt me = Os.User_proxy.get_data (Os.Current_user.get_current_userid ()) in
+  Lwt.return
+    (section [%i18n S.my_profile]
+       [ Avatar_form.make me
+       ; Os.User_view.password_form ~a_placeholder_pwd:[%i18n S.new_password]
+           ~a_placeholder_confirmation:
+             [%i18n S.retype_password ~capitalize:true]
+           ~text_send_button:[%i18n S.change_password]
+           ~service:Os.Services.set_password_service ()
+       ]
+    )
 
 let%shared email_addresses () =
   let%lwt emails = get_emails () in
@@ -231,17 +232,19 @@ let%shared connection () =
     ]
 
 let%shared settings_content () =
-  let%lwt (preferences, is_moderator), (addresses, email_addresses) =
+  let%lwt (preferences, is_moderator), (addresses, (profile, email_addresses)) =
     Lwt.both
       (Lwt.both (User_preferences.get ()) (Moderator.am_i ()))
-      (Lwt.both (Stops.my_addresses ()) (email_addresses ()))
+      (Lwt.both (Stops.my_addresses ())
+         (Lwt.both (profile ()) (email_addresses ()))
+      )
   in
   Lwt.return
     ([ language ()
      ; theme preferences
      ; mode preferences
      ; section [%i18n S.my_addresses] [Row.list (Address_page.links addresses)]
-     ; profile ()
+     ; profile
      ; email_addresses
      ; data ()
      ]

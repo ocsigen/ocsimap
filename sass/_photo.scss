@@ -112,11 +112,6 @@
     border-radius: 50%;
     background: var(--surface) padding-box;
   }
-
-  :focus-visible + .ocsimap-button {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-  }
 }
 
 .ocsimap-absent { display: none; }
