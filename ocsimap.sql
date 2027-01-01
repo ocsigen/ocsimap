@@ -151,6 +151,16 @@ CREATE TABLE IF NOT EXISTS ocsimap.review (
 
 CREATE INDEX IF NOT EXISTS review_userid ON ocsimap.review (userid, date);
 
+-- The files are in the directory of the photos
+CREATE TABLE IF NOT EXISTS ocsimap.review_photo (
+       photoid bigserial PRIMARY KEY,
+       reviewid bigint NOT NULL REFERENCES ocsimap.review ON DELETE CASCADE,
+       file text NOT NULL UNIQUE
+);
+
+CREATE INDEX IF NOT EXISTS review_photo_reviewid
+       ON ocsimap.review_photo (reviewid);
+
 -- These two functions are not STRICT: PostgreSQL can then put their bodies in
 -- the queries, which makes searches several times faster.
 
@@ -246,7 +256,12 @@ SELECT userid,
          'reviews',
            ARRAY(SELECT jsonb_build_object(
                           'openstreetmap', osm, 'name', place.name,
-                          'rating', rating, 'text', text, 'date', review.date)
+                          'rating', rating, 'text', text, 'date', review.date,
+                          'photos',
+                            ARRAY(SELECT 'photos/' || file
+                                  FROM ocsimap.review_photo
+                                  WHERE review_photo.reviewid = review.reviewid
+                                  ORDER BY photoid))
                  FROM ocsimap.review
                  JOIN ocsimap.place USING (osm)
                  WHERE review.userid = users.userid

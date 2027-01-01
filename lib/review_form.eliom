@@ -29,7 +29,7 @@ let%client publish reviews rating text =
   | None -> Lwt.return_error [%i18n S.rating_missing]
   | Some rating ->
       let%lwt is_published =
-        Place_reviews.publish reviews {rating; text = Some text}
+        Place_reviews.publish reviews {rating; text = Some text} ~kept_photos:[]
       in
       Lwt.return
         ( if is_published

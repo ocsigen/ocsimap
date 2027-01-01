@@ -10,8 +10,19 @@ let check ({text; _} as opinion) =
 
 type id = int64 [@@deriving json]
 
-type t = {id : id; author : Person.t; age : Elapsed.t; opinion : opinion}
+type t =
+  { id : id
+  ; author : Person.t
+  ; age : Elapsed.t
+  ; opinion : opinion
+  ; photos : string list
+  }
 [@@deriving json]
 
+let most_photos = 4
+
 type change = Published of t | Deleted of id [@@deriving json]
-type news = {change : change; summary : Rating.summary option} [@@deriving json]
+
+type news =
+  {change : change; summary : Rating.summary option; photos : Photo.t list}
+[@@deriving json]

@@ -11,14 +11,25 @@ val check : opinion -> opinion option
 
 type id = int64 [@@deriving json]
 
-type t = {id : id; author : Person.t; age : Elapsed.t; opinion : opinion}
+type t =
+  { id : id
+  ; author : Person.t
+  ; age : Elapsed.t
+  ; opinion : opinion
+  ; photos : string list  (** Their files. *)
+  }
 [@@deriving json]
+
+val most_photos : int
+(** In a review. *)
 
 type change =
   | Published of t  (** It replaces the one that has the same identifier. *)
   | Deleted of id
 [@@deriving json]
 
-type news = {change : change; summary : Rating.summary option} [@@deriving json]
-(** What happens to the reviews of a place, and the summary of those that it then
-    has. *)
+type news =
+  {change : change; summary : Rating.summary option; photos : Photo.t list}
+[@@deriving json]
+(** What happens to the reviews of a place, then the summary and the last photos
+    of those that it has. *)
