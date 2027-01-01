@@ -131,6 +131,13 @@ CREATE TABLE IF NOT EXISTS ocsimap.user_address (
        PRIMARY KEY (userid, kind)
 );
 
+-- What the users prefer, null if they have not chosen
+CREATE TABLE IF NOT EXISTS ocsimap.preferences (
+       userid bigint PRIMARY KEY REFERENCES ocsigen_start.users ON DELETE CASCADE,
+       theme text,
+       mode text
+);
+
 -- A review by person and by place
 CREATE TABLE IF NOT EXISTS ocsimap.review (
        reviewid bigserial PRIMARY KEY,

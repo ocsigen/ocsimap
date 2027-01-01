@@ -14,6 +14,7 @@ let () =
     ; Test_endpoint.suite
     ; Test_route_profile.suite
     ; Test_route.suite
+    ; Test_preferences.suite
     ; Test_proposal.suite
     ; Test_selection.suite
     ; Test_itinerary.suite
