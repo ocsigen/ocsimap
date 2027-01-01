@@ -19,7 +19,13 @@
 
   h2 { padding-right: var(--touch); }
   .ocsimap-choice { margin: 0; }
-  .ocsimap-refusal:empty { display: none; }
+
+  .ocsimap-refusal {
+    color: var(--closed);
+    font-weight: 600;
+
+    &:empty { display: none; }
+  }
 
   .ocsimap-choice-cards label {
     border: 1.5px solid var(--line);
