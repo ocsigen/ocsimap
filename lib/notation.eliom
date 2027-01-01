@@ -112,6 +112,12 @@ let%shared address_kind = function
   | User_address.Home -> [%i18n S.home]
   | Work -> [%i18n S.work]
 
+let%shared report_reason = function
+  | Report.Offensive -> [%i18n S.offensive]
+  | Advertising -> [%i18n S.advertising]
+  | Personal_data -> [%i18n S.personal_data]
+  | Off_topic -> [%i18n S.off_topic]
+
 let%shared theme = function
   | Preferences.System -> [%i18n S.theme_of_system]
   | Light -> [%i18n S.light]

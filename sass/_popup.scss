@@ -20,6 +20,12 @@
   h2 { padding-right: var(--touch); }
   .ocsimap-choice { margin: 0; }
   .ocsimap-refusal:empty { display: none; }
+
+  .ocsimap-choice-cards label {
+    border: 1.5px solid var(--line);
+    border-left-width: 4px;
+  }
+
   ul { margin: 8px 0; }
   .ocsimap-row { padding: 7px 8px; }
 

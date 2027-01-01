@@ -17,7 +17,7 @@ let%server is_wanted action =
 
 let%client forget () = Error_report.catch (fun () -> want None)
 
-let%client sign_in action ~title ~reason =
-  let%lwt () = want (Some action) in
+let%client sign_in ?action ~title reason =
+  let%lwt () = want action in
   let%lwt contents = Sign_in.contents reason in
   Popup.show ~onclose:forget ~title (fun _ -> contents)

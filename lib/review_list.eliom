@@ -2,25 +2,38 @@ open%shared Ocsimap_domain
 open%shared Eliom.Content.Html
 module%shared RList = Eliom.Shared.ReactiveData.RList
 
-let%shared review {Review.author; age; opinion = {rating; text}; _} =
-  F.li
-    (F.header
-       [ Avatar.make author
-       ; F.div
-           [ F.strong [F.txt (Person.full_name author)]
-           ; F.small [F.txt (Notation.elapsed age)]
-           ]
-       ; Rating_view.stars rating
-       ]
-    :: List.map (fun text -> F.p [F.txt text]) (Option.to_list text)
-    )
+let%client report review () =
+  match Os.Current_user.Opt.get_current_user () with
+  | Some _ -> Report_form.show review
+  | None ->
+      Wanted_action.sign_in ~title:[%i18n S.report_review]
+        [%i18n S.sign_in_to_report]
+
+let%shared is_mine {Review.id; _} mine =
+  Eliom.Shared.React.S.map
+    [%shared
+      function
+      | Some {Review.id = mine; _} -> Int64.equal mine ~%id
+      | None -> false]
+    mine
+
+let%shared report_button ({Review.author; _} as review) mine =
+  let name = [%i18n S.report_review_of ~name:(Person.full_name author)] in
+  F.span
+    ~a:[R.filter_attrib (F.a_class ["ocsimap-absent"]) (is_mine review mine)]
+    [ Control.icon_button Flag name
+        ~a:[F.a_onclick [%client fun _ -> Error_report.async (report ~%review)]]
+    ]
+
+let%shared review mine review =
+  F.li (Review_view.make review ~action:(report_button review mine))
 
 let%client write ({Place_reviews.place; _} as reviews) () =
   match Os.Current_user.Opt.get_current_user () with
   | Some user -> Review_form.show user reviews
   | None ->
-      Wanted_action.sign_in (Review place.id) ~title:[%i18n S.give_opinion]
-        ~reason:[%i18n S.sign_in_to_review]
+      Wanted_action.sign_in ~action:(Review place.id)
+        ~title:[%i18n S.give_opinion] [%i18n S.sign_in_to_review]
 
 let%shared button ({Place_reviews.mine; _} as reviews) ~is_wanted =
   let write =
@@ -38,8 +51,11 @@ let%shared button ({Place_reviews.mine; _} as reviews) ~is_wanted =
   Control.button_with ~icon:Pencil (R.txt text)
     ~a:[F.a_onclick [%client fun _ -> ~%write ()]]
 
-let%shared make ({Place_reviews.reviews = list; _} as reviews) ~is_wanted =
-  let contents = D.div [R.ul (RList.map [%shared review] list)] in
+let%shared make ({Place_reviews.reviews = list; mine; _} as reviews) ~is_wanted
+    =
+  let contents =
+    D.div [R.ul (RList.map [%shared fun other -> review ~%mine other] list)]
+  in
   Scrolling.load_more ~container:contents
     [%client (fun () -> Place_reviews.load_more ~%reviews : unit -> bool Lwt.t)];
   let none =

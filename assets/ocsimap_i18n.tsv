@@ -207,3 +207,16 @@ add_photos	Add photos	Ajouter des photos
 remove_photo	Remove the photo {{name}}	Retirer la photo {{name}}
 photo_named	Photo {{name}}	Photo {{name}}
 photos_refused	Your review is published, but some of the photos could not be added.	Votre avis est publié, mais des photos n’ont pas pu être ajoutées.
+report_review	Report this review	Signaler cet avis
+report_review_of	Report the review by {{name}}	Signaler l’avis de {{name}}
+report	Report	Signaler
+report_reason	Why?	Pourquoi ?
+report_explanation	A moderator will read this review, and decide whether it stays.	Un modérateur lira cet avis et décidera s’il reste.
+offensive	Insulting, hateful or shocking	Injurieux, haineux ou choquant
+advertising	Advertising, or a false review	Publicité ou faux avis
+personal_data	Someone’s private life	Vie privée d’une personne
+off_topic	Not about this place	Sans rapport avec ce lieu
+reason_missing	Choose a reason first.	Choisissez d’abord une raison.
+too_many_reports	You have reported many reviews today. Come back tomorrow.	Vous avez signalé beaucoup d’avis aujourd’hui. Revenez demain.
+thanks_for_report	Thank you: a moderator will read this review.	Merci : un modérateur lira cet avis.
+sign_in_to_report	Sign in to report a review.	Connectez-vous pour signaler un avis.

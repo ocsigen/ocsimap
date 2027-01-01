@@ -44,4 +44,5 @@ val%shared tint : Tint.t -> string
 val%shared address_kind : User_address.kind -> string
 (** ["Domicile"] or ["Travail"]. *)
 
+val%shared report_reason : Report.reason -> string
 val%shared theme : Preferences.theme -> string

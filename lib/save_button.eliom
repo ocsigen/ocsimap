@@ -70,8 +70,8 @@ let%client choose_lists place containing update =
 let%client save place containing update () =
   match Os.Current_user.Opt.get_current_userid () with
   | None ->
-      Wanted_action.sign_in (Save place) ~title:[%i18n S.save]
-        ~reason:[%i18n S.sign_in_to_save]
+      Wanted_action.sign_in ~action:(Save place) ~title:[%i18n S.save]
+        [%i18n S.sign_in_to_save]
   | Some _ -> choose_lists place containing update
 
 let%shared make place {containing; is_wanted} =

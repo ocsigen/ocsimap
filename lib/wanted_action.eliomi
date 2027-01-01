@@ -5,8 +5,9 @@ open%shared Ocsimap_domain
 
 type%shared t = Save of Osm_id.t | Review of Osm_id.t
 
-val%client sign_in : t -> title:string -> reason:string -> unit Lwt.t
-(** Asks the user to sign in, in a popup that says why. *)
+val%client sign_in : ?action:t -> title:string -> string -> unit Lwt.t
+(** Asks the user to sign in, in a popup that gives this reason. By default, the
+    page that starts again does nothing by itself. *)
 
 val%server is_wanted : t -> bool
 (** Whether the user has signed in to do this, and given their name. Call
