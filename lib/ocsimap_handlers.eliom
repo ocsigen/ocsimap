@@ -120,6 +120,9 @@ let%server set_password_handler =
 
 let%client set_password_handler () (pwd, pwd2) =
   let%lwt () = Os.Handlers.set_password_rpc (pwd, pwd2) in
+  (* Otherwise Ocsigen Start has said why. *)
+  if String.equal pwd pwd2
+  then Os.Msg.msg ~level:`Msg ~onload:true [%i18n S.password_changed];
   Lwt.return (Eliom.Registration.Redirection Eliom.Service.reload_action)
 
 (* Preregister *)
