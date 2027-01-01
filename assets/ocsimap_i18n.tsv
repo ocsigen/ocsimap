@@ -47,6 +47,9 @@ account_of	Account of {{name}}	Compte de {{name}}
 zoom_in	Zoom in	Zoomer
 zoom_out	Zoom out	Dézoomer
 my_position	My position	Ma position
+rough_position	Your position is only known to within {{distance}}.	Votre position n’est connue qu’à {{distance}} près.
+replace_rough_position	Touch it in the itinerary to give an address instead.	Touchez-la dans l’itinéraire pour donner plutôt une adresse.
+position_awaited	Looking for your position…	Recherche de votre position…
 position_unavailable	Your position is not available.	Votre position n’est pas disponible.
 map_contributors	© the contributors of {{openstreetmap}}	© les contributeurs d’{{openstreetmap}}
 error_occurred	An error occurred.	Une erreur s’est produite.

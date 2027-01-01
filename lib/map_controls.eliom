@@ -1,13 +1,17 @@
+open%client Ocsimap_domain
 open%shared Eliom.Content.Html.F
 
 let%client locate () =
-  match%lwt Device_position.get () with
-  | Some position ->
-      Ocsimap_map.show_device position;
+  match%lwt Last_request.answer Device_position.get with
+  | Some (Some location) ->
+      Ocsimap_map.show_device location;
+      if Location.is_rough location
+      then Os.Msg.msg ~level:`Msg (Notation.rough_position location);
       Lwt.return_unit
-  | None ->
+  | Some None ->
       Os.Msg.msg ~level:`Err [%i18n S.position_unavailable];
       Lwt.return_unit
+  | None -> Lwt.return_unit
 
 let%shared zoom_button icon name levels =
   Control.icon_button icon name

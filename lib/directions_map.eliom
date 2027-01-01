@@ -1,15 +1,25 @@
 open%shared Ocsimap_domain
 open%client Eliom.Content.Html
 
-type%shared ends = Lonlat.t option * Lonlat.t option
+type%shared ends = Location.t option * Location.t option
+
+let%shared location stop = Option.map Location.exact (Stop.position stop)
+
+let%shared known_ends origin destination =
+  match location origin, location destination with
+  | (Some _, Some _) as ends -> Some ends
+  | None, _ | _, None -> None
 
 let%client locate origin destination =
   let locate stop =
-    match Stop.position stop with
-    | Some position -> Lwt.return_some position
+    match location stop with
+    | Some _ as location -> Lwt.return location
     | None -> Device_position.get ()
   in
   Lwt.both (locate origin) (locate destination)
+
+let%client positions (from, to_) =
+  Option.map Location.position from, Option.map Location.position to_
 
 (* The road between two positions, or the reason why there is none *)
 let%client find_routes ends profile =
@@ -85,7 +95,8 @@ let%client show_ends ~origin ~destination = function
 
 let%client start ~origin ~destination ends panel itinerary change =
   (* The page is active just before the map displays it. *)
-  let%lwt ends, () = Lwt.both ends (Lwt.pause ()) in
+  let%lwt () = Lwt.pause () in
+  let ends = positions ends in
   show_ends ~origin ~destination ends;
   let markers = List.map Marker.view (Marker.ends ~origin ~destination ends) in
   let answer =

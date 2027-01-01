@@ -6,6 +6,10 @@ val%shared decimal : float -> string
 (** With a single digit after the point. *)
 
 val%shared distance : Distance.t -> string
+
+val%shared rough_position : Location.t -> string
+(** A sentence: how well the position of the user is known. *)
+
 val%shared clock : Clock.t -> string
 val%shared weekday : Weekday.t -> string
 

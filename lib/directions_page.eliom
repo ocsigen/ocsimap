@@ -19,7 +19,10 @@ let%client public_endpoint stop position =
 
 let%client share ~origin ~destination ends profile =
   let%lwt from, to_ = ends in
-  match public_endpoint origin from, public_endpoint destination to_ with
+  match
+    ( public_endpoint origin (Option.map Location.position from)
+    , public_endpoint destination (Option.map Location.position to_) )
+  with
   | None, _ | _, None ->
       Os.Msg.msg ~level:`Err [%i18n S.position_unavailable];
       Lwt.return_unit
@@ -39,8 +42,9 @@ let%client share ~origin ~destination ends profile =
           )
   )
 
-let%shared summary itinerary =
+let%shared summary ends itinerary =
   match Itinerary.answer itinerary with
+  | Awaited when Option.is_none ends -> [%i18n S.position_awaited]
   | Awaited -> [%i18n S.routes_awaited]
   | Failed No_route -> [%i18n S.no_route]
   | Failed No_data -> [%i18n S.routes_unavailable]
@@ -74,6 +78,20 @@ let%shared stops request ~origin ~destination =
            }
         )
     ]
+
+let%shared rough_position ends =
+  let locations =
+    Option.fold ends ~none:[] ~some:(fun (from, to_) ->
+        List.filter_map Fun.id [from; to_]
+    )
+  in
+  let note location =
+    Row.note
+      (String.concat " "
+         [Notation.rough_position location; [%i18n S.replace_rough_position]]
+      )
+  in
+  F.div (List.map note (List.filter Location.is_rough locations))
 
 let%shared fastest itinerary mode =
   match Itinerary.compared itinerary mode with
@@ -191,7 +209,8 @@ let%shared share_button profile ~origin ~destination ends =
   in
   Control.button ~icon:Share [%i18n S.share_link] ~a:[D.a_onclick share]
 
-let%shared contents request ~origin ~destination ends itinerary change =
+let%shared contents
+    request ~origin ~destination ends known_ends itinerary change =
   let prefer =
     [%client
       ( fun profile ->
@@ -213,6 +232,9 @@ let%shared contents request ~origin ~destination ends itinerary change =
   in
   D.div
     [ reactive stops profile
+    ; F.div
+        ~a:[F.a_role ["status"]]
+        [reactive [%shared rough_position] known_ends]
     ; mode_choice itinerary profile prefer
     ; cycling_choice profile prefer
     ; reactive
@@ -238,12 +260,19 @@ let%shared make request ~origin ~destination =
     [%client
       (Directions_map.locate ~%origin ~%destination : Directions_map.ends Lwt.t)]
   in
-  let contents = contents request ~origin ~destination ends itinerary change in
+  let known_ends, set_known_ends =
+    Eliom.Shared.React.S.create (Directions_map.known_ends origin destination)
+  in
+  let contents =
+    contents request ~origin ~destination ends known_ends itinerary change
+  in
   ignore
     [%client
       ( Eliom.Client.Page_status.while_active (fun () ->
+            let%lwt ends = ~%ends in
+            ~%set_known_ends (Some ends);
             Directions_map.start ~origin:~%origin ~destination:~%destination
-              ~%ends ~%contents ~%itinerary ~%change
+              ends ~%contents ~%itinerary ~%change
         )
         : unit
       )];
@@ -253,7 +282,9 @@ let%shared make request ~origin ~destination =
       [ F.h1 [F.txt (Stop_view.name destination)]
       ; F.p
           ~a:[F.a_role ["status"]]
-          [R.txt (Eliom.Shared.React.S.map [%shared summary] itinerary)]
+          [ R.txt
+              (Eliom.Shared.React.S.l2 [%shared summary] known_ends itinerary)
+          ]
       ]
   in
   ( Panel.make Medium ~title:[%i18n S.itinerary] ~cap [contents]

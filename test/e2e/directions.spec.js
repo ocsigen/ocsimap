@@ -151,6 +151,28 @@ test("leaving the page forgets the position", async ({ page }) => {
   await expect(markers).toHaveCount(0);
 });
 
+test("a position that is not precise can be replaced", async ({
+  page,
+  context,
+}) => {
+  await context.setGeolocation({ ...louvre, accuracy: 5000 });
+  await open(page, toCluny);
+  await expect(
+    page.getByText("Votre position n’est connue qu’à 5 km près."),
+  ).toBeVisible();
+  await page.locator(".ocsimap-stops a").first().click();
+  await expect(page).toHaveTitle("D’où partez-vous ? · Ocsimap");
+});
+
+test("the page says that it waits for the position", async ({ page }) => {
+  // As long as the user does not answer the browser
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = () => {};
+  });
+  await open(page, toCluny);
+  await expect(summary(page)).toHaveText("Recherche de votre position…");
+});
+
 test("without a position, the user can choose another start", async ({
   page,
   context,
@@ -158,10 +180,10 @@ test("without a position, the user can choose another start", async ({
   await context.clearPermissions();
   await open(page, toCluny);
   const message = "Votre position n’est pas disponible.";
-  await expect(page.getByRole("status")).toHaveText(message);
+  await expect(page.getByText(message)).toBeVisible();
   await choose(mode(page, /À vélo/));
   await choose(mode(page, "Tranquille"));
-  await expect(page.getByRole("status")).toHaveText(message);
+  await expect(page.getByText(message)).toBeVisible();
   await raisePanel(page);
   await page.getByText("Envoyer le lien").click();
   await expect(page.locator("#os-msg")).toContainText(message);

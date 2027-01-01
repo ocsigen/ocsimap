@@ -13,6 +13,9 @@ let%shared distance distance =
       Printf.sprintf "%.0f\u{a0}km" kilometres
   | Kilometres kilometres -> decimal kilometres ^ "\u{a0}km"
 
+let%shared rough_position {Location.margin; _} =
+  [%i18n S.rough_position ~distance:(distance margin)]
+
 let%shared clock {Clock.hour; minute} =
   match Ocsimap_i18n.get_language () with
   | En -> Printf.sprintf "%d:%02d" hour minute
