@@ -1,0 +1,109 @@
+open%shared Ocsimap_domain
+open%client Eliom.Content.Html
+
+type%shared ends = Lonlat.t option * Lonlat.t option
+
+let%client locate origin destination =
+  let locate stop =
+    match Stop.position stop with
+    | Some position -> Lwt.return_some position
+    | None -> Device_position.get ()
+  in
+  Lwt.both (locate origin) (locate destination)
+
+(* The road between two positions, or the reason why there is none *)
+let%client find_routes ends profile =
+  match ends with
+  | Some origin, Some destination ->
+      Map_engine.find_routes profile ~origin ~destination
+  | None, _ | _, None -> Lwt.return (Itinerary.Failed No_position)
+
+(* Asks once for each answer: for the three modes together, then for what the
+   user prefers. *)
+let%client rec answer_all ?(asked = []) ends itinerary change =
+  let profiles =
+    List.filter
+      (fun profile -> not (List.mem profile asked))
+      (Itinerary.awaited (React.S.value itinerary))
+  in
+  let answer profile =
+    let%lwt answer = find_routes ends profile in
+    change (Itinerary.add profile answer);
+    Lwt.return_unit
+  in
+  let answer_next () =
+    let%lwt _ = Lwt_react.E.next (React.S.changes itinerary) in
+    (* A change must not make another one before it ends. *)
+    let%lwt () = Lwt.pause () in
+    answer_all ~asked:(profiles @ asked) ends itinerary change
+  in
+  Lwt.join (answer_next () :: List.map answer profiles)
+
+let%client route_markers change profile answer =
+  match answer with
+  | Itinerary.Awaited | Failed _ -> []
+  | Proposed ({selected; _} as proposals) ->
+      let mode = Route_profile.mode profile in
+      let choose rank element =
+        Manip.Ev.onclick element (fun _ ->
+            change (Itinerary.select_alternative rank);
+            true
+        )
+      in
+      let alternative rank proposal =
+        Option.map
+          (fun marker ->
+            let position, element = Marker.view marker in
+            choose rank element; position, element
+          )
+          (Marker.route Alternative_route mode proposal)
+      in
+      let selected =
+        Option.map Marker.view (Marker.route Route mode selected)
+      in
+      List.filter_map Fun.id
+        (List.mapi alternative (Selection.others proposals) @ [selected])
+
+let%client draw ends change (profile, answer) =
+  let routes =
+    match answer with
+    | Itinerary.Proposed proposals -> Some proposals
+    | Awaited | Failed _ -> None
+  in
+  Map_engine.show_routes routes;
+  Map_engine.set_markers (route_markers change profile answer @ ends)
+
+(* The positions that only the device knows were not in the subject of the
+   page. *)
+let%client show_ends ~origin ~destination = function
+  | Some from, Some to_ -> (
+    match Stop.position origin, Stop.position destination with
+    | Some _, Some _ -> ()
+    | None, _ | _, None -> Ocsimap_map.show_subject [from; to_]
+  )
+  | None, _ | _, None -> ()
+
+let%client start ~origin ~destination ends panel itinerary change =
+  (* The page is active just before the map displays it. *)
+  let%lwt ends, () = Lwt.both ends (Lwt.pause ()) in
+  show_ends ~origin ~destination ends;
+  let markers = List.map Marker.view (Marker.ends ~origin ~destination ends) in
+  let answer =
+    (* Comparing all the positions of the routes would take time. *)
+    React.S.map
+      ~eq:(fun (profile, answer) (new_profile, new_answer) ->
+        profile = new_profile && answer == new_answer
+      )
+      (fun itinerary -> Itinerary.(profile itinerary, answer itinerary))
+      itinerary
+  in
+  Eliom.Lib.Dom_reference.retain (To_dom.of_div panel)
+    ~keep:(React.S.map (draw markers change) answer);
+  answer_all ends itinerary change
+
+let%client touch change = function
+  | Map_engine.Tap (Alternative rank) ->
+      change (Itinerary.select_alternative rank);
+      Lwt.return_unit
+  | (Tap (Place _ | Ground _) | Long_press _) as touch ->
+      Ocsimap_container.open_touched touch

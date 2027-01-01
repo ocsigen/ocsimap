@@ -1,0 +1,26 @@
+.ocsimap-stops {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 12px 20px;
+
+  ol {
+    flex: 1;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  li + li { border-top: 1.5px solid var(--line); }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch);
+    padding: 0 14px;
+  }
+
+  small {
+    flex: none;
+    width: 34px;
+  }
+}

@@ -100,17 +100,33 @@ request_failed	This could not be loaded. Check your connection, then try again.	
 load_failed	The list could not be completed.	La liste n’a pas pu être complétée.
 retry	Try again	Réessayer
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
+itinerary	Itinerary	Itinéraire
 directions	Directions	Y aller
+stop_from	From	De
+stop_to	To	À
+swap	Swap	Inverser
 where_from	Where from?	D’où partez-vous ?
 touch_the_map	You can also touch the map.	Vous pouvez aussi toucher la carte.
 home	Home	Domicile
 work	Work	Travail
+travel_mode	Travel mode	Mode de déplacement
 walking	On foot	À pied
 cycling	By bike	À vélo
 driving	By car	En voiture
+cycling_style	Kind of bike ride	Type de trajet à vélo
 cycling_fast	Fast	Rapide
 cycling_balanced	Balanced	Équilibré
 cycling_quiet	Quiet	Tranquille
+route	Route	Trajet
 route_recommended	Recommended	Conseillé
 route_shortest	Shortest	Le plus court
 route_other	Other route	Autre trajet
+arrival	{{distance}} · arrival around {{time}}	{{distance}} · arrivée vers {{time}}
+routes_awaited	Looking for routes…	Recherche des trajets…
+no_route	No route goes there this way.	Aucun trajet n’y mène ainsi.
+routes_unavailable	The routes cannot be computed here.	Les trajets ne peuvent pas être calculés ici.
+share_link	Share the link	Envoyer le lien
+link_copied	Link copied	Lien copié
+link_not_copied	The link could not be copied.	Le lien n’a pas pu être copié.
+share_private_question	This link shows an address: {{stops}}. Share it anyway?	Ce lien révèle une adresse : {{stops}}. L’envoyer quand même ?
+cancel	Cancel	Annuler
