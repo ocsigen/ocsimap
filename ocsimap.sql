@@ -121,6 +121,16 @@ CREATE TABLE IF NOT EXISTS ocsimap.address (
 CREATE INDEX IF NOT EXISTS address_position
        ON ocsimap.address USING gist (position);
 
+-- The home and the work of the users, which only they can see.
+CREATE TABLE IF NOT EXISTS ocsimap.user_address (
+       userid bigint NOT NULL REFERENCES ocsigen_start.users ON DELETE CASCADE,
+       kind text NOT NULL CHECK (kind IN ('home', 'work')),
+       address text NOT NULL,
+       lon double precision NOT NULL,
+       lat double precision NOT NULL,
+       PRIMARY KEY (userid, kind)
+);
+
 -- A review by person and by place
 CREATE TABLE IF NOT EXISTS ocsimap.review (
        reviewid bigserial PRIMARY KEY,

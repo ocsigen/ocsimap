@@ -1,5 +1,5 @@
 -- Accounts of the browser tests. The password of all of them is "ocsimap".
--- Replayable.
+-- The first one has a home and a work. Replayable.
 
 \set ON_ERROR_STOP true
 
@@ -19,5 +19,14 @@ SELECT main_email, userid, true
 FROM ocsigen_start.users
 WHERE main_email LIKE '%@ocsimap.test'
 ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO ocsimap.user_address (userid, kind, address, lon, lat)
+SELECT userid, kind, address, lon, lat
+FROM ocsigen_start.users,
+     (VALUES ('home', '24 rue du Sommerard, 75005 Paris', 2.34498, 48.85021),
+             ('work', '10 rue de Rivoli, 75004 Paris', 2.35877, 48.85559))
+     AS anchor (kind, address, lon, lat)
+WHERE main_email = 'camille@ocsimap.test'
+ON CONFLICT (userid, kind) DO NOTHING;
 
 COMMIT;
