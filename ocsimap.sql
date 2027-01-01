@@ -161,6 +161,24 @@ CREATE TABLE IF NOT EXISTS ocsimap.review_photo (
 CREATE INDEX IF NOT EXISTS review_photo_reviewid
        ON ocsimap.review_photo (reviewid);
 
+-- The reviews that visitors ask a moderator to read
+CREATE TABLE IF NOT EXISTS ocsimap.review_report (
+       reportid bigserial PRIMARY KEY,
+       reviewid bigint NOT NULL REFERENCES ocsimap.review ON DELETE CASCADE,
+       userid bigint NOT NULL REFERENCES ocsigen_start.users ON DELETE CASCADE,
+       reason text NOT NULL,
+       date timestamptz NOT NULL DEFAULT now(),
+       UNIQUE (reviewid, userid)
+);
+
+CREATE INDEX IF NOT EXISTS review_report_userid
+       ON ocsimap.review_report (userid, date);
+
+-- The moderators
+INSERT INTO ocsigen_start.groups (name, description)
+VALUES ('admin', 'Decide what becomes of the reported reviews')
+ON CONFLICT (name) DO NOTHING;
+
 -- These two functions are not STRICT: PostgreSQL can then put their bodies in
 -- the queries, which makes searches several times faster.
 
@@ -265,7 +283,16 @@ SELECT userid,
                  FROM ocsimap.review
                  JOIN ocsimap.place USING (osm)
                  WHERE review.userid = users.userid
-                 ORDER BY review.date))) AS data
+                 ORDER BY review.date),
+         'reports',
+           ARRAY(SELECT jsonb_build_object(
+                          'openstreetmap', osm, 'name', place.name,
+                          'reason', reason, 'date', review_report.date)
+                 FROM ocsimap.review_report
+                 JOIN ocsimap.review USING (reviewid)
+                 JOIN ocsimap.place USING (osm)
+                 WHERE review_report.userid = users.userid
+                 ORDER BY review_report.date))) AS data
 FROM ocsigen_start.users;
 
 COMMIT;

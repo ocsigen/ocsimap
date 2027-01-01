@@ -96,6 +96,18 @@ let delete userid place =
           Lwt.return_some (id, files)
   )
 
+let delete_of_anybody id =
+  full_transaction_block (fun dbh ->
+      match%lwt
+        [%pgsql
+          dbh "SELECT osm FROM ocsimap.review WHERE reviewid = $id FOR UPDATE"]
+      with
+      | [] -> Lwt.return_none
+      | osm :: _ ->
+          let%lwt files = remove dbh id in
+          Lwt.return_some (Place_db.id osm, files)
+  )
+
 let photos place ~limit =
   let osm = Osm_id.to_string place in
   let limit = Int64.of_int limit in

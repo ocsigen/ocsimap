@@ -2,6 +2,20 @@
 
 open Ocsimap_domain
 
+val review :
+     Review.id
+     * int32
+     * string option
+     * int32 option
+     * Os.Types.User.id
+     * string
+     * string
+     * string option
+     * string option list option
+  -> Review.t
+(** From its identifier, its rating, its text, its age in days, its author
+    (identifier, names and picture) and the files of its photos. *)
+
 val find : Osm_id.t -> offset:int -> limit:int -> Review.t list Lwt.t
 (** The last one first. *)
 
@@ -24,6 +38,9 @@ val delete :
   Os.Types.User.id -> Osm_id.t -> (Review.id * string list) option Lwt.t
 (** The review that there was, if any, and the files of its photos, that nothing
     uses any more. *)
+
+val delete_of_anybody : Review.id -> (Osm_id.t * string list) option Lwt.t
+(** The same, for a moderator, with the place of the review. *)
 
 val photos : Osm_id.t -> limit:int -> Photo.t list Lwt.t
 (** Those of all the reviews, the last one first. *)
