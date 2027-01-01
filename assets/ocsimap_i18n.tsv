@@ -92,7 +92,7 @@ reviews	Reviews	Avis
 give_opinion	Give my opinion	Donner mon avis
 change_opinion	Change my review	Modifier mon avis
 sign_in_to_review	Sign in to give your opinion.	Connectez-vous pour donner votre avis.
-my_review_of	My review: {{place}}	Mon avis : {{place}}
+my_review_of	My review: {{place}}	Mon avis : {{place}}
 your_rating	Your rating	Votre note
 your_opinion	What you liked, a tip for the visit… (optional)	Ce qui vous a plu, un conseil pour la visite… (facultatif)
 review_signature	Your review will be public, signed {{name}}.	Votre avis sera public, signé {{name}}.
@@ -100,7 +100,7 @@ publish	Publish	Publier
 rating_missing	Choose a rating first.	Choisissez d’abord une note.
 too_many_reviews	You have published many reviews today. Come back tomorrow.	Vous avez publié beaucoup d’avis aujourd’hui. Revenez demain.
 delete_review	Delete my review	Supprimer mon avis
-delete_review_question	Delete your review? This is final.	Supprimer votre avis ? C’est définitif.
+delete_review_question	Delete your review? This is final.	Supprimer votre avis ? C’est définitif.
 no_review	No review yet.	Pas encore d’avis.
 today	today	aujourd’hui
 yesterday	yesterday	hier
@@ -124,7 +124,7 @@ directions	Directions	Y aller
 stop_from	From	De
 stop_to	To	À
 swap	Swap	Inverser
-where_from	Where from?	D’où partez-vous ?
+where_from	Where from?	D’où partez-vous ?
 touch_the_map	You can also touch the map.	Vous pouvez aussi toucher la carte.
 home	Home	Domicile
 work	Work	Travail
@@ -147,7 +147,7 @@ routes_unavailable	The routes cannot be computed here.	Les trajets ne peuvent pa
 share_link	Share the link	Envoyer le lien
 link_copied	Link copied	Lien copié
 link_not_copied	The link could not be copied.	Le lien n’a pas pu être copié.
-share_private_question	This link shows an address: {{stops}}. Share it anyway?	Ce lien révèle une adresse : {{stops}}. L’envoyer quand même ?
+share_private_question	This link shows an address: {{stops}}. Share it anyway?	Ce lien révèle une adresse : {{stops}}. L’envoyer quand même ?
 cancel	Cancel	Annuler
 my_places	My places	Mes lieux
 my_lists	My lists	Mes listes
@@ -158,10 +158,10 @@ empty_list	This list is empty. To add a place or an address, press “Save” on
 new_list	New list	Nouvelle liste
 change_list	Change the list	Modifier la liste
 list_name	Name of the list	Nom de la liste
-list_name_refused	Choose another name: this one is empty, or already that of a list.	Choisissez un autre nom : celui-ci est vide, ou déjà celui d’une liste.
+list_name_refused	Choose another name: this one is empty, or already that of a list.	Choisissez un autre nom : celui-ci est vide, ou déjà celui d’une liste.
 list_symbol	Symbol	Symbole
 list_colour	Colour	Couleur
-delete_list_question	Delete the list “{{name}}”? Its places will not be saved there any more.	Supprimer la liste « {{name}} » ? Ses lieux n’y seront plus enregistrés.
+delete_list_question	Delete the list “{{name}}”? Its places will not be saved there any more.	Supprimer la liste « {{name}} » ? Ses lieux n’y seront plus enregistrés.
 save	Save	Enregistrer
 change	Change	Modifier
 delete	Delete	Supprimer
@@ -186,8 +186,8 @@ save_in	Save in	Enregistrer dans
 sign_in_to_save	Sign in to save places and addresses.	Connectez-vous pour enregistrer des lieux et des adresses.
 my_addresses	My addresses	Mes adresses
 give_address	Give the address	Donner l’adresse
-where_do_you_live	Where do you live?	Où habitez-vous ?
-where_do_you_work	Where do you work?	Où travaillez-vous ?
+where_do_you_live	Where do you live?	Où habitez-vous ?
+where_do_you_work	Where do you work?	Où travaillez-vous ?
 language	Language	Langue
 language_name	English	Français
 theme	Theme	Thème
