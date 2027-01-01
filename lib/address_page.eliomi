@@ -2,6 +2,11 @@
 
 open%shared Ocsimap_domain
 
+val%shared links :
+  User_address.t list -> [> Html_types.li] Eliom.Content.Html.elt list
+(** To change these addresses, or to give those that are missing. For
+    {!Row.list}. *)
+
 val%shared make :
      User_address.kind
   -> User_address.t option

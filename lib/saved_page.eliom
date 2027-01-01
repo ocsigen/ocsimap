@@ -24,18 +24,6 @@ let%shared new_list () =
             fun _ -> Error_report.async (fun () -> List_form.create open_list)]
       ]
 
-let%shared address_row addresses kind =
-  let detail =
-    match User_address.find kind addresses with
-    | Some {address; _} -> address
-    | None -> [%i18n S.give_address]
-  in
-  Row.link
-    (Milestone.view Brand (Icon.of_address_kind kind))
-    ~title:[F.txt (Notation.address_kind kind)]
-    ~detail:[F.txt detail]
-    (Link.to_ Saved_services.address_service kind)
-
 let%shared saved_page () =
   let%lwt addresses, lists =
     Lwt.both (Stops.my_addresses ()) (Saved_lists.get ())
@@ -54,8 +42,7 @@ let%shared saved_page () =
   Lwt.return
     ( List.map Marker.user_address addresses @ places
     , Panel.make Medium ~title ~cap
-        [ Row.titled_list [%i18n S.my_addresses]
-            (List.map (address_row addresses) User_address.kinds)
+        [ Row.titled_list [%i18n S.my_addresses] (Address_page.links addresses)
         ; Row.titled_list [%i18n S.my_lists] (List.map list_row lists)
         ; Control.row [new_list ()]
         ]

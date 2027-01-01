@@ -1,6 +1,20 @@
 open%shared Ocsimap_domain
 open%shared Eliom.Content.Html
 
+let%shared link addresses kind =
+  let detail =
+    match User_address.find kind addresses with
+    | Some {address; _} -> address
+    | None -> [%i18n S.give_address]
+  in
+  Row.link
+    (Milestone.view Brand (Icon.of_address_kind kind))
+    ~title:[F.txt (Notation.address_kind kind)]
+    ~detail:[F.txt detail]
+    (Link.to_ Saved_services.address_service kind)
+
+let%shared links addresses = List.map (link addresses) User_address.kinds
+
 let%shared question = function
   | User_address.Home -> [%i18n S.where_do_you_live]
   | Work -> [%i18n S.where_do_you_work]

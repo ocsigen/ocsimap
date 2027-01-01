@@ -56,6 +56,14 @@ test("the theme and the travel mode are remembered", async ({ page }, {
   await expect(page.getByRole("radio", { name: "À pied" })).toBeChecked();
 });
 
+test("the settings lead to the addresses", async ({ page }) => {
+  await signIn(page, "louise");
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  await open(page, "/settings");
+  await page.getByRole("link", { name: /^Domicile 24 rue/ }).click();
+  await expect(page).toHaveTitle("Où habitez-vous ? · Ocsimap");
+});
+
 test("change the language", async ({ page }) => {
   await signIn(page, "nadia");
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);

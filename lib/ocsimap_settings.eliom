@@ -217,13 +217,15 @@ let%shared connection () =
     ]
 
 let%shared settings_content () =
-  let%lwt preferences, email_addresses =
-    Lwt.both (User_preferences.get ()) (email_addresses ())
+  let%lwt preferences, (addresses, email_addresses) =
+    Lwt.both (User_preferences.get ())
+      (Lwt.both (Stops.my_addresses ()) (email_addresses ()))
   in
   Lwt.return
     [ language ()
     ; theme preferences
     ; mode preferences
+    ; section [%i18n S.my_addresses] [Row.list (Address_page.links addresses)]
     ; profile ()
     ; email_addresses
     ; data ()
