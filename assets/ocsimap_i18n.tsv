@@ -199,3 +199,7 @@ add	Add	Ajouter
 my_data	My data	Mes données
 export_data	Download my data	Télécharger mes données
 connection	Connection	Connexion
+photos	Photos	Photos
+photo_by	Photo by {{name}}	Photo de {{name}}
+previous_photo	Previous photo	Photo précédente
+next_photo	Next photo	Photo suivante

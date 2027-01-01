@@ -66,6 +66,7 @@ let%shared place_page
   in
   Panel.make Medium ~title:name ~cap
     [ Control.row [directions (Place id); Save_button.make id save_state]
+    ; Photo_gallery.make reviews.photos
     ; facts ~now place details
     ; Review_list.make reviews ~is_wanted
     ]
