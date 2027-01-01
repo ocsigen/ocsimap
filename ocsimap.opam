@@ -5,6 +5,7 @@ synopsis: "ocsimap"
 
 depends: [
   "ocaml" {>= "5.5"}
+  "cartography"
   "eliom" {>= "13.0.0" & < "14.0.0"}
   "ocsipersist-pgsql-config" {>= "3.1" & < "4.0"}
   "ocsigen-ppx-rpc" {>= "2.0" & < "3.0"}

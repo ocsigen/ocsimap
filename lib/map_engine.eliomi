@@ -1,0 +1,67 @@
+(** The engine of the map, [Cartography.Map_view], in the vocabulary of the
+    application. It is for the whole life of the client program: the other
+    functions wait until the map is ready, and are called in order.
+
+    Only this module and {!Map_value} know the engine. *)
+
+open%shared Ocsimap_domain
+
+type%shared target =
+  | Place of {id : Osm_id.t; at : Lonlat.t}
+      (** The map also names places that {!Place_page} does not know. *)
+  | Alternative of int  (** Its rank, from 0. *)
+  | Ground of Lonlat.t
+
+type%shared touch =
+  | Tap of target
+  | Long_press of Lonlat.t  (** Or the right button of a mouse. *)
+
+val%client start :
+     Html_types.div Eliom.Content.Html.elt
+  -> Camera.t
+  -> on_view:(Camera.t -> Bounds.t -> unit)
+  -> on_touch:(touch -> unit)
+  -> unit
+(** Puts the map in this element, and tells the user if it cannot be shown. Must
+    be called once. [on_view] is called when the map stops moving. *)
+
+val%client with_view : (Camera.t -> Bounds.t -> unit) -> unit
+(** Says what the map shows. *)
+
+val%client fly_to : ?zoom:float -> Lonlat.t -> unit
+(** The zoom does not change by default. *)
+
+val%client approach : zoom:float -> Lonlat.t -> unit
+(** Goes there, with this zoom if it is less now. *)
+
+val%client fit : Lonlat.t list -> unit
+(** Shows all these positions. *)
+
+val%client zoom_by : float -> unit
+(** By this number of levels, negative to see more. *)
+
+type%client covered = {left : int; bottom : int}
+(** What the page covers, in pixels from the sides of the window. *)
+
+val%client set_covered : covered -> unit
+(** The other functions work in what remains visible. *)
+
+val%client set_markers :
+  (Lonlat.t * Html_types.div Eliom.Content.Html.elt) list -> unit
+(** Elements that stand on their position, by the middle of their bottom edge.
+    They replace the former ones. *)
+
+val%client add_markers :
+  (Lonlat.t * Html_types.div Eliom.Content.Html.elt) list -> unit
+(** They do not replace the former ones. *)
+
+val%client find_routes :
+     Route_profile.t
+  -> origin:Lonlat.t
+  -> destination:Lonlat.t
+  -> Itinerary.answer Lwt.t
+(** Computed in the browser. Cancelling it only cancels this search. *)
+
+val%client show_routes : Proposal.t Selection.t option -> unit
+(** Draws the selected route over the others, which are the alternatives of
+    {!type-target}, in this order. *)

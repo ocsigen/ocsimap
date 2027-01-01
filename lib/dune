@@ -20,6 +20,8 @@
    ocsigen-start
    --libraries
    ocsimap.domain
+   --client-libraries
+   cartography
    --server-libraries
    ocsipersist-pgsql,ocsipersist-pgsql.settings
    --server-preprocess
@@ -123,6 +125,7 @@
    eliom.client
    js_of_ocaml
    js_of_ocaml-lwt
+   cartography
    ocsimap.domain
    ocsigen-start.client))
  (dynamic_include ../dune.client))
