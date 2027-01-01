@@ -6,6 +6,7 @@ let () =
     ; Test_weekday.suite
     ; Test_opening.suite
     ; Test_person.suite
+    ; Test_picture_format.suite
     ; Test_saved_list.suite
     ; Test_suggestion.suite
     ; Test_website.suite

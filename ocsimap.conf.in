@@ -10,6 +10,9 @@
     <logdir>%%LOGDIR%%</logdir>
     <charset>utf-8</charset>
     <uploaddir>/tmp</uploaddir> <!-- Customize this -->
+    <!-- The pictures that telephones take -->
+    <maxuploadfilesize>20MB</maxuploadfilesize>
+    <maxrequestbodysize>21MB</maxrequestbodysize>
     <!-- The absolute links take the host name of the request. In production,
          behind a reverse proxy or when the application sends links by
          email, as the activation links of Ocsigen Start, add
@@ -65,6 +68,7 @@
       <eliommodule findlib-package="%%PROJECT_NAME%%">
         <app name="%%APPNAME%%" css="%%CSSNAME%%" %%WASMATTR%% />
         <avatars dir="%%FILESDIR%%/avatars" />
+        <photos dir="%%FILESDIR%%/photos" />
         <os-db
           host="%%DB_HOST%%"
           port="%%DB_PORT%%"

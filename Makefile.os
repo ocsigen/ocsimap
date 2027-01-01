@@ -28,7 +28,8 @@ endif
 .PHONY: all css byte opt
 
 DIST_DIRS          := $(ETCDIR) $(DATADIR) $(LOGDIR) \
-                      $(FILESDIR)/avatars/tmp $(ELIOMSTATICDIR) \
+                      $(FILESDIR)/avatars/tmp $(FILESDIR)/photos \
+                      $(ELIOMSTATICDIR) \
                       $(shell dirname $(CMDPIPE))
 JS_PREFIX          := $(TEST_PREFIX)$(ELIOMSTATICDIR)/$(PROJECT_NAME)
 

@@ -23,6 +23,9 @@ let wasm_name = ref ""
 (* The name of the avatar directory. *)
 let avatar_dir = ref []
 
+(* The directory of the photos of the reviews. *)
+let photo_dir = ref ""
+
 (* Database configuration. *)
 
 let os_db_host = ref None
@@ -56,6 +59,14 @@ let avatars =
   in
   element ~name:"avatars" ~obligatory:true ~attributes ()
 
+(* Configuration of the photos of the reviews *)
+let photos =
+  let open Ocsigen.Extensions.Configuration in
+  let attributes =
+    [attribute ~name:"dir" ~obligatory:true (fun h -> photo_dir := h)]
+  in
+  element ~name:"photos" ~obligatory:true ~attributes ()
+
 (* Database configuration *)
 let os_db =
   let open Ocsigen.Extensions.Configuration in
@@ -81,4 +92,4 @@ let os_db =
 
 let _ =
   if Ocsigen.Config.has_configuration_file ()
-  then Eliom.Config.parse_config [app; avatars; os_db]
+  then Eliom.Config.parse_config [app; avatars; photos; os_db]

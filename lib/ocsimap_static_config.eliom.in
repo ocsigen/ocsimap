@@ -10,6 +10,10 @@ let%server set_static_config () =
     Ocsigen.Config.set_debugmode true;
     Ocsigen.Config.set_logdir "local/var/log/ocsimap";
     Ocsigen.Config.set_uploaddir (Some "/tmp");
+    (* The pictures that telephones take *)
+    Ocsigen.Config.set_maxuploadfilesize (Some 20_000_000L);
+    Ocsigen.Config.set_maxrequestbodysize (Some 21_000_000L);
+    Ocsimap_config.photo_dir := "local/var/www/ocsimap/photos";
     (* The absolute links take the host name of the request. In production,
        behind a reverse proxy or when the application sends links by email,
        as the activation links of Ocsigen Start, call

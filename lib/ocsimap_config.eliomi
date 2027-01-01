@@ -5,6 +5,7 @@ val app_name : string ref
 val css_name : string ref
 val wasm_name : string ref
 val avatar_dir : string list ref
+val photo_dir : string ref
 val os_db_host : string option ref
 val os_db_port : int option ref
 val os_db_user : string option ref
@@ -13,4 +14,5 @@ val os_db_database : string option ref
 val os_db_unix_domain_socket_dir : string option ref
 val app : Ocsigen.Extensions.Configuration.element
 val avatars : Ocsigen.Extensions.Configuration.element
+val photos : Ocsigen.Extensions.Configuration.element
 val os_db : Ocsigen.Extensions.Configuration.element
