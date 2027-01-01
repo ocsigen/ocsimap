@@ -12,9 +12,6 @@ set_as_main_email	{{{capitalize?S||s}}}et as main email	{{{capitalize?D||d}}}éf
 validated	{{{capitalize?V||v}}}alidated	{{{capitalize?V||v}}}alidé{{{f?e||}}}
 waiting_confirmation	{{{capitalize?W||w}}}aiting for confirmation	{{{capitalize?E||e}}}n attente de confirmation
 main_email	{{{capitalize?M||m}}}ain email	{{{capitalize?E||e}}}-mail principal
-change_password	{{{capitalize?C||c}}}hange your password:	{{{capitalize?C||c}}}hanger votre mot de passe :
-link_new_email	Link a new email to your account:	Ajouter une adresse e-mail à votre compte :
-currently_registered_emails	Currently registered emails:	E-mails actuellement enregistrés :
 settings	{{{capitalize?S||s}}}ettings	{{{capitalize?P||p}}}aramètres
 error	{{{capitalize?E||e}}}rror	{{{capitalize?E||e}}}rreur
 passwords_do_not_match	Passwords do not match	Les mots de passe ne correspondent pas
@@ -33,15 +30,13 @@ email_address	Email address	Adresse e-mail
 your_first_name	Your first name	Votre prénom
 your_last_name	Your last name	Votre nom
 submit	{{{capitalize?S||s}}}ubmit	{{{capitalize?E||e}}}nvoyer
-see_help_again_from_beginning	See help again from beginning	Revoir l’aide depuis le début
 take_time_enter_name_password	Enter your name and choose a password.	Indiquez votre nom et choisissez un mot de passe.
 wrong_data_fix	Wrong data. Please fix.	Données incorrectes. Veuillez corriger.
 send	{{{capitalize?S||s}}}end	{{{capitalize?E||e}}}nvoyer
 recover_password	{{{capitalize?R||r}}}ecover password	{{{capitalize?R||r}}}écupérer le mot de passe
 welcome	{{{capitalize?W||w}}}elcome!	{{{capitalize?B||b}}}ienvenue !
 log_in_to_see_page	{{{capitalize?L||l}}}og in to see this page.	{{{capitalize?C||c}}}onnectez-vous pour voir cette page.
-change_profile_picture	Change profile picture	Changer votre photo de profil.
-change_language	Change language	Changer la langue
+change_profile_picture	Change my picture	Changer ma photo
 disconnect_all	Logout on all my devices	Me déconnecter sur tous mes appareils
 page_not_found	This page does not exist.	Cette page n’existe pas.
 map	Map	Carte
@@ -165,3 +160,16 @@ my_addresses	My addresses	Mes adresses
 give_address	Give the address	Donner l’adresse
 where_do_you_live	Where do you live?	Où habitez-vous ?
 where_do_you_work	Where do you work?	Où travaillez-vous ?
+language	Language	Langue
+language_name	English	Français
+theme	Theme	Thème
+theme_of_system	Automatic	Automatique
+light	Light	Clair
+dark	Dark	Sombre
+usual_travel_mode	Usual travel mode	Mode de déplacement habituel
+my_profile	My profile	Mon profil
+new_password	New password	Nouveau mot de passe
+change_password	Change the password	Changer le mot de passe
+my_emails	My email addresses	Mes adresses e-mail
+add	Add	Ajouter
+connection	Connection	Connexion

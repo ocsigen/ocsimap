@@ -6,6 +6,33 @@
   padding: 18px 20px;
 
   a { text-decoration: underline; }
+
+  /* Settings */
+  section {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding-bottom: 14px;
+
+    form,
+    .ocsimap-choice { width: 100%; }
+  }
+
+  .ocsimap-choice { margin: 0; }
+}
+
+.os-emails li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.os-settings-email { font-weight: 600; }
+
+.os-settings-label {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
 }
 
 img.ocsimap-avatar { object-fit: cover; }

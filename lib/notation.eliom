@@ -94,3 +94,8 @@ let%shared tint = function
 let%shared address_kind = function
   | User_address.Home -> [%i18n S.home]
   | Work -> [%i18n S.work]
+
+let%shared theme = function
+  | Preferences.System -> [%i18n S.theme_of_system]
+  | Light -> [%i18n S.light]
+  | Dark -> [%i18n S.dark]
