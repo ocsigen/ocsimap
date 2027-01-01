@@ -29,11 +29,6 @@ let%shared rows_and_markers ~near places =
 let%client is_displayed element =
   Js.to_bool (Dom_html.document##contains (To_dom.of_node element))
 
-let%client load_failed _ ~retry =
-  [ Row.note [%i18n S.load_failed]
-  ; Control.button [%i18n S.retry] ~a:[F.a_onclick (fun _ -> retry ())]
-  ]
-
 (* The list of the places and their markers. It shows by itself the markers of
    the places that it adds. *)
 let%shared place_list category bounds places =
@@ -56,12 +51,7 @@ let%shared place_list category bounds places =
         : unit -> bool Lwt.t
       )]
   in
-  Ot.Infinite_scroll.bind_raw ~container:list load
-    ~fail:
-      [%client
-        ( load_failed
-          : exn -> retry:(unit -> unit) -> Html_types.div_content elt list
-        )];
+  Scrolling.load_more ~container:list load;
   F.div [list], markers
 
 let%shared count_text count =
