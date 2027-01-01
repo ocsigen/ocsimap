@@ -13,7 +13,7 @@ type%shared t =
   ; shape : shape
   ; label : label
   ; emphasis : emphasis
-  ; page : Osm_id.t option
+  ; page : Spot.t option
   ; row : Html_types.li D.elt option
   }
 
@@ -39,12 +39,18 @@ let%shared of_place
 let%shared place ?row ({Place.id; name; rating; _} as place) =
   let rating = Option.map Rating_view.spoken rating in
   let label = Spoken (String.concat ", " (name :: Option.to_list rating)) in
-  of_place place ?row ~label ~page:id
+  of_place place ?row ~label ~page:(Place id)
 
-let%shared saved_place {Saved_list.symbol; tint; _} {Place.id; name; position; _}
-    =
-  milestone ~label:(Spoken name) ~page:id (User tint) (Icon.of_symbol symbol)
-    position
+let%shared point ?row ({Point.position; _} as point) =
+  milestone ?row
+    ~label:(Spoken (Point.title point))
+    ~page:(Point position) Brand Map_pin position
+
+let%shared saved {Saved_list.symbol; tint; _} item =
+  let (Saved_list.Place {position; _} | Point {position; _}) = item in
+  milestone
+    ~label:(Spoken (Saved_list.title item))
+    ~page:(Saved_list.spot item) (User tint) (Icon.of_symbol symbol) position
 
 let%shared user_address {User_address.kind; position; _} =
   milestone
@@ -55,6 +61,11 @@ let%shared user_address {User_address.kind; position; _} =
 
 let%shared selected_place ({Place.name; _} as place) =
   of_place place ~label:(Shown name) ~emphasis:Selected
+
+let%shared selected_point {Point.position; _} =
+  milestone
+    ~label:(Spoken [%i18n S.marker])
+    ~emphasis:Selected Brand Map_pin position
 
 let%shared origin stop position =
   { position
@@ -109,6 +120,10 @@ let%client point_together a b =
   in
   point_from a b; point_from b a
 
+let%client page_link = function
+  | Spot.Place id -> Link.to_ Place_services.place_service id
+  | Point position -> Link.to_ Place_services.point_service position
+
 let%client view ({position; label; emphasis; page; row; _} as marker) =
   let contents = [drawing marker; label_view label] in
   let classes =
@@ -119,10 +134,8 @@ let%client view ({position; label; emphasis; page; row; _} as marker) =
   let element =
     match page with
     | None -> D.div ~a:[D.a_class classes] contents
-    | Some id ->
-        D.div
-          ~a:[D.a_class classes]
-          [Link.make contents (Link.to_ Place_services.place_service id)]
+    | Some spot ->
+        D.div ~a:[D.a_class classes] [Link.make contents (page_link spot)]
   in
   Option.iter (point_together element) row;
   position, element

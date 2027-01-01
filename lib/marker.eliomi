@@ -18,7 +18,7 @@ type%shared t = private
   ; shape : shape
   ; label : label
   ; emphasis : emphasis
-  ; page : Osm_id.t option
+  ; page : Spot.t option
   ; row : Html_types.li Eliom.Content.Html.D.elt option
   }
 (** Data: the client program draws it. *)
@@ -26,7 +26,7 @@ type%shared t = private
 val%shared milestone :
      ?number:string
   -> ?emphasis:emphasis
-  -> ?page:Osm_id.t
+  -> ?page:Spot.t
   -> ?row:Html_types.li Eliom.Content.Html.D.elt
   -> label:label
   -> Colour.t
@@ -34,21 +34,27 @@ val%shared milestone :
   -> Lonlat.t
   -> t
 (** A milestone that stands on this position. By default, it has no number on
-    its stone, and an [Ordinary] size. It leads to the [page] of this place, if
-    any. [row] shows the same thing in a list: the mouse over one of them points
-    at the other. *)
+    its stone, and an [Ordinary] size. It leads to this [page], if any. [row]
+    shows the same thing in a list: the mouse over one of them points at the
+    other. *)
 
 val%shared place : ?row:Html_types.li Eliom.Content.Html.D.elt -> Place.t -> t
 (** With its rating. It leads to the page of the place. *)
 
-val%shared saved_place : Saved_list.look -> Place.t -> t
-(** With the look of a list where it is. It leads to the page of the place. *)
+val%shared point : ?row:Html_types.li Eliom.Content.Html.D.elt -> Point.t -> t
+(** It leads to the page of the point. *)
+
+val%shared saved : Saved_list.look -> Saved_list.item -> t
+(** With the look of a list where it is. It leads to its page. *)
 
 val%shared user_address : User_address.t -> t
 (** With the name of its kind. *)
 
 val%shared selected_place : Place.t -> t
 (** The place shown by the page, with its name. *)
+
+val%shared selected_point : Point.t -> t
+(** The point shown by the page. *)
 
 val%shared ends :
      origin:Stop.t

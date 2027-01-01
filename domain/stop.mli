@@ -2,7 +2,7 @@
 
 type t =
   | Place of Place.t
-  | Point of {position : Lonlat.t; address : string option}
+  | Point of Point.t
   | Mine of User_address.t  (** Of the user connected. *)
   | Here  (** Where the device is. *)
 [@@deriving json]

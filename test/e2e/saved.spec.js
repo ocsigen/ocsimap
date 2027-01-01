@@ -1,7 +1,14 @@
 // The places that a user saves: lists and addresses.
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { open, signInHere, openPopup, signIn, touchMap } = require("./helpers");
+const {
+  open,
+  signInHere,
+  openPopup,
+  signIn,
+  touchMap,
+  raisePanel,
+} = require("./helpers");
 
 const cluny = "/place/w56640163";
 
@@ -76,6 +83,40 @@ test("take a place out of a list", async ({ page }, { project }) => {
     await expect(page.locator(".ocsimap-marker")).toHaveCount(count);
   }
 
+  await page.getByRole("button", { name: "Supprimer" }).click();
+  await popup.getByRole("button", { name: "Supprimer" }).click();
+  await expect(page).toHaveTitle("Mes lieux · Ocsimap");
+});
+
+test("save an address", async ({ page }, { project }) => {
+  const name = `Adresses ${Date.now()}`;
+  const popup = page.locator(".ot-popup");
+
+  // More decimals than the address of the page of this point
+  await open(page, "/point/48.8506551,2.3437449");
+  await openPopup(page, page.getByRole("button", { name: "Enregistrer" }));
+  await signInHere(page, project.name);
+  await expect(popup.last()).toContainText("Enregistrer dans");
+  await popup.getByRole("button", { name: "Nouvelle liste" }).click();
+  await popup.getByPlaceholder("Nom de la liste").fill(name);
+  await popup.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByRole("button", { name: "Enregistré" })).toBeVisible();
+
+  await open(page, "/saved");
+  await raisePanel(page);
+  await page.getByRole("link", { name }).click();
+  await expect(page).toHaveTitle(`${name} · Ocsimap`);
+  await expect(page.locator(".ocsimap-marker")).toHaveCount(1);
+  const list = new URL(page.url()).pathname;
+  await page
+    .locator(".ocsimap-panel")
+    .getByRole("link", { name: /Sommerard/ })
+    .click();
+  await page.waitForURL(/\/point\//);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Enregistré" })).toBeVisible();
+
+  await open(page, list);
   await page.getByRole("button", { name: "Supprimer" }).click();
   await popup.getByRole("button", { name: "Supprimer" }).click();
   await expect(page).toHaveTitle("Mes lieux · Ocsimap");

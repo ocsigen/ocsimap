@@ -1,16 +1,18 @@
 open%shared Ocsimap_domain
 open%shared Eliom.Content.Html
 
-let%shared count places =
-  let n = List.length places in
+let%shared count items =
+  let n = List.length items in
   [%i18n S.places_count ~n ~many:(Notation.is_many n)]
 
-let%shared list_row {Saved_list.id; look = {name; symbol; tint}; places} =
-  let names = List.map (fun {Place.name; _} -> name) places in
+let%shared list_row {Saved_list.id; look = {name; symbol; tint}; items} =
   Row.link
     (Milestone.view (User tint) (Icon.of_symbol symbol))
     ~title:[F.txt name]
-    ~detail:[F.txt (String.concat " · " (count places :: names))]
+    ~detail:
+      [ F.txt
+          (String.concat " · " (count items :: List.map Saved_list.title items))
+      ]
     (Link.to_ Saved_services.list_service id)
 
 let%client open_list id =
@@ -34,13 +36,13 @@ let%shared saved_page () =
       ~back:(Link.to_ Os.Services.main_service ())
       [F.h1 [F.txt title]]
   in
-  let places =
+  let saved =
     List.map
-      (fun (look, place) -> Marker.saved_place look place)
+      (fun (look, item) -> Marker.saved look item)
       (Saved_list.marked lists)
   in
   Lwt.return
-    ( List.map Marker.user_address addresses @ places
+    ( List.map Marker.user_address addresses @ saved
     , Panel.make Medium ~title ~cap
         [ Row.titled_list [%i18n S.my_addresses] (Address_page.links addresses)
         ; Row.titled_list [%i18n S.my_lists] (List.map list_row lists)
@@ -65,22 +67,21 @@ let%client change ({Saved_list.id; _} as list) () =
         ~service:Saved_services.list_service id ()
   )
 
-let%shared list_page ({Saved_list.look = {name; tint; _}; places; _} as list) =
+let%shared row_and_marker = function
+  | Saved_list.Place place ->
+      let row = Place_row.make place in
+      row, Marker.place ~row place
+  | Point point ->
+      let row = Place_row.point point in
+      row, Marker.point ~row point
+
+let%shared list_page ({Saved_list.look = {name; tint; _}; items; _} as list) =
   let cap =
     Cap.titled (User tint)
       ~back:(Link.to_ Saved_services.saved_service ())
-      [F.h1 [F.txt name]; F.p [F.txt (count places)]]
+      [F.h1 [F.txt name]; F.p [F.txt (count items)]]
   in
-  let rows, markers =
-    List.split
-      (List.map
-         (fun place ->
-           let row = Place_row.make place in
-           row, Marker.place ~row place
-         )
-         places
-      )
-  in
+  let rows, markers = List.split (List.map row_and_marker items) in
   let contents =
     match rows with
     | [] -> Row.note [%i18n S.empty_list]

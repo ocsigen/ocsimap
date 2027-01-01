@@ -12,6 +12,7 @@ let () =
     ; Test_website.suite
     ; Test_distance.suite
     ; Test_location.suite
+    ; Test_lonlat.suite
     ; Test_duration.suite
     ; Test_elapsed.suite
     ; Test_endpoint.suite

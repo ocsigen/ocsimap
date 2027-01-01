@@ -21,11 +21,11 @@ val find_in :
   -> Place.t list Lwt.t
 (** The nearest first. *)
 
-val saved_by : Os.Types.User.id -> (Saved_list.id * Place.t) list Lwt.t
-(** What the lists of a user contain, the last one saved first. *)
-
-val address_at : Lonlat.t -> string option Lwt.t
-(** The nearest address, less than 200 metres away. *)
+val saved_by :
+     Os.Types.User.id
+  -> (Saved_list.id * CalendarLib.Calendar.t * Place.t) list Lwt.t
+(** The places of the lists of a user, with the time when they have been saved,
+    the last one first. *)
 
 val id : string -> Osm_id.t
 val category : string -> Category.t

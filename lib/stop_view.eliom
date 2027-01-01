@@ -2,8 +2,7 @@ open%shared Ocsimap_domain
 
 let%shared name = function
   | Stop.Place {name; _} -> name
-  | Point {address = Some address; _} -> address
-  | Point {address = None; position} -> Lonlat.to_string position
+  | Point point -> Point.title point
   | Mine {kind; _} -> Notation.address_kind kind
   | Here -> [%i18n S.my_position]
 

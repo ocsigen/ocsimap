@@ -17,6 +17,10 @@ val to_string : t -> string
 val of_string : string -> t option
 (** [None] unless it is valid. *)
 
+val rounded : t -> t
+(** To about one metre, as {!to_string} writes it: the database knows a point of
+    the map by this position. *)
+
 val radians : float -> float
 (** From degrees. *)
 

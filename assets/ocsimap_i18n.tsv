@@ -154,7 +154,7 @@ my_lists	My lists	Mes listes
 favourites	Favourites	Favoris
 to_visit	To visit	À visiter
 places_count	{{n %d}} place{{{many?s||}}}	{{n %d}} lieu{{{many?x||}}}
-empty_list	This list is empty. To add a place, save it from its page.	Cette liste est vide. Pour y ajouter un lieu, enregistrez-le depuis sa fiche.
+empty_list	This list is empty. To add a place or an address, press “Save” on its page.	Cette liste est vide. Pour y ajouter un lieu ou une adresse, touchez « Enregistrer » sur sa fiche.
 new_list	New list	Nouvelle liste
 change_list	Change the list	Modifier la liste
 list_name	Name of the list	Nom de la liste
@@ -179,7 +179,7 @@ violet	Violet	Violet
 pink	Pink	Rose
 saved	Saved	Enregistré
 save_in	Save in	Enregistrer dans
-sign_in_to_save	Sign in to save places.	Connectez-vous pour enregistrer des lieux.
+sign_in_to_save	Sign in to save places and addresses.	Connectez-vous pour enregistrer des lieux et des adresses.
 my_addresses	My addresses	Mes adresses
 give_address	Give the address	Donner l’adresse
 where_do_you_live	Where do you live?	Où habitez-vous ?

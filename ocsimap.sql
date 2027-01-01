@@ -216,7 +216,7 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
    ORDER BY ocsimap.distance(a.position, place) LIMIT 1
 $$;
 
--- The lists of places of the users
+-- The lists of the users: places, and points of the map
 CREATE TABLE IF NOT EXISTS ocsimap.list (
        listid bigserial PRIMARY KEY,
        userid bigint NOT NULL REFERENCES ocsigen_start.users ON DELETE CASCADE,
@@ -231,6 +231,14 @@ CREATE TABLE IF NOT EXISTS ocsimap.list_item (
        osm text NOT NULL REFERENCES ocsimap.place,
        date timestamptz NOT NULL DEFAULT now(),
        PRIMARY KEY (listid, osm)
+);
+
+CREATE TABLE IF NOT EXISTS ocsimap.list_point (
+       listid bigint NOT NULL REFERENCES ocsimap.list ON DELETE CASCADE,
+       lon double precision NOT NULL,
+       lat double precision NOT NULL,
+       date timestamptz NOT NULL DEFAULT now(),
+       PRIMARY KEY (listid, lon, lat)
 );
 
 -- All that the application knows of its users, for those who want their data
@@ -267,7 +275,13 @@ SELECT userid,
                                   FROM ocsimap.list_item
                                   JOIN ocsimap.place USING (osm)
                                   WHERE list_item.listid = list.listid
-                                  ORDER BY list_item.date))
+                                  ORDER BY list_item.date),
+                          'points',
+                            ARRAY(SELECT jsonb_build_object(
+                                           'longitude', lon, 'latitude', lat)
+                                  FROM ocsimap.list_point
+                                  WHERE list_point.listid = list.listid
+                                  ORDER BY list_point.date))
                  FROM ocsimap.list
                  WHERE list.userid = users.userid
                  ORDER BY listid),

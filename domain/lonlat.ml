@@ -9,7 +9,15 @@ let compare a b =
   | order -> order
 
 let equal a b = compare a b = 0
-let to_string {lon; lat} = Printf.sprintf "%.5f,%.5f" lat lon
+
+let rounded {lon; lat} =
+  let round degrees = Float.round (degrees *. 1e5) /. 1e5 in
+  {lon = round lon; lat = round lat}
+
+(* [%.5f] alone would round 2.277685 the other way. *)
+let to_string position =
+  let {lon; lat} = rounded position in
+  Printf.sprintf "%.5f,%.5f" lat lon
 
 let of_string string =
   match List.map float_of_string_opt (String.split_on_char ',' string) with

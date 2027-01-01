@@ -12,8 +12,8 @@ let%rpc find (endpoint : Endpoint.t) : Stop.t option Lwt.t =
       let%lwt place = Place_db.find id in
       Lwt.return (Option.map (fun (place, _) -> Stop.Place place) place)
   | Point position ->
-      let%lwt address = Place_db.address_at position in
-      Lwt.return_some (Stop.Point {position; address})
+      let%lwt point = Point_db.find position in
+      Lwt.return_some (Stop.Point point)
   | Mine kind ->
       let%lwt addresses = my_addresses () in
       Lwt.return

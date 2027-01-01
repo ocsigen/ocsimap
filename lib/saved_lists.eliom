@@ -29,8 +29,8 @@ let%rpc change myid (id : Saved_list.id) (look : Saved_list.look) : bool Lwt.t =
 let%rpc delete myid (id : Saved_list.id) : unit Lwt.t =
   Saved_list_db.delete myid id
 
-let%rpc add myid (id : Saved_list.id) (place : Osm_id.t) : unit Lwt.t =
-  Saved_list_db.add myid id place
+let%rpc add myid (id : Saved_list.id) (spot : Spot.t) : unit Lwt.t =
+  Saved_list_db.add myid id spot
 
-let%rpc remove myid (id : Saved_list.id) (place : Osm_id.t) : unit Lwt.t =
-  Saved_list_db.remove myid id place
+let%rpc remove myid (id : Saved_list.id) (spot : Spot.t) : unit Lwt.t =
+  Saved_list_db.remove myid id spot

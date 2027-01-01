@@ -1,6 +1,6 @@
 open%shared Ocsimap_domain
 
-type%shared t = Save of Osm_id.t | Review of Osm_id.t [@@deriving json]
+type%shared t = Save of Spot.t | Review of Osm_id.t [@@deriving json]
 
 let%server wanted : t option Eliom.Reference.Volatile.eref =
   Eliom.Reference.Volatile.eref ~scope:Os.Session.user_indep_session_scope None

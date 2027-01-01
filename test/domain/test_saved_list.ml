@@ -27,25 +27,31 @@ let strings () =
 
 let marked () =
   let place number =
-    { Place.id = {element = Node; id = number}
-    ; name = Int64.to_string number
-    ; category = Cafe
-    ; position = {lon = 0.; lat = 0.}
-    ; address = None
-    ; rating = None
-    }
+    Saved_list.Place
+      { id = {element = Node; id = number}
+      ; name = Int64.to_string number
+      ; category = Cafe
+      ; position = {lon = 0.; lat = 0.}
+      ; address = None
+      ; rating = None
+      }
   in
-  let list id places =
-    { Saved_list.id
-    ; look = {name = ""; symbol = Heart; tint = Pink}
-    ; places = List.map place places
-    }
+  let point address =
+    Saved_list.Point {position = {lon = 0.; lat = 0.}; address = Some address}
+  in
+  let list id items =
+    {Saved_list.id; look = {name = ""; symbol = Heart; tint = Pink}; items}
   in
   Alcotest.(check (list string))
-    "a place of two lists comes once" ["1"; "2"; "3"]
+    "what is in two lists comes once" ["1"; "2"; "3"; "here"]
     (List.map
-       (fun (_, {Place.name; _}) -> name)
-       (Saved_list.marked [list 1L [2L; 1L]; list 2L [3L; 2L]; list 3L []])
+       (fun (_, item) -> Saved_list.title item)
+       (Saved_list.marked
+          [ list 1L [point "here"; place 2L; place 1L]
+          ; list 2L [place 3L; place 2L; point "here"]
+          ; list 3L []
+          ]
+       )
     )
 
 let suite =

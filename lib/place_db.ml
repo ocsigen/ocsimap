@@ -110,8 +110,8 @@ let saved_by userid =
     full_transaction_block (fun dbh ->
         [%pgsql
           dbh
-            "SELECT listid, p.osm, p.name, category, lon, lat, address, \
-             reviews.average, reviews.count FROM ocsimap.list l JOIN \
+            "SELECT listid, i.date, p.osm, p.name, category, lon, lat, \
+             address, reviews.average, reviews.count FROM ocsimap.list l JOIN \
              ocsimap.list_item i USING (listid) JOIN ocsimap.place p USING \
              (osm) LEFT JOIN (SELECT osm, avg(rating)::float8 AS average, \
              count(*) AS count FROM ocsimap.review GROUP BY osm) reviews USING \
@@ -120,18 +120,11 @@ let saved_by userid =
   in
   Lwt.return
     (List.map
-       (fun (listid, osm, name, kind, lon, lat, address, average, count) ->
-         listid, place (osm, name, kind, lon, lat, address, average, count)
+       (fun (listid, date, osm, name, kind, lon, lat, address, average, count)
+          ->
+         ( listid
+         , Column.instant date
+         , place (osm, name, kind, lon, lat, address, average, count) )
        )
        rows
     )
-
-let address_at {Lonlat.lon; lat} =
-  let%lwt rows =
-    full_transaction_block (fun dbh ->
-        [%pgsql dbh "SELECT ocsimap.nearest_address(point($lon, $lat))"]
-    )
-  in
-  match rows with
-  | [address] -> Lwt.return address
-  | [] | _ :: _ :: _ -> Lwt.return_none

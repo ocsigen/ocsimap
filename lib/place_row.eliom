@@ -7,3 +7,10 @@ let%shared make ?trailing ({Place.id; name; address; _} as place) =
     ~title:[txt name]
     ~detail:(List.map txt (Option.to_list address))
     (Link.to_ Place_services.place_service id)
+
+let%shared point ({Point.position; _} as point) =
+  Row.link
+    (Marker.drawing (Marker.point point))
+    ~title:[txt (Point.title point)]
+    ~detail:[]
+    (Link.to_ Place_services.point_service position)

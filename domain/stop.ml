@@ -1,8 +1,4 @@
-type t =
-  | Place of Place.t
-  | Point of {position : Lonlat.t; address : string option}
-  | Mine of User_address.t
-  | Here
+type t = Place of Place.t | Point of Point.t | Mine of User_address.t | Here
 [@@deriving json]
 
 let position = function

@@ -1,9 +1,9 @@
-(** What visitors wanted to do with a place when they had to sign in. The page,
-    which then starts again, goes on with it. *)
+(** What visitors wanted to do with a place or a point when they had to sign in.
+    The page, which then starts again, goes on with it. *)
 
 open%shared Ocsimap_domain
 
-type%shared t = Save of Osm_id.t | Review of Osm_id.t
+type%shared t = Save of Spot.t | Review of Osm_id.t
 
 val%client sign_in : ?action:t -> title:string -> string -> unit Lwt.t
 (** Asks the user to sign in, in a popup that gives this reason. By default, the

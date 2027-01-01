@@ -1,4 +1,4 @@
-(** The lists of places of the user connected. *)
+(** The lists of the user connected. *)
 
 open%shared Ocsimap_domain
 
@@ -13,7 +13,7 @@ val%shared change : Saved_list.id -> Saved_list.look -> bool Lwt.t
 
 val%shared delete : Saved_list.id -> unit Lwt.t
 
-val%shared add : Saved_list.id -> Osm_id.t -> unit Lwt.t
+val%shared add : Saved_list.id -> Spot.t -> unit Lwt.t
 (** Fails if the list or the place does not exist. *)
 
-val%shared remove : Saved_list.id -> Osm_id.t -> unit Lwt.t
+val%shared remove : Saved_list.id -> Spot.t -> unit Lwt.t

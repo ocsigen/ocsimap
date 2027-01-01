@@ -1,7 +1,9 @@
+open%shared Ocsimap_domain
+
 let%shared place_handler myid_o id () =
   let%lwt (found, save_state), reviews =
     Lwt.both
-      (Lwt.both (Place_page.get_place id) (Save_button.get_state id))
+      (Lwt.both (Place_page.get_place id) (Save_button.get_state (Place id)))
       (Reviews.get id)
   in
   match found with
@@ -12,8 +14,12 @@ let%shared place_handler myid_o id () =
   | None -> Lwt.fail Eliom.Common.Eliom_404
 
 let%shared point_handler myid_o position () =
-  let%lwt panel = Place_page.point_page position in
-  let label = Marker.Spoken [%i18n S.marker] in
+  let position = Lonlat.rounded position in
+  let%lwt point, save_state =
+    Lwt.both
+      (Place_page.get_point position)
+      (Save_button.get_state (Point position))
+  in
   Ocsimap_container.page myid_o ~subject:[position]
-    ~markers:[Marker.milestone Brand Map_pin position ~label ~emphasis:Selected]
-    panel
+    ~markers:[Marker.selected_point point]
+    (Place_page.point_page point save_state)
