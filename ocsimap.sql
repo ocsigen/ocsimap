@@ -38,6 +38,16 @@ LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
   SELECT to_tsvector('pg_catalog.simple'::regconfig, ocsimap.search_key($1))
 $$;
 
+-- Each word of the query must start one of them. NULL, which nothing matches,
+-- if the query has no word.
+CREATE OR REPLACE FUNCTION ocsimap.starts_of_words(query text) RETURNS tsquery
+LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
+  SELECT to_tsquery('pg_catalog.simple'::regconfig,
+                    string_agg(word || ':*', ' & '))
+    FROM regexp_split_to_table(ocsimap.search_key(query), ' ') word
+   WHERE word <> ''
+$$;
+
 -- "28 rue du Sommerard, 75005 Paris"
 CREATE OR REPLACE FUNCTION ocsimap.address_text
        (number text, street text, postcode text, town text) RETURNS text
@@ -122,12 +132,29 @@ CREATE TABLE IF NOT EXISTS ocsimap.review (
        UNIQUE (osm, userid)
 );
 
+-- These two functions are not STRICT: PostgreSQL can then put their bodies in
+-- the queries, which makes searches several times faster.
+
 -- In metres, for places of the same region
 CREATE OR REPLACE FUNCTION ocsimap.distance(a point, b point)
 RETURNS double precision
 LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
   SELECT 111320 * sqrt((a[1] - b[1]) ^ 2
                        + (cos(radians(a[1])) * (a[0] - b[0])) ^ 2)
+$$;
+
+-- Higher for what the user probably looks for: a name like the query, a
+-- well-known place, not too far.
+CREATE OR REPLACE FUNCTION ocsimap.search_score
+       (query text, key text, importance real, distance double precision)
+RETURNS double precision
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT CASE WHEN key = query THEN 1
+              WHEN key LIKE query || '%' THEN 0.7
+              WHEN key LIKE '% ' || query || '%' THEN 0.5
+              ELSE 0.4 * public.word_similarity(query, key)
+         END
+         + 0.6 * importance - 0.05 * ln(1 + distance / 1000)
 $$;
 
 -- The nearest address, or NULL if it is 200 metres away or more. The index
