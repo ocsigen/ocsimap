@@ -4,7 +4,7 @@
 let%server () = Ocsimap_static_config.set_static_config ()
 let%server application_name = !Ocsimap_config.app_name
 let%client application_name = Eliom.Client.get_application_name ()
-let%shared displayed_app_name = "ocsimap"
+let%shared displayed_app_name = "Ocsimap"
 
 (* Database initialization *)
 let () =

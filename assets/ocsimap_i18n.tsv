@@ -1,20 +1,3 @@
-welcome_text1	Welcome to Ocsigen Start. This is a template for applications based on Ocsigen (Eliom, Js_of_ocaml, etc.).	Bienvenue dans Ocsigen Start ! Ceci est un template d'application écrite avec Ocsigen (Eliom, Js_of_ocaml, etc.).
-welcome_text2	Use it:	Utilisez-le :
-welcome_text3	As a basis for your own applications.	Comme point de départ pour vos propres applications ;
-welcome_text4	To learn the most important concepts of client-server programming with Ocsigen.	Pour apprendre les principaux concepts de la programmation client-serveur avec Ocsigen.
-welcome_text5	This application contains:	Cette application contient :
-welcome_text6	Features for user management (log-in form, user registration, activation links, password recovery, settings page, etc.).	Des fonctionnalités de gestion des utilisateurs (connexion, création d'utilisateur, liens d'activation, récupération de mot de passe, paramètres de l'utilisateur,...) ;
-welcome_text7	An extensive demo of the most important features you need to implement your own app. Read the source code to learn! And remove the demo part when you're ready to start with your own app.	Une démo des plus importantes fonctionnalités dont vous avez besoin pour écrire votre propre application. Lisez le code source pour apprendre ! Ensuite enlevez la partie demo quand vous êtes prêts à commencer votre propre application ;
-welcome_text8	A library with useful features (tips, notifications, etc.).	Une bibliothèque avec de nombeuses fonctionnalités utiles (tips, notifications, etc.) ;
-welcome_text9	All the features you need to create a multilingual app.	Tous les outils pour créer une application multilingue ;
-welcome_text10	A basic responsive CSS.	Une feuille de style "responsive" basique.
-welcome_text11	This application is multi-platform: it can run as a client-server Web application (with server-side generated pages) and as a mobile app (with client-side generated pages) for Android, iOS or Windows. Have a look at the README file to learn how to generate the mobile apps, which you will be able to upload on Google Play or Apple App Store. 	Cette application est multi-plateforme : elle peut tourner comme application Web client-serveur (avec des pages générées côté serveur) ou bien comme application mobile pour iOS, Android ou Windows (avec des pages générées côté client). Regardez le fichier README pour apprendre comment générer les applications mobiles que vous pourrez envoyer sur Google Play ou Apple App Store.
-about_handler_template	This template provides a skeleton for an Ocsigen application.	Ce template fournit une base pour une application Ocsigen.
-about_handler_license	Feel free to modify the generated code and use it or redistribute it in any way you want.	Vous êtes libres de modifier le code généré et de l'utiliser ou le redistribuer comme vous le souhaitez.
-footer_generated	This application has been generated using the	Cette application a été générée en utilisant le template d'
-footer_eliom_distillery	template for Eliom-distillery and uses the	avec Eliom-distillery et utilise les technologies
-footer_technology	 technology.	.
-home	{{{capitalize?H||h}}}ome	{{{capitalize?H||h}}}ome
 about	{{{capitalize?A||a}}}bout	{{{capitalize?À||à}}} propos
 password	{{{capitalize?P||p}}}assword	{{{capitalize?M||m}}}ot de passe
 retype_password	{{{capitalize?R||r}}}etype your password	{{{capitalize?R||r}}}etapez votre mot de passe
@@ -51,7 +34,6 @@ your_first_name	Your first name	Votre prénom
 your_last_name	Your last name	Votre nom
 submit	{{{capitalize?S||s}}}ubmit	{{{capitalize?E||e}}}nvoyer
 see_help_again_from_beginning	See help again from beginning	Revoir l’aide depuis le début
-personal_information_not_set	Your personal information has not been set yet.	Vous n'avez pas encore entré vos données personnelles.
 take_time_enter_name_password	Enter your name and choose a password.	Indiquez votre nom et choisissez un mot de passe.
 wrong_data_fix	Wrong data. Please fix.	Données incorrectes. Veuillez corriger.
 send	{{{capitalize?S||s}}}end	{{{capitalize?E||e}}}nvoyer
@@ -71,6 +53,11 @@ zoom_in	Zoom in	Zoomer
 zoom_out	Zoom out	Dézoomer
 my_position	My position	Ma position
 position_unavailable	Your position is not available.	Votre position n’est pas disponible.
+map_contributors	© the contributors of {{openstreetmap}}	© les contributeurs d’{{openstreetmap}}
+error_occurred	An error occurred.	Une erreur s’est produite.
+about_application	Ocsimap is an example of an application written in OCaml with Ocsigen.	Ocsimap est un exemple d’application écrite en OCaml avec Ocsigen.
+about_data	The map and the places come from OpenStreetMap, and the addresses in France from the Base Adresse Nationale.	La carte et les lieux viennent d’OpenStreetMap, et les adresses en France de la Base Adresse Nationale.
+about_drawings	The icons are those of Lucide, and the font is Barlow.	Les icônes sont celles de Lucide, et la police est Barlow.
 category_restaurant	Restaurant{{{many?s||}}}	Restaurant{{{many?s||}}}
 category_cafe	Café{{{many?s||}}}	Café{{{many?s||}}}
 category_bakery	Baker{{{many?ies||y}}}	Boulangerie{{{many?s||}}}
@@ -106,6 +93,7 @@ marker	Marker	Repère
 request_failed	This could not be loaded. Check your connection, then try again.	Le chargement a échoué. Vérifiez votre connexion, puis réessayez.
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
 directions	Directions	Y aller
+home	Home	Domicile
 work	Work	Travail
 walking	On foot	À pied
 cycling	By bike	À vélo

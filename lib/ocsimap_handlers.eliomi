@@ -39,27 +39,18 @@ val%shared set_password_handler :
 
 val%shared preregister_handler : unit -> string -> unit Lwt.t
 
-(** The following functions are the handlers for the three main pages.
-    They are created with {!Ocsimap_container.page} which
-    means that a header and a footer will be displayed in addition to
-    the main content.
-
-    For each of them, you can personalize the page for a specific user
-    by sending the userid as first parameter. *)
-
 val%shared main_service_handler :
   Os.Types.User.id option -> unit -> unit -> Os.Page.content Lwt.t
-(** The first page of the application *)
+(** The first page of the application. *)
 
 val%shared about_handler :
   Os.Types.User.id option -> unit -> unit -> Os.Page.content Lwt.t
-(** About page *)
+(** What the application is, and where its data come from. *)
 
 val%shared settings_handler :
   Os.Types.User.id option -> unit -> unit -> Os.Page.content Lwt.t
-(** Settings page. If the user is connected (see
-    {!Ocsimap_container.get_user_data}), a settings
-    container will be created. *)
+(** The settings of the user or, if they are not connected, what they need to
+    sign in. *)
 
 val%shared update_language_handler :
   unit -> string -> Eliom.Registration.Action.page Lwt.t

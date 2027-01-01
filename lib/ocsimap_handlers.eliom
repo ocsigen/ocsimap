@@ -88,31 +88,26 @@ let%shared action_link_handler myid_o akey () =
        [Account_already_activated_unconnected].  *)
       if myid_o = None (* Not currently connected, and no autoconnect *)
       then
-        if phantom_user
-        then
-          let page =
-            [ div
-                ~a:[a_class ["login-signup-box"]]
-                [ Os.User_view.sign_up_form
-                    ~a_placeholder_email:[%i18n S.your_email]
-                    ~text:[%i18n S.sign_up] ~email ()
-                ]
-            ]
-          in
-          Ocsimap_base.App.send (Ocsimap_page.make_page (Os.Page.content page))
-        else
-          let page =
-            [ div
-                ~a:[a_class ["login-signup-box"]]
-                [ Os.User_view.connect_form
-                    ~a_placeholder_email:[%i18n S.your_email]
-                    ~a_placeholder_pwd:[%i18n S.your_password]
-                    ~text_keep_me_logged_in:[%i18n S.keep_logged_in]
-                    ~text_sign_in:[%i18n S.sign_in] ~email ()
-                ]
-            ]
-          in
-          Ocsimap_base.App.send (Ocsimap_page.make_page (Os.Page.content page))
+        let title, form =
+          if phantom_user
+          then
+            let sign_up = [%i18n S.sign_up ~capitalize:true] in
+            ( sign_up
+            , Os.User_view.sign_up_form
+                ~a_placeholder_email:[%i18n S.your_email ~capitalize:true]
+                ~text:sign_up ~email () )
+          else
+            let sign_in = [%i18n S.sign_in ~capitalize:true] in
+            ( sign_in
+            , Os.User_view.connect_form
+                ~a_placeholder_email:[%i18n S.your_email ~capitalize:true]
+                ~a_placeholder_pwd:[%i18n S.your_password ~capitalize:true]
+                ~text_keep_me_logged_in:
+                  [%i18n S.keep_logged_in ~capitalize:true]
+                ~text_sign_in:sign_in ~email () )
+        in
+        let%lwt page = Ocsimap_container.text_page myid_o ~title [form] in
+        Ocsimap_base.App.send (Ocsimap_page.make_page page)
       else
         (*VVV In that case we must do something more complex. Check
                whether myid = userid and ask the user what he wants to
@@ -143,42 +138,29 @@ let%rpc preregister_rpc (email : string) : unit Lwt.t =
 let%client preregister_handler () = preregister_rpc
 
 let%shared main_service_handler myid_o () () =
-  Ocsimap_container.page
-    ~a:[a_class ["os-page-main"]]
-    myid_o
-    [ p [%i18n welcome_text1]
-    ; p [%i18n welcome_text2]
-    ; ul [li [%i18n welcome_text3]; li [%i18n welcome_text4]]
-    ; p [%i18n welcome_text5]
-    ; ul
-        [ li [%i18n welcome_text6]
-        ; li [%i18n welcome_text7]
-        ; li [%i18n welcome_text8]
-        ; li [%i18n welcome_text9]
-        ; li [%i18n welcome_text10]
-        ]
-    ; p [%i18n welcome_text11]
-    ]
+  let%lwt me = Ocsimap_container.get_user myid_o in
+  Ocsimap_container.page myid_o (Exploration_page.page me)
 
 let%shared about_handler myid_o () () =
-  let open Eliom.Content.Html.F in
-  Ocsimap_container.page
-    ~a:[a_class ["os-page-about"]]
-    myid_o
-    [ div
-        [ p [%i18n about_handler_template]
-        ; br ()
-        ; p [%i18n about_handler_license]
-        ]
-    ]
+  Ocsimap_container.text_page myid_o ~title:[%i18n S.about ~capitalize:true]
+    [p [%i18n about_application]; p [%i18n about_data]; p [%i18n about_drawings]]
 
 let%shared settings_handler myid_o () () =
   let%lwt content =
     match myid_o with
     | Some _ -> Ocsimap_settings.settings_content ()
-    | None -> Lwt.return [p [%i18n log_in_to_see_page ~capitalize:true]]
+    | None -> Ocsimap_settings.connection_content ()
   in
-  Ocsimap_container.page myid_o content
+  Ocsimap_container.text_page myid_o
+    ~title:[%i18n S.settings ~capitalize:true]
+    (content
+    @ [ p
+          [ a ~service:Ocsimap_services.about_service
+              [txt [%i18n S.about ~capitalize:true]]
+              ()
+          ]
+      ]
+    )
 
 let%server update_language_handler () language =
   Os.Session.connected_wrapper Ocsimap_language.update_language

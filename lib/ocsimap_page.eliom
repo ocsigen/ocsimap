@@ -48,7 +48,7 @@ let%shared the_local_css = [[css_name]]
 module%shared Page_config = struct
   include Os.Page.Default_config
 
-  let title = "ocsimap"
+  let title = Ocsimap_base.displayed_app_name
   let local_js = the_local_js
   let local_css = the_local_css
 
@@ -56,7 +56,7 @@ module%shared Page_config = struct
     meta
       ~a:
         [ a_name "viewport"
-        ; a_content "width=device-width, initial-scale=1, user-scalable=no"
+        ; a_content "width=device-width, initial-scale=1, viewport-fit=cover"
         ]
       ()
     :: css_name_script
@@ -65,19 +65,18 @@ module%shared Page_config = struct
   let default_predicate _ _ = Lwt.return_true
   let default_connected_predicate _ _ _ = Lwt.return_true
 
-  let default_error_page _ _ exn =
-    Ocsimap_container.page None
-      ( if debugmode ()
-        then [p [txt (Printexc.to_string exn)]]
-        else [p [txt "Error"]]
-      )
+  let error_page myid_o exn =
+    let message =
+      match exn with
+      | Eliom.Common.Eliom_404 -> [%i18n S.page_not_found]
+      | exn when debugmode () -> Printexc.to_string exn
+      | _ -> [%i18n S.error_occurred]
+    in
+    Ocsimap_container.text_page myid_o ~title:[%i18n S.error ~capitalize:true]
+      [p [txt message]]
 
-  let default_connected_error_page myid_o _ _ exn =
-    Ocsimap_container.page myid_o
-      ( if debugmode ()
-        then [p [txt (Printexc.to_string exn)]]
-        else [p [txt "Error"]]
-      )
+  let default_error_page _ _ exn = error_page None exn
+  let default_connected_error_page myid_o _ _ exn = error_page myid_o exn
 end
 
 include%shared Os.Page.Make (Page_config)

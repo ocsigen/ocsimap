@@ -33,22 +33,7 @@ val%shared settings_service :
   )
   Eliom.Service.t
 
-val%shared os_github_service :
-  ( unit
-  , unit
-  , Eliom.Service.get
-  , Eliom.Service.att
-  , Eliom.Service.non_co
-  , Eliom.Service.ext
-  , Eliom.Service.non_reg
-  , [`WithoutSuffix]
-  , unit
-  , unit
-  , Eliom.Service.non_ocaml
-  )
-  Eliom.Service.t
-
-val%shared ocsigen_service :
+val%shared openstreetmap_service :
   ( unit
   , unit
   , Eliom.Service.get

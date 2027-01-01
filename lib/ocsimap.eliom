@@ -48,23 +48,23 @@ let%server () =
     ~service:Ocsimap_services.upload_user_avatar_service
     (Os.Session.connected_fun Ocsimap_handlers.upload_user_avatar_handler)
 
-(* Unknown URLs get a page of the application, with status 404, instead of
-   the default error page of Ocsigen Server. Eliom then answers these URLs
-   itself: the extensions placed after <eliom/> in the configuration no
-   longer see them. *)
+(* Unknown URLs, and those with parameters that mean nothing, get a page of the
+   application, with status 404, instead of the default error page of Ocsigen
+   Server. Eliom then answers these URLs itself: the extensions placed after
+   <eliom/> in the configuration no longer see them. *)
 let%server () =
   Eliom.Registration.set_exn_handler (function
-    | Eliom.Common.Eliom_404 ->
+    | Eliom.Common.(Eliom_404 | Eliom_Wrong_parameter | Eliom_Typing_Error _) ->
         let%lwt page =
           Ocsimap_page.Opt.connected_page
             (fun myid_o () () ->
-              Ocsimap_container.page myid_o
-                [Eliom.Content.Html.F.p [%i18n page_not_found]]
+              Ocsimap_page.Page_config.default_connected_error_page myid_o () ()
+                Eliom.Common.Eliom_404
             )
             () ()
         in
         Ocsimap_base.App.send ~code:404 page
-    | e -> Lwt.fail e
+    | e -> Lwt.reraise e
   )
 
 (* Print more debugging information when <debugmode/> is in config file
