@@ -54,6 +54,26 @@ output to make it possible for you to create your first users (remove this!).
 
 See below for other useful targets for make.
 
+Places and addresses
+--------------------
+
+The places come from OpenStreetMap, and the addresses from the Base Adresse
+Nationale. Download them:
+
+- in `~/data/osm`, an extract of <https://download.geofabrik.de>, such as
+  `ile-de-france-latest.osm.pbf`;
+- in `~/data/ban`, the files `adresses-*.csv.gz` of the departments, from
+  <https://adresse.data.gouv.fr/data/ban/>.
+
+Then, with `osmium-tool` installed:
+
+```shell
+make import-addresses import-places
+```
+
+Both can be run again with newer files: the reviews of the places are kept.
+`Makefile.import` tells how to use other files.
+
 Generated files
 ---------------
 

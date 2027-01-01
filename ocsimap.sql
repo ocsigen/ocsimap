@@ -18,12 +18,117 @@ SET client_min_messages TO WARNING;
 
 BEGIN;
 
--- CREATE SCHEMA IF NOT EXISTS ocsimap;
---
--- CREATE TABLE IF NOT EXISTS ocsimap.items (
---        itemid bigserial primary key,
---        userid bigint NOT NULL references ocsigen_start.users(userid),
---        name text NOT NULL
--- );
+CREATE EXTENSION IF NOT EXISTS btree_gist SCHEMA public;
+CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public;
+CREATE EXTENSION IF NOT EXISTS unaccent SCHEMA public;
+
+CREATE SCHEMA IF NOT EXISTS ocsimap;
+
+-- What a search compares: words without case, accents or punctuation.
+CREATE OR REPLACE FUNCTION ocsimap.search_key(text) RETURNS text
+LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
+  SELECT trim(regexp_replace(
+    lower(public.unaccent('public.unaccent'::regdictionary, $1)),
+    '[^a-z0-9]+', ' ', 'g'))
+$$;
+
+-- The words of what a search finds
+CREATE OR REPLACE FUNCTION ocsimap.words(text) RETURNS tsvector
+LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
+  SELECT to_tsvector('pg_catalog.simple'::regconfig, ocsimap.search_key($1))
+$$;
+
+-- "28 rue du Sommerard, 75005 Paris"
+CREATE OR REPLACE FUNCTION ocsimap.address_text
+       (number text, street text, postcode text, town text) RETURNS text
+LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
+  SELECT number || ' ' || lower(left(street, 1)) || substr(street, 2)
+         || ', ' || postcode || ' ' || town
+$$;
+
+-- The places and the addresses are filled by import/. A place that is not in
+-- OpenStreetMap any more is gone, but stays with its reviews.
+CREATE TABLE IF NOT EXISTS ocsimap.place (
+       osm text PRIMARY KEY, -- n, w or r, then the identifier
+       name text NOT NULL,
+       category text NOT NULL,
+       lon double precision NOT NULL,
+       lat double precision NOT NULL,
+       address text, -- NULL if there is none near
+       opening_hours text,
+       website text,
+       wheelchair text,
+       importance real NOT NULL, -- from 0 to 1
+       gone boolean NOT NULL DEFAULT false,
+       key text NOT NULL GENERATED ALWAYS AS (ocsimap.search_key(name)) STORED,
+       words tsvector NOT NULL GENERATED ALWAYS AS -- with the town
+         (ocsimap.words(name || ' ' || split_part(coalesce(address, ''), ', ', 2)))
+         STORED,
+       position point NOT NULL GENERATED ALWAYS AS (point(lon, lat)) STORED
+);
+
+CREATE INDEX IF NOT EXISTS place_words ON ocsimap.place USING gin (words);
+CREATE INDEX IF NOT EXISTS place_key
+       ON ocsimap.place USING gin (key public.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS place_position
+       ON ocsimap.place USING gist (category, position);
+
+CREATE TABLE IF NOT EXISTS ocsimap.town (
+       insee text PRIMARY KEY,
+       name text NOT NULL,
+       lon double precision NOT NULL,
+       lat double precision NOT NULL,
+       importance real NOT NULL,
+       key text NOT NULL GENERATED ALWAYS AS (ocsimap.search_key(name)) STORED,
+       words tsvector NOT NULL GENERATED ALWAYS AS (ocsimap.words(name)) STORED
+);
+
+CREATE TABLE IF NOT EXISTS ocsimap.street (
+       streetid integer PRIMARY KEY,
+       name text NOT NULL,
+       postcode text NOT NULL,
+       town text NOT NULL,
+       lon double precision NOT NULL,
+       lat double precision NOT NULL,
+       key text NOT NULL GENERATED ALWAYS AS (ocsimap.search_key(name)) STORED,
+       words tsvector NOT NULL GENERATED ALWAYS AS
+         (ocsimap.words(name || ' ' || postcode || ' ' || town)) STORED
+);
+
+CREATE INDEX IF NOT EXISTS street_words ON ocsimap.street USING gin (words);
+CREATE INDEX IF NOT EXISTS street_key
+       ON ocsimap.street USING gin (key public.gin_trgm_ops);
+
+CREATE TABLE IF NOT EXISTS ocsimap.address (
+       streetid integer NOT NULL REFERENCES ocsimap.street ON DELETE CASCADE,
+       number text NOT NULL, -- "28 bis"
+       lon double precision NOT NULL,
+       lat double precision NOT NULL,
+       position point NOT NULL GENERATED ALWAYS AS (point(lon, lat)) STORED,
+       PRIMARY KEY (streetid, number)
+);
+
+CREATE INDEX IF NOT EXISTS address_position
+       ON ocsimap.address USING gist (position);
+
+-- In metres, for places of the same region
+CREATE OR REPLACE FUNCTION ocsimap.distance(a point, b point)
+RETURNS double precision
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT 111320 * sqrt((a[1] - b[1]) ^ 2
+                       + (cos(radians(a[1])) * (a[0] - b[0])) ^ 2)
+$$;
+
+-- The nearest address, or NULL if it is 200 metres away or more. The index
+-- compares degrees: it only finds the candidates.
+CREATE OR REPLACE FUNCTION ocsimap.nearest_address(place point) RETURNS text
+LANGUAGE sql STABLE PARALLEL SAFE AS $$
+  SELECT ocsimap.address_text(a.number, s.name, s.postcode, s.town)
+    FROM (SELECT streetid, number, position FROM ocsimap.address
+           ORDER BY position <-> place LIMIT 10) a
+    JOIN ocsimap.street s USING (streetid)
+   WHERE ocsimap.distance(a.position, place) < 200
+   ORDER BY ocsimap.distance(a.position, place) LIMIT 1
+$$;
 
 COMMIT;

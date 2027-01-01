@@ -1,0 +1,11 @@
+; Places of OpenStreetMap for the database: see Makefile.import.
+
+(library
+ (name ocsimap_import)
+ (modules osm_feature)
+ (libraries ocsimap_domain yojson))
+
+(executable
+ (name osm_places)
+ (modules osm_places)
+ (libraries ocsimap_import yojson))

@@ -10,5 +10,6 @@ depends: [
   "ocsigen-ppx-rpc" {>= "2.0" & < "3.0"}
   "ocsigen-start" {>= "9.0~" & < "10.0.0"}
   "ocsigen-dune-rules"
+  "yojson"
   "alcotest" {with-test}
 ]

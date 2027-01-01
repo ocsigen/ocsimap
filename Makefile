@@ -12,6 +12,9 @@ include Makefile.options
 # Database rules.
 include Makefile.db
 
+# Places and addresses of the map
+include Makefile.import
+
 # Styles (CSS, SASS...).
 include Makefile.style
 

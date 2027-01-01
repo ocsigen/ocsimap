@@ -1,0 +1,45 @@
+##----------------------------------------------------------------------
+## Places and addresses of the map. The database must exist and be started.
+##
+## - import-addresses: replaces the addresses by those of $(BAN_FILES), the
+##   adresses-*.csv.gz of https://adresse.data.gouv.fr/data/ban/
+## - import-places: updates the places from $(OSM_FILE), an extract of
+##   https://download.geofabrik.de. It needs osmium-tool, and the addresses to
+##   complete those that are missing.
+
+OSM_FILE  ?= $(HOME)/data/osm/ile-de-france-latest.osm.pbf
+BAN_FILES ?= $(wildcard $(HOME)/data/ban/adresses-*.csv.gz)
+
+IMPORT_DIR := local/import
+
+OSM_TAGS := nwr/tourism=museum,hotel,hostel nwr/railway=station,halt \
+            nwr/leisure=park,garden nwr/shop=bakery \
+            nwr/amenity=restaurant,fast_food,cafe,pharmacy
+
+# The database only receives complete files.
+import-addresses:
+	test -n "$(BAN_FILES)"
+	mkdir -p $(IMPORT_DIR)
+	set -e; for file in $(BAN_FILES); do \
+	  gzip -dc $$file > $(IMPORT_DIR)/addresses.part; \
+	  tail -n +2 $(IMPORT_DIR)/addresses.part; \
+	done > $(IMPORT_DIR)/addresses.csv
+	psql -X -q -d $(DB_NAME) -f import/addresses.sql \
+	  < $(IMPORT_DIR)/addresses.csv
+	rm $(IMPORT_DIR)/addresses.part $(IMPORT_DIR)/addresses.csv
+
+import-places:
+	mkdir -p $(IMPORT_DIR)
+	dune build import/osm_places.exe
+	osmium tags-filter --no-progress --overwrite \
+	  -o $(IMPORT_DIR)/places.osm.pbf $(OSM_FILE) $(OSM_TAGS)
+	osmium export --no-progress --overwrite -f geojsonseq \
+	  --add-unique-id=type_id --geometry-types=point,polygon \
+	  -o $(IMPORT_DIR)/places.geojsonseq $(IMPORT_DIR)/places.osm.pbf
+	_build/default/import/osm_places.exe \
+	  < $(IMPORT_DIR)/places.geojsonseq > $(IMPORT_DIR)/places.copy
+	psql -X -q -d $(DB_NAME) -f import/places.sql < $(IMPORT_DIR)/places.copy
+	rm $(IMPORT_DIR)/places.*
+
+.PHONY: import-addresses import-places
+##----------------------------------------------------------------------
