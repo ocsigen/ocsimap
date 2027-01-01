@@ -1,0 +1,14 @@
+.ocsimap-milestone {
+  color: var(--on-tint);
+
+  .ocsimap-icon { stroke-width: 2.2; }
+}
+
+.ocsimap-milestone-stone { fill: var(--stone); }
+.ocsimap-milestone-cap { fill: var(--tint); }
+
+.ocsimap-milestone-number {
+  fill: var(--on-stone);
+  font: 700 var(--text-small) var(--signage);
+  text-anchor: middle;
+}
