@@ -27,11 +27,15 @@ uploaded pictures (avatars, photos of the reviews), and by `Makefile.mobile`
 for the icons of the mobile app. Install Postgres (the server, not only the client
 library), NPM, SASS, `md5sum` and ImageMagick with the package manager
 of your system, then pin the engine of the map (see [Map](#map)) and install
-the OPAM packages that the project depends on (from the ocsimap directory):
+the OPAM packages that the project depends on (from the ocsimap directory).
+Ocsigen Start must be more recent than its version 9.0.0:
 
 ```shell
+opam pin add ocsigen-start git+https://github.com/ocsigen/ocsigen-start
 opam install --deps-only .
 ```
+
+After an upgrade, run `make db-update` if you already have a database.
 
 If you have issues with the NPM provided by your distribution, you can
 use [NVM](https://github.com/creationix/nvm). If NPM is too old (< 2.0),
