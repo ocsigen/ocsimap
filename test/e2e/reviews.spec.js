@@ -93,6 +93,33 @@ test("a visitor signs in, then writes the review", async ({ page }, {
   await expect(page.getByText("signé Sacha Petit.")).toBeVisible();
 });
 
+test("the form shows what was written in another tab", async ({ page }, {
+  project,
+}) => {
+  const text = `Deux onglets (${project.name})`;
+  const write = (page) => page.getByRole("button", { name: /mon avis/ });
+  const publishText = async (page, text) => {
+    const popup = await openPopup(page, write(page));
+    await star(popup, "3 étoiles sur 5").click();
+    await popup.getByRole("textbox").fill(text);
+    await publish(popup).click();
+    await expect(popup).toHaveCount(0);
+  };
+  await signIn(page, project.name);
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  await open(page, otherMuseum);
+  await publishText(page, "Premier onglet");
+  const other = await page.context().newPage();
+  await open(other, otherMuseum);
+  await publishText(other, text);
+
+  await expect(
+    page.locator(".ocsimap-reviews li", { hasText: text }),
+  ).toHaveCount(1);
+  const popup = await openPopup(page, write(page));
+  await expect(popup.getByRole("textbox")).toHaveValue(text);
+});
+
 test("somebody without a name cannot write a review", async ({ page }) => {
   await open(page, otherMuseum);
   const write = page.getByRole("button", { name: "Donner mon avis" });
@@ -100,4 +127,29 @@ test("somebody without a name cannot write a review", async ({ page }) => {
   await signInHere(page, "new");
   await expect(page.getByPlaceholder("Votre prénom")).toBeVisible();
   await expect(page.locator(".ot-popup")).toHaveCount(0);
+});
+
+test("the others see a review at once", async ({ page, browser }, {
+  project,
+}) => {
+  const visitor = await browser.newPage();
+  await open(visitor, otherMuseum);
+  const text = `En direct (${project.name})`;
+  const seen = visitor.locator(".ocsimap-reviews li", { hasText: text });
+  await signIn(page, project.name);
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  await open(page, otherMuseum);
+
+  const write = page.getByRole("button", { name: /mon avis/ });
+  const popup = await openPopup(page, write);
+  await popup.getByRole("textbox").fill(text);
+  await star(popup, "5 étoiles sur 5").click();
+  await publish(popup).click();
+  await expect(seen).toContainText("Sacha Petit");
+  await expect(visitor.locator(".ocsimap-cap p")).toContainText("avis");
+
+  await openPopup(page, write);
+  await popup.getByRole("button", { name: "Supprimer mon avis" }).click();
+  await page.getByRole("button", { name: "Supprimer", exact: true }).click();
+  await expect(seen).toHaveCount(0);
 });
