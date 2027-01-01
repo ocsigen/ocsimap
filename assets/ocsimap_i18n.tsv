@@ -62,3 +62,35 @@ change_profile_picture	Change profile picture	Changer votre photo de profil.
 change_language	Change language	Changer la langue
 disconnect_all	Logout on all my devices	Me déconnecter sur tous mes appareils
 page_not_found	Page not found	Page introuvable
+category_restaurant	Restaurant{{{many?s||}}}	Restaurant{{{many?s||}}}
+category_cafe	Café{{{many?s||}}}	Café{{{many?s||}}}
+category_bakery	Baker{{{many?ies||y}}}	Boulangerie{{{many?s||}}}
+category_pharmacy	Pharmac{{{many?ies||y}}}	Pharmacie{{{many?s||}}}
+category_museum	Museum{{{many?s||}}}	Musée{{{many?s||}}}
+category_park	Park{{{many?s||}}}	Parc{{{many?s||}}}
+category_hotel	Hotel{{{many?s||}}}	Hôtel{{{many?s||}}}
+category_station	Station{{{many?s||}}}	Station{{{many?s||}}}
+kind_street	Street	Rue
+kind_address	Address	Adresse
+kind_town	Town	Commune
+monday	Monday	Lundi
+tuesday	Tuesday	Mardi
+wednesday	Wednesday	Mercredi
+thursday	Thursday	Jeudi
+friday	Friday	Vendredi
+saturday	Saturday	Samedi
+sunday	Sunday	Dimanche
+wheelchair_accessible	Accessible with a wheelchair	Accessible en fauteuil roulant
+wheelchair_limited	Limited access with a wheelchair	Accès partiel en fauteuil roulant
+wheelchair_not_accessible	Not accessible with a wheelchair	Non accessible en fauteuil roulant
+reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
+rated	rated {{rating}} out of 5	noté {{rating}} sur 5
+walking	On foot	À pied
+cycling	By bike	À vélo
+driving	By car	En voiture
+cycling_fast	Fast	Rapide
+cycling_balanced	Balanced	Équilibré
+cycling_quiet	Quiet	Tranquille
+route_recommended	Recommended	Conseillé
+route_shortest	Shortest	Le plus court
+route_other	Other route	Autre trajet
