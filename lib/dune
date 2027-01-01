@@ -18,6 +18,8 @@
    %{dep:dune}
    --eliom-libraries
    ocsigen-start
+   --libraries
+   ocsimap.domain
    --server-libraries
    ocsipersist-pgsql,ocsipersist-pgsql.settings
    --server-preprocess
@@ -105,6 +107,7 @@
   eliom.server
   ocsipersist-pgsql
   ocsipersist-pgsql.settings
+  ocsimap.domain
   ocsigen-start.server))
 
 (subdir
@@ -116,7 +119,12 @@
   (wrapped true)
   (library_flags
    (:standard -linkall))
-  (libraries eliom.client js_of_ocaml js_of_ocaml-lwt ocsigen-start.client))
+  (libraries
+   eliom.client
+   js_of_ocaml
+   js_of_ocaml-lwt
+   ocsimap.domain
+   ocsigen-start.client))
  (dynamic_include ../dune.client))
 
 (subdir

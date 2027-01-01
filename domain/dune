@@ -1,0 +1,9 @@
+; The vocabulary of the application, the same on the server and on the client,
+; without anything of the interface.
+
+(library
+ (name ocsimap_domain)
+ (public_name ocsimap.domain)
+ (preprocess
+  (pps js_of_ocaml-ppx_deriving_json))
+ (libraries js_of_ocaml.deriving))

@@ -1,0 +1,24 @@
+(** Geographic coordinates (WGS 84), in degrees. *)
+
+type t = {lon : float; lat : float} [@@deriving json]
+
+val is_valid : t -> bool
+(** Whether the map can show it: it is a place of the world, not too near a
+    pole. *)
+
+val equal : t -> t -> bool
+
+val compare : t -> t -> int
+(** Any total order. *)
+
+val to_string : t -> string
+(** For URLs: ["48.85340,2.34880"], with the latitude first. *)
+
+val of_string : string -> t option
+(** [None] unless it is valid. *)
+
+val radians : float -> float
+(** From degrees. *)
+
+val distance : t -> t -> Distance.t
+(** In a straight line, for places of the same region. *)

@@ -1,0 +1,26 @@
+type t = {lon : float; lat : float} [@@deriving json]
+
+(* The projection of the map stops before the poles. *)
+let is_valid {lon; lat} = Float.abs lon <= 180. && Float.abs lat <= 85.
+
+let compare a b =
+  match Float.compare a.lon b.lon with
+  | 0 -> Float.compare a.lat b.lat
+  | order -> order
+
+let equal a b = compare a b = 0
+let to_string {lon; lat} = Printf.sprintf "%.5f,%.5f" lat lon
+
+let of_string string =
+  match List.map float_of_string_opt (String.split_on_char ',' string) with
+  | [Some lat; Some lon] when is_valid {lon; lat} -> Some {lon; lat}
+  | _ -> None
+
+let radians degrees = degrees *. Float.pi /. 180.
+
+let distance a b =
+  let earth_radius = 6_371_000. in
+  let mean_lat = radians ((a.lat +. b.lat) /. 2.) in
+  let dlon = radians (b.lon -. a.lon) *. cos mean_lat in
+  Distance.of_metres
+    (earth_radius *. Float.hypot dlon (radians (b.lat -. a.lat)))
