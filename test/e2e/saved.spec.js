@@ -2,7 +2,7 @@
 // account: each of them has its own list.
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { open, signInHere, signIn } = require("./helpers");
+const { open, signInHere, signIn, touchMap } = require("./helpers");
 
 const cluny = "/place/w56640163";
 
@@ -98,4 +98,45 @@ test("the lists are private", async ({ page }) => {
   await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
   const answer = await page.goto("/list/0");
   expect(answer.status()).toBe(404);
+});
+
+test("give an address, then delete it", async ({ page }, { project }) => {
+  // Each project has its own address.
+  const [kind, name] =
+    project.name === "chromium" ? ["home", "Domicile"] : ["work", "Travail"];
+  const row = page.getByRole("link", { name: new RegExp(`^${name}`) });
+  await signIn(page, "nadia");
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+
+  await open(page, `/address/${kind}`);
+  const field = page.locator(".ocsimap-search input");
+  await expect(async () => {
+    await field.fill("12 rue de la harpe paris");
+    await expect(page.locator(".ot-autocomplete-item").first()).toBeVisible({
+      timeout: 2000,
+    });
+  }).toPass();
+  await page.locator(".ot-autocomplete-item").first().click();
+  await page.waitForURL("**/saved");
+  await expect(row).toContainText("12 rue de la Harpe, 75005 Paris");
+
+  await row.click();
+  await page.waitForURL(`**/address/${kind}`);
+  await touchMap(page);
+  await page.waitForURL("**/saved");
+  await expect(row).not.toContainText("rue de la Harpe, 75005");
+
+  await row.click();
+  await page.getByRole("button", { name: "Supprimer" }).click();
+  await page.waitForURL("**/saved");
+  await expect(row).toContainText("Donner l’adresse");
+});
+
+test("the first page leads home", async ({ page }) => {
+  await signIn(page, "camille");
+  await expect(page.locator(".os-sign-in-btn")).toHaveCount(0);
+  await open(page, "/");
+  await page.getByRole("link", { name: "Domicile" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Domicile");
+  await expect(page).toHaveURL(/from=here/);
 });
