@@ -1,0 +1,28 @@
+##----------------------------------------------------------------------
+## Files of the map, which the browser downloads: the programs of its engine,
+## installed by the package cartography, and the ground of a region.
+##
+## MAP_DATA is the directory of the files of the region. Their name is also in
+## Region. The browser does not use the largest one, the road network in
+## one piece. The server only follows links to files of the same user.
+
+MAP_DATA  ?= $(HOME)/data/osm/maps
+MAP_FILES := $(filter-out %.routing,$(wildcard $(abspath $(MAP_DATA))/idf.*))
+MAP_DIR   := $(TEST_PREFIX)$(ELIOMSTATICDIR)/map
+
+map-files:
+	@test -n "$(MAP_FILES)" || \
+	  { echo "No map in $(MAP_DATA): see the section Map of README.md"; exit 1; }
+	mkdir -p $(MAP_DIR)/engine
+	cp -R $(SHAREDIR)/cartography/. $(MAP_DIR)/engine
+	ln -sf $(MAP_FILES) $(MAP_DIR)
+
+install-map-files: map-files
+	mkdir -p $(PREFIX)$(FILESDIR)
+	cp -RL $(MAP_DIR) $(PREFIX)$(FILESDIR)
+
+staticfiles: map-files
+install.static: install-map-files
+
+.PHONY: map-files install-map-files
+##----------------------------------------------------------------------

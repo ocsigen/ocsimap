@@ -17,8 +17,8 @@ is missing). ImageMagick is needed too: Ocsigen Start uses its `convert`
 command for the uploaded pictures (avatars), and `Makefile.mobile` for
 the icons of the mobile app. Install Postgres (the server, not only the client
 library), NPM, SASS, `md5sum` and ImageMagick with the package manager
-of your system, then install the OPAM packages that the project depends
-on (from the ocsimap directory):
+of your system, then pin the engine of the map (see [Map](#map)) and install
+the OPAM packages that the project depends on (from the ocsimap directory):
 
 ```shell
 opam install --deps-only .
@@ -36,8 +36,9 @@ make db-init
 make db-create
 make db-update
 ```
-Then compile and run the app, either with the `ocsigenserver` command, which
-reads a configuration file and loads the app as an Eliom module:
+Then compile and run the app, which needs the files of its [map](#map), either
+with the `ocsigenserver` command, which reads a configuration file and loads
+the app as an Eliom module:
 ```shell
 make test.byte (or test.opt)
 ```
@@ -53,6 +54,22 @@ But the default template will print the activation link on the standard
 output to make it possible for you to create your first users (remove this!).
 
 See below for other useful targets for make.
+
+Map
+---
+
+The engine of the map, which also computes the routes, is
+[cartography](https://github.com/vouillon/cartography). It is not in the OPAM
+repository, and needs Rust:
+
+```shell
+rustup target add wasm32-unknown-unknown
+opam pin add cartography git+https://github.com/vouillon/cartography#map-view
+```
+
+Its documentation tells how to make the files of a region from an extract of
+OpenStreetMap. Those of Île-de-France, `idf.*`, are expected in
+`~/data/osm/maps`, or in the directory `MAP_DATA` given to `make`.
 
 Places and addresses
 --------------------

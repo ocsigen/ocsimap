@@ -15,6 +15,9 @@ include Makefile.db
 # Places and addresses of the map
 include Makefile.import
 
+# Engine and data of the map
+include Makefile.map
+
 # Styles (CSS, SASS...).
 include Makefile.style
 
