@@ -58,9 +58,14 @@ let%client open_touched = function
 
 (* Only the database knows which names of the map have a page. *)
 let%client place_or_point = function
-  | Map_engine.Tap (Place {id; at}) as touch ->
+  | Map_engine.Tap (Place {id; name; at}) as touch ->
       let%lwt exists = Place_page.exists id in
-      Lwt.return (if exists then touch else Long_press at)
+      if exists
+      then Lwt.return touch
+      else (
+        Map_name.remember at name;
+        Lwt.return (Map_engine.Long_press at)
+      )
   | (Tap (Alternative _ | Ground _) | Long_press _) as touch -> Lwt.return touch
 
 let%client call_touch on_touch touch =

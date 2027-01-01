@@ -72,8 +72,8 @@ let%shared place_page
     ; Review_list.make reviews ~is_wanted
     ]
 
-let%shared point_page ({Point.position; name; address} as point) save_state =
-  let title = Option.value name ~default:[%i18n S.marker] in
+let%shared point_page ({Point.position; address; _} as point) save_state =
+  let title = Option.value (Point.known_name point) ~default:[%i18n S.marker] in
   let save_button, is_saved = Save_button.make (Point position) save_state in
   let address = Option.map (fun address -> p [txt address]) address in
   let cap =

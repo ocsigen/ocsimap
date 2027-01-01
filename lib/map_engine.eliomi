@@ -7,7 +7,7 @@
 open%shared Ocsimap_domain
 
 type%shared target =
-  | Place of {id : Osm_id.t; at : Lonlat.t}
+  | Place of {id : Osm_id.t; name : string; at : Lonlat.t}
       (** The map also names places that {!Place_page} does not know. *)
   | Alternative of int  (** Its rank, from 0. *)
   | Ground of Lonlat.t

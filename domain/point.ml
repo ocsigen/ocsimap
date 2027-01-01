@@ -1,12 +1,22 @@
-type t = {position : Lonlat.t; name : string option; address : string option}
+type t =
+  { position : Lonlat.t
+  ; name : string option
+  ; map_name : string option
+  ; address : string option
+  }
 [@@deriving json]
 
-let title {position; name; address} =
-  match name, address with
+let known_name {name; map_name; _} =
+  if Option.is_some name then name else map_name
+
+let title ({position; address; _} as point) =
+  match known_name point, address with
   | Some title, _ | None, Some title -> title
   | None, None -> Lonlat.to_string position
 
-let detail {name; address; _} = if Option.is_some name then address else None
+let detail ({address; _} as point) =
+  if Option.is_some (known_name point) then address else None
+
 let longest_name = 60
 
 let check ({name; _} as point) =

@@ -1,8 +1,14 @@
 open%shared Ocsimap_domain
 
+let%shared with_map_name = function
+  | Stop.Point point -> Stop.Point (Map_name.complete point)
+  | (Place _ | Mine _ | Here) as stop -> stop
+
 let%shared find_stop = function
   | None -> Lwt.return_none
-  | Some endpoint -> Stops.find endpoint
+  | Some endpoint ->
+      let%lwt stop = Stops.find endpoint in
+      Lwt.return (Option.map with_map_name stop)
 
 let%shared directions_handler myid_o (origin, (destination, profile)) () =
   let%lwt {Preferences.mode; _} = User_preferences.get () in

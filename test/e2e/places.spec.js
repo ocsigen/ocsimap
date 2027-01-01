@@ -1,7 +1,7 @@
 // Places: found by a search, in a category or on the map.
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { openMap, touchMap, follow } = require("./helpers");
+const { open, openMap, touchMap, follow } = require("./helpers");
 
 const cluny = "/place/w56640163";
 const searchField = (page) => page.getByRole("combobox");
@@ -172,6 +172,7 @@ test("the handle raises and lowers the panel", async ({ page }) => {
 const at = "/?__nl_n_ocsimap-at.at=";
 const restaurant = `${at}48.85265%2C2.34540%2C18.0`;
 const courtyard = `${at}48.85665%2C2.31273%2C18.0`;
+const courtyardName = "Cour d'Honneur";
 
 // The map draws its names after its ground
 async function touchUntil(page, done) {
@@ -194,6 +195,12 @@ test("the map opens places and points", async ({ page }) => {
 test("a name of the map without a page is a point", async ({ page }) => {
   await openMap(page, courtyard);
   await touchUntil(page, () => page.waitForURL(/\/point\//, { timeout: 1000 }));
+  // Only this program knows the name: a link does not have it.
+  await expect(page).toHaveTitle(`${courtyardName} · Ocsimap`);
+  const link = page.url();
+  await page.getByRole("link", { name: "Y aller" }).click();
+  await expect(page.locator(".ocsimap-panel")).toContainText(courtyardName);
+  await open(page, link);
   await expect(page).toHaveTitle("Repère · Ocsimap");
 });
 

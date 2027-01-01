@@ -13,7 +13,8 @@ val%shared page :
 (** The map shows the [markers], none by default, and goes to the positions that
     are the [subject] of the page, if any. A page is [Public] by default. [touch]
     is what touching the map does, {!open_touched} by default. Touching a name of
-    the map that has no page is the same as touching this point for long.
+    the map that has no page is the same as touching this point for long, and
+    {!Map_name} remembers it.
 
     Users who have not given their name yet see a form instead of the panel. *)
 

@@ -13,7 +13,8 @@ let find userid position =
     )
   in
   match rows with
-  | (name, address) :: _ -> Lwt.return {Point.position; name; address}
+  | (name, address) :: _ ->
+      Lwt.return {Point.position; name; map_name = None; address}
   | [] -> Lwt.fail No_such_resource
 
 let change_name userid {Point.position; name; _} =
@@ -46,6 +47,8 @@ let saved_by userid =
     )
   in
   let point (listid, date, lon, lat, name, address) =
-    listid, Column.instant date, {Point.position = {lon; lat}; name; address}
+    ( listid
+    , Column.instant date
+    , {Point.position = {lon; lat}; name; map_name = None; address} )
   in
   Lwt.return (List.map point rows)

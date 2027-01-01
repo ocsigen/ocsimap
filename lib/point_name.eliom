@@ -12,10 +12,10 @@ let%client show_again position () =
   Eliom.Client.change_page ~replace:true ~service:Place_services.point_service
     position ()
 
-let%client ask ({Point.position; name; _} as point) () =
+let%client ask ({Point.position; _} as point) () =
   let field =
     Text_field.make
-      (Option.value name ~default:"")
+      (Option.value (Point.known_name point) ~default:"")
       ~a:[F.a_maxlength Point.longest_name]
       ~label:[%i18n S.point_name]
   in

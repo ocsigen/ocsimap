@@ -20,6 +20,7 @@ let%shared point_handler myid_o position () =
       (Place_page.get_point position)
       (Save_button.get_state (Point position))
   in
+  let point = Map_name.complete point in
   Ocsimap_container.page myid_o ~subject:[position]
     ~markers:[Marker.selected_point point]
     (Place_page.point_page point save_state)

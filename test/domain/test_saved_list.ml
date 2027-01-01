@@ -38,7 +38,11 @@ let marked () =
   in
   let point address =
     Saved_list.Point
-      {position = {lon = 0.; lat = 0.}; name = None; address = Some address}
+      { position = {lon = 0.; lat = 0.}
+      ; name = None
+      ; map_name = None
+      ; address = Some address
+      }
   in
   let list id items =
     {Saved_list.id; look = {name = ""; symbol = Heart; tint = Pink}; items}

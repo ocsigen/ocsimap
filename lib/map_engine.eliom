@@ -4,15 +4,15 @@ open%client Js_of_ocaml_lwt
 module%client Map_view = Cartography.Map_view
 
 type%shared target =
-  | Place of {id : Osm_id.t; at : Lonlat.t}
+  | Place of {id : Osm_id.t; name : string; at : Lonlat.t}
   | Alternative of int
   | Ground of Lonlat.t
 
 type%shared touch = Tap of target | Long_press of Lonlat.t
 
 let%client target = function
-  | Map_view.Place ({at; _} as place) ->
-      Place {id = Map_value.osm_id place; at = Map_value.lonlat at}
+  | Map_view.Place ({name; at; _} as place) ->
+      Place {id = Map_value.osm_id place; name; at = Map_value.lonlat at}
   | Alternative rank -> Alternative rank
   | Ground at -> Ground (Map_value.lonlat at)
 
