@@ -70,6 +70,7 @@ categories	Categories	Catégories
 kind_street	Street	Rue
 kind_address	Address	Adresse
 kind_town	Town	Commune
+kind_category	On the map	Sur la carte
 monday	Monday	Lundi
 tuesday	Tuesday	Mardi
 wednesday	Wednesday	Mercredi
@@ -88,7 +89,11 @@ wheelchair_limited	Limited access with a wheelchair	Accès partiel en fauteuil r
 wheelchair_not_accessible	Not accessible with a wheelchair	Non accessible en fauteuil roulant
 reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
 rated	rated {{rating}} out of 5	noté {{rating}} sur 5
+search	Search	Rechercher
 search_placeholder	Where to?	Où allez-vous ?
+clear	Clear	Effacer
+recently	Recently	Récemment
+nothing_found	Nothing found for “{{query}}”.	Aucun résultat pour « {{query}} ».
 marker	Marker	Repère
 request_failed	This could not be loaded. Check your connection, then try again.	Le chargement a échoué. Vérifiez votre connexion, puis réessayez.
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
