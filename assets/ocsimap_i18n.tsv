@@ -85,6 +85,7 @@ wheelchair_limited	Limited access with a wheelchair	Accès partiel en fauteuil r
 wheelchair_not_accessible	Not accessible with a wheelchair	Non accessible en fauteuil roulant
 reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
 rated	rated {{rating}} out of 5	noté {{rating}} sur 5
+request_failed	This could not be loaded. Check your connection, then try again.	Le chargement a échoué. Vérifiez votre connexion, puis réessayez.
 walking	On foot	À pied
 cycling	By bike	À vélo
 driving	By car	En voiture
