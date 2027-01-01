@@ -4,6 +4,7 @@ open%shared Eliom.Content.Html
 type%shared shape =
   | Milestone of {colour : Colour.t; icon : Icon.t; number : string option}
   | Dot
+  | Device
 
 type%shared label = Shown of string | Spoken of string
 type%shared emphasis = Ordinary | Selected
@@ -68,14 +69,17 @@ let%shared selected_point {Point.position; name; _} =
   in
   milestone ~label ~emphasis:Selected Brand Map_pin position
 
-let%shared origin stop position =
+let%shared flat shape name position =
   { position
-  ; shape = Dot
-  ; label = Spoken (Stop_view.name stop)
+  ; shape
+  ; label = Spoken name
   ; emphasis = Ordinary
   ; page = None
   ; row = None
   }
+
+let%shared origin stop = flat Dot (Stop_view.name stop)
+let%shared device position = flat Device [%i18n S.my_position] position
 
 let%shared destination stop position =
   let colour =
@@ -102,6 +106,7 @@ let%shared drawing {shape; _} =
   match shape with
   | Milestone {colour; icon; number} -> Milestone.view ?number colour icon
   | Dot -> F.span ~a:[F.a_class ["ocsimap-marker-dot"]] []
+  | Device -> F.span ~a:[F.a_class ["ocsimap-marker-device"]] []
 
 let%client label_view = function
   | Shown text -> F.span ~a:[F.a_class ["ocsimap-marker-label"]] [F.txt text]

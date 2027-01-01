@@ -48,6 +48,7 @@ test("the address does not say where the device is", async ({
   const before = await count.textContent();
   await page.getByRole("button", { name: "Ma position" }).click();
   await expect(count).not.toHaveText(before);
+  await expect(page.locator(".ocsimap-marker-device")).toBeVisible();
   expect(await cameraInAddress(page)).toBe(camera);
   await follow(page, "/");
   await moveMap(page);

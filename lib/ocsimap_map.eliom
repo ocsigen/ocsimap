@@ -45,10 +45,15 @@ let%client show_subject positions =
 let%client show_device location =
   page := Option.map (fun page -> {page with privacy = Private}) !page;
   if Location.is_rough location
-  then
+  then (
     let {Bounds.south_west; north_east} = Location.bounds location in
+    Map_engine.set_device None;
     Map_engine.fit [south_west; north_east]
-  else Map_engine.fly_to ~zoom:close_zoom location.position
+  )
+  else (
+    Map_engine.set_device (Some (Marker.view (Marker.device location.position)));
+    Map_engine.fly_to ~zoom:close_zoom location.position
+  )
 
 let%server container =
   Eliom.Content.Html.(

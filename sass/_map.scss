@@ -47,15 +47,25 @@
   white-space: nowrap;
 }
 
-/* Its centre is on the position. */
-.ocsimap-marker-dot {
+/* Their centre is on the position. */
+.ocsimap-marker-dot,
+.ocsimap-marker-device {
   display: block;
   width: 21px;
   height: 21px;
-  border: 5px solid var(--route);
   border-radius: 50%;
-  background: var(--stone);
   transform: translateY(50%);
+}
+
+.ocsimap-marker-dot {
+  border: 5px solid var(--route);
+  background: var(--stone);
+}
+
+.ocsimap-marker-device {
+  border: 3px solid var(--surface);
+  background: var(--accent);
+  box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .ocsimap-attribution {

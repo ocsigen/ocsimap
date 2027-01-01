@@ -5,6 +5,7 @@ open%shared Ocsimap_domain
 type%shared shape =
   | Milestone of {colour : Colour.t; icon : Icon.t; number : string option}
   | Dot  (** Where an itinerary starts. *)
+  | Device  (** Where the user is. *)
 
 type%shared label =
   | Shown of string
@@ -55,6 +56,8 @@ val%shared selected_place : Place.t -> t
 
 val%shared selected_point : Point.t -> t
 (** The point shown by the page, with its name if it has one. *)
+
+val%shared device : Lonlat.t -> t
 
 val%shared ends :
      origin:Stop.t

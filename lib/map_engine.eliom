@@ -135,14 +135,23 @@ let%client set_covered {left; bottom} =
   with_map (fun map -> Map_view.set_insets map covered)
 
 let%client markers = ref []
+let%client device = ref None
 
-let%client set_markers elements =
+let%client show_markers () =
   let marker (at, element) =
     ( Map_value.position at
     , (Eliom.Content.Html.To_dom.of_div element :> Dom_html.element Js.t) )
   in
+  let all = List.map marker (Option.to_list !device @ !markers) in
+  with_map (fun map -> Map_view.set_markers map all)
+
+let%client set_markers elements =
   markers := elements;
-  with_map (fun map -> Map_view.set_markers map (List.map marker elements))
+  show_markers ()
+
+let%client set_device element =
+  device := element;
+  show_markers ()
 
 let%client add_markers elements = set_markers (!markers @ elements)
 

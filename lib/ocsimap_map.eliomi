@@ -25,8 +25,8 @@ val%client show_subject : Lonlat.t list -> unit
 (** Like the [subject] of {!display}, for a page that only knows it later. *)
 
 val%client show_device : Location.t -> unit
-(** Goes where the device is, or shows all the places where it may be. The page
-    becomes [Private]. *)
+(** Goes where the device is and marks it, or shows all the places where it may
+    be. The page becomes [Private]. *)
 
 val%shared visible : unit -> Bounds.t
 (** What the part of the map that is not covered shows. On the server, and until

@@ -58,6 +58,11 @@ val%client add_markers :
   (Lonlat.t * Html_types.div Eliom.Content.Html.elt) list -> unit
 (** They do not replace the former ones. *)
 
+val%client set_device :
+  (Lonlat.t * Html_types.div Eliom.Content.Html.elt) option -> unit
+(** The marker of the device, if one knows where it is. It only replaces the
+    former one, and stays when the others change. *)
+
 val%client find_routes :
      Route_profile.t
   -> origin:Lonlat.t
