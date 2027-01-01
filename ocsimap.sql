@@ -111,6 +111,17 @@ CREATE TABLE IF NOT EXISTS ocsimap.address (
 CREATE INDEX IF NOT EXISTS address_position
        ON ocsimap.address USING gist (position);
 
+-- A review by person and by place
+CREATE TABLE IF NOT EXISTS ocsimap.review (
+       reviewid bigserial PRIMARY KEY,
+       userid bigint NOT NULL REFERENCES ocsigen_start.users ON DELETE CASCADE,
+       osm text NOT NULL REFERENCES ocsimap.place,
+       rating integer NOT NULL CHECK (rating BETWEEN 1 AND 5),
+       text text,
+       date timestamptz NOT NULL DEFAULT now(),
+       UNIQUE (osm, userid)
+);
+
 -- In metres, for places of the same region
 CREATE OR REPLACE FUNCTION ocsimap.distance(a point, b point)
 RETURNS double precision
