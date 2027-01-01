@@ -4,6 +4,10 @@
 ## Makefile.local must be only local: you must not distribute it. It must
 ## contain the local configuration for your development workflow.
 
+# The map of another server, instead of local files. See Makefile.map. This one
+# shows France, and only accepts the pages of http://localhost:8080 and 8081.
+# MAP_URL        := https://map.vouillon.org/data/france.map
+
 # The URL address of your Web app (without / at the end).
 # See Makefile.mobile for more information about this variable.
 APP_SERVER       := http://YOUR_IP_ADDRESS:PORT

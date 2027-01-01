@@ -45,6 +45,8 @@ let%client font =
   in
   {Map_view.regular = files 400; bold = files 700}
 
+let%server url = !Ocsimap_config.map_url
+let%client data = Option.value ~%url ~default:(file ["map"; Region.map])
 let%client insets = ref {Map_view.top = 0.; right = 0.; bottom = 0.; left = 0.}
 let%client read_view f view = f (Map_value.camera view) (Map_value.bounds view)
 let%client moves, tell_moves = React.E.create ()
@@ -52,8 +54,7 @@ let%client moves, tell_moves = React.E.create ()
 let%client create container {Camera.centre; zoom} ~on_view ~on_touch =
   let%lwt map =
     Promise.to_lwt
-      (Map_view.create ~font
-         ~data:(file ["map"; Region.map])
+      (Map_view.create ~font ~data
          ~assets:(file ["map"; "engine"])
          ~theme:(theme ()) ~insets:!insets
          ~centre:(Map_value.position centre)

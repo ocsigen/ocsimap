@@ -5,16 +5,30 @@
 ## MAP_DATA is the directory of the files of the region. Their name is also in
 ## Region. The browser does not use the largest one, the road network in
 ## one piece. The server only follows links to files of the same user.
+##
+## MAP_URL is the address of a map on another server, which must accept the
+## pages of this one (CORS). The files of MAP_DATA are then not used. It goes
+## through the configuration file: the static executables ignore it.
 
 MAP_DATA  ?= $(HOME)/data/osm/maps
 MAP_FILES := $(filter-out %.routing,$(wildcard $(abspath $(MAP_DATA))/idf.*))
 MAP_DIR   := $(TEST_PREFIX)$(ELIOMSTATICDIR)/map
 
+ifdef MAP_URL
+  SED_ARGS += -e "s|%%MAP%%|<map data=\"$(MAP_URL)\"/>|g"
+else
+  SED_ARGS += -e "s|%%MAP%%||g"
+map-files: map-data
+endif
+
 map-files:
-	@test -n "$(MAP_FILES)" || \
-	  { echo "No map in $(MAP_DATA): see the section Map of README.md"; exit 1; }
 	mkdir -p $(MAP_DIR)/engine
 	cp -R $(SHAREDIR)/cartography/. $(MAP_DIR)/engine
+
+map-data:
+	@test -n "$(MAP_FILES)" || \
+	  { echo "No map in $(MAP_DATA): see the section Map of README.md"; exit 1; }
+	mkdir -p $(MAP_DIR)
 	ln -sf $(MAP_FILES) $(MAP_DIR)
 
 install-map-files: map-files
@@ -24,5 +38,5 @@ install-map-files: map-files
 staticfiles: map-files
 install.static: install-map-files
 
-.PHONY: map-files install-map-files
+.PHONY: map-files map-data install-map-files
 ##----------------------------------------------------------------------

@@ -84,6 +84,11 @@ Its documentation tells how to make the files of a region from an extract of
 OpenStreetMap. Those of Île-de-France, `idf.*`, are expected in
 `~/data/osm/maps`, or in the directory `MAP_DATA` given to `make`.
 
+To develop without these files, take the map of France of another server: give
+`MAP_URL` in `Makefile.local`, as in `Makefile.local.example`. It only works on
+`http://localhost:8080` and `8081`, with `make test.byte` or `make test.opt`, and
+the places and the addresses remain those of the database.
+
 Places and addresses
 --------------------
 

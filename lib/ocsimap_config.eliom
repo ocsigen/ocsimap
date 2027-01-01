@@ -26,6 +26,9 @@ let avatar_dir = ref ""
 (* The directory of the photos of the reviews. *)
 let photo_dir = ref ""
 
+(* The address of the map, if another server has its files. *)
+let map_url = ref None
+
 (* Database configuration. *)
 
 let os_db_host = ref None
@@ -64,6 +67,14 @@ let photos =
   in
   element ~name:"photos" ~obligatory:true ~attributes ()
 
+(* Configuration of the map *)
+let map =
+  let open Ocsigen.Extensions.Configuration in
+  let attributes =
+    [attribute ~name:"data" ~obligatory:true (fun h -> map_url := Some h)]
+  in
+  element ~name:"map" ~attributes ()
+
 (* Database configuration *)
 let os_db =
   let open Ocsigen.Extensions.Configuration in
@@ -89,4 +100,4 @@ let os_db =
 
 let _ =
   if Ocsigen.Config.has_configuration_file ()
-  then Eliom.Config.parse_config [app; avatars; photos; os_db]
+  then Eliom.Config.parse_config [app; avatars; photos; map; os_db]

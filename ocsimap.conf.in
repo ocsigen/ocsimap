@@ -69,6 +69,7 @@
         <app name="%%APPNAME%%" css="%%CSSNAME%%" %%WASMATTR%% />
         <avatars dir="%%FILESDIR%%/avatars" />
         <photos dir="%%FILESDIR%%/photos" />
+        %%MAP%%
         <os-db
           host="%%DB_HOST%%"
           port="%%DB_PORT%%"
