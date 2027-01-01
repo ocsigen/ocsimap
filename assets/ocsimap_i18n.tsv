@@ -94,6 +94,7 @@ reviews_count	{{n %d}} review{{{many?s||}}}	{{n %d}} avis
 rated	rated {{rating}} out of 5	noté {{rating}} sur 5
 request_failed	This could not be loaded. Check your connection, then try again.	Le chargement a échoué. Vérifiez votre connexion, puis réessayez.
 raise_or_lower_panel	Raise or lower the panel	Agrandir ou réduire le panneau
+work	Work	Travail
 walking	On foot	À pied
 cycling	By bike	À vélo
 driving	By car	En voiture
