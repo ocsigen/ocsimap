@@ -1,11 +1,11 @@
 open%client Eliom.Content.Html
 open%client Js_of_ocaml
 
-let%client make ?(a = []) ~label ~longest name =
+let%client make ?(a = []) ?(kind = `Text) ~label text =
   D.input
     ~a:
-      (D.a_input_type `Text :: D.a_maxlength longest :: D.a_placeholder label
-     :: D.a_aria "label" [label] :: D.a_value name :: a
+      (D.a_input_type kind :: D.a_placeholder label :: D.a_aria "label" [label]
+     :: D.a_value text :: a
       )
     ()
 

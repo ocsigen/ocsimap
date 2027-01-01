@@ -21,9 +21,9 @@ let%client ask ~title {Saved_list.name; symbol; tint} save =
       ~legend:[%i18n S.list_colour]
   in
   let name =
-    Name_field.make
-      ~a:[F.a_required ()]
-      ~label:[%i18n S.list_name] ~longest:Saved_list.longest_name name
+    Text_field.make name
+      ~a:[F.a_required (); F.a_maxlength Saved_list.longest_name]
+      ~label:[%i18n S.list_name]
   in
   let%lwt () =
     Popup_form.show ~title ~button:[%i18n S.save]
@@ -31,7 +31,7 @@ let%client ask ~title {Saved_list.name; symbol; tint} save =
       (fun () ->
         let%lwt saved =
           save
-            { Saved_list.name = Name_field.text name
+            { Saved_list.name = Text_field.text name
             ; symbol = Option.value ~default:symbol (React.S.value chosen_symbol)
             ; tint = Option.value ~default:tint (React.S.value chosen_tint)
             }
@@ -39,7 +39,7 @@ let%client ask ~title {Saved_list.name; symbol; tint} save =
         Lwt.return (Option.to_result saved ~none:[%i18n S.list_name_refused])
       )
   in
-  Name_field.focus name; Lwt.return_unit
+  Text_field.focus name; Lwt.return_unit
 
 let%client new_look = {Saved_list.name = ""; symbol = Star; tint = Blue}
 

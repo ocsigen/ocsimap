@@ -14,15 +14,17 @@ let%client show_again position () =
 
 let%client ask ({Point.position; name; _} as point) () =
   let field =
-    Name_field.make ~label:[%i18n S.point_name] ~longest:Point.longest_name
+    Text_field.make
       (Option.value name ~default:"")
+      ~a:[F.a_maxlength Point.longest_name]
+      ~label:[%i18n S.point_name]
   in
   let%lwt () =
     Popup_form.show ~title:[%i18n S.name_point] ~button:[%i18n S.save]
       (fun _ -> [field])
       (fun () ->
         let%lwt is_changed =
-          change {point with name = Some (Name_field.text field)}
+          change {point with name = Some (Text_field.text field)}
         in
         Lwt.return
           ( if is_changed
@@ -31,7 +33,7 @@ let%client ask ({Point.position; name; _} as point) () =
           )
       )
   in
-  Name_field.focus field; Lwt.return_unit
+  Text_field.focus field; Lwt.return_unit
 
 let%shared button ({Point.name; _} as point) ~is_saved =
   let is_hidden =
