@@ -1,5 +1,5 @@
-(** What the page of a place knows of its reviews. It changes when the user
-    publishes one. *)
+(** What the page of a place knows of its reviews. It changes when
+    somebody publishes one. *)
 
 open%shared Ocsimap_domain
 

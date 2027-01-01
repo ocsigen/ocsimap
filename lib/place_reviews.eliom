@@ -53,19 +53,26 @@ let%shared make place {Reviews.last; mine; _} =
   let rating, set_rating = Eliom.Shared.React.S.create place.Place.rating in
   let mine, set_mine = Eliom.Shared.React.S.create mine in
   let reviews, handle = Eliom.Shared.ReactiveData.RList.create last in
-  ignore [%client (follow_rating ~%place ~%rating : unit)];
+  let receive =
+    [%client
+      ( fun {Review.summary; change} ->
+          ~%set_rating summary;
+          receive ~%reviews ~%handle ~%mine ~%set_mine change
+        : Review.news -> unit
+      )]
+  in
+  ignore
+    [%client
+      ( Review_news.follow ~%place.Place.id ~%receive;
+        follow_rating ~%place ~%rating
+        : unit
+      )];
   { place
   ; rating
   ; mine
   ; reviews
   ; append = [%client (append ~%reviews ~%handle : Review.t list -> unit)]
-  ; receive =
-      [%client
-        ( fun {Review.summary; change} ->
-            ~%set_rating summary;
-            receive ~%reviews ~%handle ~%mine ~%set_mine change
-          : Review.news -> unit
-        )]
+  ; receive
   ; change_mine =
       [%client (fun mine -> ~%set_mine mine : Review.t option -> unit)]
   }

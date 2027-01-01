@@ -8,6 +8,7 @@ let%rpc find (place : Osm_id.t) (offset : int) : Review.t list Lwt.t =
   Review_db.find place ~offset:(max 0 offset) ~limit:10
 
 let%rpc get myid_o (place : Osm_id.t) : state Lwt.t =
+  Review_news.listen place;
   let mine =
     match myid_o with
     | None -> Lwt.return_none
@@ -19,7 +20,9 @@ let%rpc get myid_o (place : Osm_id.t) : state Lwt.t =
 let%server news place change =
   let%lwt found = Place_db.find place in
   let summary = Option.bind found (fun ({Place.rating; _}, _) -> rating) in
-  Lwt.return_some {Review.change; summary}
+  let news = {Review.change; summary} in
+  Review_news.tell place news;
+  Lwt.return_some news
 
 let%rpc publish myid (place : Osm_id.t) (opinion : Review.opinion) :
     Review.news option Lwt.t =

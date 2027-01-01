@@ -10,6 +10,7 @@ type%shared state =
   }
 
 val%shared get : Osm_id.t -> state Lwt.t
+(** {!Review_news.follow} then gives what happens afterwards. *)
 
 val%client find : Osm_id.t -> int -> Review.t list Lwt.t
 (** The reviews of a place that follow the first ones, whose number is given: the
