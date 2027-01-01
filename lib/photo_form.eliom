@@ -52,7 +52,9 @@ let%client make files =
     let room = Review.most_photos - List.length (RList.value photos) in
     List.iter
       (fun file -> Error_report.async (fun () -> add_one file))
-      (List.take room files)
+      (List.take room files);
+    if List.length files > room
+    then Os.Msg.msg ~level:`Err [%i18n S.most_photos ~n:Review.most_photos]
   in
   let is_full =
     React.S.map
