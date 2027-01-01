@@ -11,8 +11,8 @@ type%shared target =
 type%shared touch = Tap of target | Long_press of Lonlat.t
 
 let%client target = function
-  | Map_view.Place ({name; at; _} as place) ->
-      Place {id = Map_value.osm_id place; name; at = Map_value.lonlat at}
+  | Map_view.Place {osm; name; at; _} ->
+      Place {id = Map_value.osm_id osm; name; at = Map_value.lonlat at}
   | Alternative rank -> Alternative rank
   | Ground at -> Ground (Map_value.lonlat at)
 
@@ -21,11 +21,21 @@ let%client dark =
 
 let%client chosen_theme = ref Preferences.System
 
-let%client theme () : Map_view.theme =
+let%client is_dark () =
   match !chosen_theme with
-  | Light -> Light
-  | Dark -> Dark
-  | System -> if Js.to_bool dark##.matches then Dark else Light
+  | Light -> false
+  | Dark -> true
+  | System -> Js.to_bool dark##.matches
+
+let%client theme () = if is_dark () then Map_view.Calm_dark else Calm
+
+let%client route_colours () =
+  let others =
+    if is_dark ()
+    then {Map_view.inside = 0x687086; edge = 0x3c4356}
+    else {inside = 0xb0aaa0; edge = 0x80796e}
+  in
+  {Map_view.first = {inside = 0xf0641e; edge = 0x9e3808}; others}
 
 let%client file path =
   Eliom.Content.Xml.uri_of_string
@@ -54,9 +64,9 @@ let%client moves, tell_moves = React.E.create ()
 let%client create container {Camera.centre; zoom} ~on_view ~on_touch =
   let%lwt map =
     Promise.to_lwt
-      (Map_view.create ~font ~data
+      (Map_view.create ~font ~icon_scale:1.15 ~insets:!insets ~data
          ~assets:(file ["map"; "engine"])
-         ~theme:(theme ()) ~insets:!insets
+         ~theme:(theme ())
          ~centre:(Map_value.position centre)
          ~zoom
          (Eliom.Content.Html.To_dom.of_div container)
@@ -65,6 +75,7 @@ let%client create container {Camera.centre; zoom} ~on_view ~on_touch =
   (* The map outlives the page in which it starts. *)
   let call f x = Eliom.Client.outside_page (fun () -> f x) in
   let touch = call on_touch in
+  Map_view.set_route_colours map (route_colours ());
   Map_view.on_view map (call (read_view on_view));
   Map_view.on_user_move map (call tell_moves);
   Map_view.on_tap map (fun place -> touch (Tap (target place)));
@@ -103,7 +114,10 @@ let%client with_map f =
   queue := Lwt.map call !queue
 
 let%client apply_theme () =
-  with_map (fun map -> Map_view.set_theme map (theme ()))
+  with_map (fun map ->
+      Map_view.set_theme map (theme ());
+      Map_view.set_route_colours map (route_colours ())
+  )
 
 let%client set_theme theme =
   chosen_theme := theme;
@@ -195,5 +209,6 @@ let%client find_routes profile ~origin ~destination =
 
 let%client show_routes proposals =
   with_map (fun map ->
-      Map_view.show_itinerary map (Option.map Map_value.itinerary proposals)
+      Map_view.show_routes map
+        (List.map (fun {Proposal.route; _} -> Map_value.path route) proposals)
   )

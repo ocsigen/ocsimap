@@ -16,7 +16,7 @@ let%client viewpoint {Map_view.at; height; zoom; bearing; pitch} =
 let%client map_viewpoint {Viewpoint.at; height; zoom; bearing; pitch} =
   {Map_view.at = position at; height; zoom; bearing; pitch}
 
-let%client osm_id {Map_view.element; id; _} =
+let%client osm_id {Map_view.element; id} =
   let element =
     match element with
     | Map_view.Node -> Osm_id.Node
@@ -26,34 +26,25 @@ let%client osm_id {Map_view.element; id; _} =
   {Osm_id.element; id}
 
 let%client profile : Route_profile.t -> Map_view.profile = function
-  | Walking -> Walking
-  | Cycling Fast -> Cycling Fast
-  | Cycling Balanced -> Cycling Balanced
-  | Cycling Quiet -> Cycling Quiet
-  | Driving -> Driving
+  | Walking -> Foot
+  | Cycling Fast -> Bicycle Fast
+  | Cycling Balanced -> Bicycle Balanced
+  | Cycling Quiet -> Bicycle Quiet
+  | Driving -> Car
 
-let%client route {Map_view.duration; length; path} =
+let%client route {Map_view.duration; length; path; _} =
   { Route.duration = Duration.of_seconds duration
   ; length = Distance.of_metres length
   ; path = List.map lonlat (Array.to_list path)
   }
 
 let%client answer = function
-  | Ok {Map_view.route = recommended; alternatives} ->
+  | Ok {Map_view.route = recommended; alternatives; _} ->
       Itinerary.Proposed
         (Proposal.propose ~recommended:(route recommended)
            (List.map route alternatives)
         )
   | Error Map_view.No_route -> Failed No_route
-  | Error Data_unavailable -> Failed No_data
+  | Error (Outside_map | Data_unavailable) -> Failed No_data
 
-let%client itinerary ({Selection.selected; _} as proposals) =
-  let route {Proposal.route = {duration; length; path}; _} =
-    { Map_view.duration = 60. *. float (Duration.to_minutes duration)
-    ; length = Distance.to_metres length
-    ; path = Array.of_list (List.map position path)
-    }
-  in
-  { Map_view.route = route selected
-  ; alternatives = List.map route (Selection.others proposals)
-  }
+let%client path {Route.path; _} = Array.of_list (List.map position path)

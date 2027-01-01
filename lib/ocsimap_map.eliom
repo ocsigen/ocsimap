@@ -93,7 +93,7 @@ let%client display ?(markers = []) ?(subject = []) privacy touch =
   | Some _, Some {centre; zoom} -> Map_engine.fly_to ~zoom centre
   | Some _, None -> Map_engine.level ()
   );
-  Map_engine.show_routes None;
+  Map_engine.show_routes [];
   Map_engine.set_markers markers;
   show_subject subject
 

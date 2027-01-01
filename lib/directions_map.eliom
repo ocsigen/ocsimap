@@ -77,10 +77,10 @@ let%client route_markers change profile answer =
 let%client draw ends change (profile, answer) is_film =
   let routes =
     match answer with
-    | Itinerary.Proposed proposals when is_film ->
-        Some {proposals with before = []; after = []}
-    | Proposed proposals -> Some proposals
-    | Awaited | Failed _ -> None
+    | Itinerary.Proposed {selected; _} when is_film -> [selected]
+    | Proposed ({selected; _} as proposals) ->
+        selected :: Selection.others proposals
+    | Awaited | Failed _ -> []
   in
   Map_engine.show_routes routes;
   (* The film has its own markers. *)

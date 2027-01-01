@@ -91,6 +91,6 @@ val%client find_routes :
   -> Itinerary.answer Lwt.t
 (** Computed in the browser. Cancelling it only cancels this search. *)
 
-val%client show_routes : Proposal.t Selection.t option -> unit
-(** Draws the selected route over the others, which are the alternatives of
-    {!type-target}, in this order. *)
+val%client show_routes : Proposal.t list -> unit
+(** Draws the first route over the others, which are the alternatives of
+    {!type-target}, in this order. They replace the former ones. *)
