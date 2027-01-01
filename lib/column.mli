@@ -1,5 +1,5 @@
-(** Values of the domain that the database keeps as text. *)
+(** Values of the domain that the database keeps in another type. *)
 
-val decode : string -> (string -> 'a option) -> string -> 'a
-(** [decode what of_string string] reads what the application has written.
+val decode : string -> ('a -> 'b option) -> 'a -> 'b
+(** [decode what of_column value] reads what the application has written.
     @raise Failure if it cannot be read. *)
